@@ -46,5 +46,14 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 1. Sidebar azul-marinho: `components/app/shell.module.css` usar `--ds-side-*`.
 2. KPI com faixa lateral e sem brilho; grade de KPIs sem quebra 5 + 1: `components/panels/panels.module.css`.
 
+## Evidência (regra do Raphael, 18:30)
+
+| Hora | Pedido do Raphael | O que foi feito | Decisão e motivo | Print |
+|---|---|---|---|---|
+| 18:16 | (imagem enviada no chat) KPIs do Pipeline quebrando em 5 + 1 no tema escuro: "redimensionar os cards para que fiquem distribuídos igualmente ou de forma personalizada" | A imagem original só chegou pelo chat e não ficou salva em disco. Reproduzi o mesmo caso no build desta etapa com tela de 1280 px (vendedora Lajuana Vencill, tema escuro): 5 KPIs na primeira linha e "Perdidos (90 dias)" sozinho na segunda. Também se vê o valor "US$ 23,6 mil" encostando na borda do card | Correção fica em `components/panels/panels.module.css` (`.kpis`), fora dos arquivos liberados; o Raphael decidiu esperar a outra sessão terminar para não editar o mesmo arquivo ao mesmo tempo | [`08-kpis-5mais1-reproducao-1280px-escuro.png`](screenshots/12-identidade/08-kpis-5mais1-reproducao-1280px-escuro.png) (reprodução, não é a imagem original) |
+| 18:30 | Regra fixa de evidência: print de cada tela relevante, salvar toda imagem enviada, registrar hora/pedido/feito/decisão/motivo, commit da evidência junto com cada mudança, `git pull --rebase` antes de cada push e trazer o print 20 de `chat-exports/` na sessão de revisão | Regra aplicada a partir daqui. `chat-exports/` vai só até o print 19 (`19_1715_claude-code-revisao-local-etapa2.png`); **não existe print 20** na pasta | Pendente com o Raphael: salvar o print 20 em `chat-exports/` (ou indicar onde está) | — |
+
+**Nota sobre o `git pull --rebase`:** a outra sessão trabalha na mesma pasta e deixa alterações não commitadas, e o git recusa o rebase com a árvore suja. No push anterior (`f5770c9`) o remoto não tinha commits novos, então o push entrou sem rebase. Daqui em diante: `git fetch` antes de cada push e, se o remoto estiver à frente, `git pull --rebase --autostash` (guarda e devolve as alterações da outra sessão sem commitá-las).
+
 ## Commit
 Ver `git log` desta etapa: "style: identidade visual Navy Executivo (tokens, fonte IBM Plex Sans)".
