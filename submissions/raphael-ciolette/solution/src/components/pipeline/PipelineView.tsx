@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { DealCard } from "@/components/card/DealCard";
 import { GRADE_META, TIME_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
@@ -40,6 +40,22 @@ export function PipelineView() {
   const [pending, setPending] = useState<PendingMove | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // Trocar de perfil no "Ver como…" zera filtros (um vendedor do time anterior deixaria o board vazio).
+  const userId = user?.id;
+  useEffect(() => {
+    setF(EMPTY);
+    setLimit({});
+    setEditing(null);
+    setPending(null);
+  }, [userId]);
+
+  // Toast some 3,5 s depois da última mensagem (um timer antigo não apaga a nova).
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [toast]);
 
   const team = useMemo(() => {
     const visible = new Set(deals.map((d) => d.agent));
@@ -83,13 +99,16 @@ export function PipelineView() {
 
   const flash = (ok: boolean, text: string) => {
     setToast({ ok, text });
-    window.setTimeout(() => setToast(null), 3500);
   };
 
   const requestMove = (deal: DealView, to: Stage) => {
     if (deal.stage === to) return;
+    if (!allowedTargets(deal, canReopen(user, deal)).some((x) => x.id === to)) {
+      // mesma mensagem da regra de negócio (planMove), sem abrir o modal à toa
+      const r = repo.move(user, deal.id, to);
+      return flash(false, r.ok ? "Movimento não permitido." : r.error);
+    }
     if (to === "Won" || to === "Lost") {
-      if (deal.stage === "Won" || deal.stage === "Lost") return flash(false, "Reabra o deal antes de trocar entre Ganho e Perdido.");
       setPending({ deal, to });
       return;
     }
@@ -153,10 +172,7 @@ export function PipelineView() {
           const total =
             st.id === "Won" ? list.reduce((a, d) => a + (d.closeValue ?? 0), 0) : st.id === "Lost" ? list.reduce((a, d) => a + d.listPrice, 0) : list.reduce((a, d) => a + d.expectedValue, 0);
           const vencidos = st.id === "Engaging" ? list.filter((d) => d.momento === "vencido").length : 0;
-          const canDrop =
-            !!dragDeal &&
-            dragDeal.stage !== st.id &&
-            (dragDeal.stage === "Won" || dragDeal.stage === "Lost" ? canReopen(user, dragDeal) && st.id !== "Won" && st.id !== "Lost" : true);
+          const canDrop = !!dragDeal && allowedTargets(dragDeal, canReopen(user, dragDeal)).some((x) => x.id === st.id);
           return (
             <section
               key={st.id}
@@ -266,14 +282,20 @@ function Sel({ label, value, onChange, options }: { label: string; value: string
   );
 }
 
-/** Alternativa ao arrastar (teclado e celular). */
-function MoveSelect({ deal, canReopenDeal, onMove }: { deal: DealView; canReopenDeal: boolean; onMove: (to: Stage) => void }) {
+/** Etapas para onde o deal pode ir (mesma regra de lib/data/rules): usada no select, no arrastar e no modal. */
+function allowedTargets(deal: DealView, canReopenDeal: boolean) {
   const closed = deal.stage === "Won" || deal.stage === "Lost";
-  const targets = closed
+  return closed
     ? canReopenDeal
       ? STAGES.filter((x) => x.id === "Engaging" || (x.id === "Prospecting" && !deal.engageDate))
       : []
     : STAGES.filter((x) => x.id !== deal.stage && !(deal.stage === "Engaging" && x.id === "Prospecting") && !(deal.stage === "Prospecting" && x.id === "Won"));
+}
+
+/** Alternativa ao arrastar (teclado e celular). */
+function MoveSelect({ deal, canReopenDeal, onMove }: { deal: DealView; canReopenDeal: boolean; onMove: (to: Stage) => void }) {
+  const closed = deal.stage === "Won" || deal.stage === "Lost";
+  const targets = allowedTargets(deal, canReopenDeal);
   if (targets.length === 0) return null;
   return (
     <select className={s.btn} value="" onChange={(e) => e.target.value && onMove(e.target.value as Stage)} aria-label="Mover para">

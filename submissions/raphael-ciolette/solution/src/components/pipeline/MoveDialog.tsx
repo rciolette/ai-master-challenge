@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LOST_REASONS, type DealView, type Stage } from "@/lib";
 import s from "./pipeline.module.css";
 
@@ -12,6 +12,7 @@ export function MoveDialog({ pending, onCancel, onConfirm }: { pending: PendingM
   const won = pending.to === "Won";
   const [value, setValue] = useState(String(pending.deal.listPrice));
   const [reason, setReason] = useState("");
+  useEscape(onCancel);
   return (
     <div className={s.overlay} onClick={onCancel}>
       <form
@@ -56,4 +57,13 @@ export function MoveDialog({ pending, onCancel, onConfirm }: { pending: PendingM
       </form>
     </div>
   );
+}
+
+/** Fecha modal/drawer com Esc. */
+export function useEscape(onEscape: () => void) {
+  useEffect(() => {
+    const h = (e: KeyboardEvent) => e.key === "Escape" && onEscape();
+    window.addEventListener("keydown", h);
+    return () => window.removeEventListener("keydown", h);
+  }, [onEscape]);
 }

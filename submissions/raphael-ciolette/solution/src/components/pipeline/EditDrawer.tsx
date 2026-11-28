@@ -3,6 +3,7 @@ import { useState } from "react";
 import { DealCard } from "@/components/card/DealCard";
 import { useApp } from "@/components/app/AppProvider";
 import { canEditField, seed, type DealView, type EditPatch } from "@/lib";
+import { useEscape } from "./MoveDialog";
 import s from "./pipeline.module.css";
 
 const FIELD_PT: Record<string, string> = {
@@ -16,6 +17,7 @@ export function EditDrawer({ deal, onClose, onSaved, onError }: { deal: DealView
   const [product, setProduct] = useState(deal.product);
   const [agent, setAgent] = useState(deal.agent);
   const [notes, setNotes] = useState(deal.notes ?? "");
+  useEscape(onClose);
   if (!user) return null;
   const can = (f: "account" | "product" | "notes" | "agent") => canEditField(user, deal, f);
   const anyEdit = can("account") || can("product") || can("notes");
