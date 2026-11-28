@@ -54,3 +54,6 @@ Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coo
 - 19: sessão local do Claude Code na revisão, etapa 2 (rodar local)
 - 20 (18:09): as duas sessões locais em paralelo, Revisão (etapa 11) e Identidade visual (etapa 12)
 - 21 (18:36): o chat do orquestrador (pedido da conferência geral), a sessão de Revisão no ponto 10 e a de Identidade visual na etapa 12
+
+## Prints dos prompts do Raphael (22+)
+- 22 (19:09): os prompts iniciais que abriram as sessões locais de Revisão (etapa 11) e Identidade visual (etapa 12), lado a lado
