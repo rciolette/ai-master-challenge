@@ -1,0 +1,49 @@
+.card {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border-radius: var(--ds-radius-card);
+  border-left: 4px solid var(--grade-color, var(--ds-border));
+  box-shadow: var(--ds-shadow);
+  font-family: var(--ds-font);
+  font-size: 12px;
+  min-width: 0;
+}
+.head {
+  all: unset;
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-radius: var(--ds-radius-card);
+}
+.head:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+
+.top { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.titles { min-width: 0; flex: 1; }
+.name { font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nameMissing { color: var(--ds-text-2); font-style: italic; }
+.sub { color: var(--ds-text-muted); font-size: 11px; }
+.chev { color: var(--ds-text-muted); font-size: 12px; transition: transform 0.15s; }
+.open .chev { transform: rotate(180deg); }
+
+.value { margin: 6px 0; }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.foot { margin-top: 8px; display: flex; align-items: center; gap: 6px; min-width: 0; }
+.foot > :last-child:not(:first-child) { margin-left: auto; }
+
+.body {
+  padding: 10px 12px 12px;
+  border-top: 1px solid var(--ds-surface-muted);
+  display: grid;
+  gap: 10px;
+}
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.facts dt { color: var(--ds-text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; }
+.facts dd { font-weight: 600; color: var(--ds-text); }
+.sectionTitle { color: var(--ds-text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+.reasons { padding-left: 16px; color: var(--ds-text-2); display: grid; gap: 3px; line-height: 1.35; }
+.gradeLabel { color: var(--ds-text-2); }
+/* o cabeçalho é um <button>: só <span> dentro, com display explícito */
+.top, .tags, .foot { display: flex; }
+.titles, .name, .sub, .value { display: block; }
