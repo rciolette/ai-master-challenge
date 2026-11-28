@@ -4,7 +4,7 @@
 > Preview das três: [`process-log/screenshots/12-identidade/01-direcoes-todas.png`](../process-log/screenshots/12-identidade/01-direcoes-todas.png). Registro do processo: [`process-log/12-identidade-visual.md`](../process-log/12-identidade-visual.md).
 
 ## Ideia
-Ferramenta de trabalho de vendas, para três públicos: o vendedor (usa o dia todo), o manager (acompanha o time) e a diretoria (lê números). O visual é sóbrio e corporativo: azul-marinho como base, um azul de destaque só para ações e item ativo, números grandes e alinhados. As cores fortes ficam reservadas para as **notas A–E** e as **tags de prazo**, que são a informação do app.
+Ferramenta de trabalho de vendas, para três públicos: o vendedor (usa o dia todo), o manager (acompanha o time) e a diretoria (lê números). O visual é sóbrio e corporativo: azul-marinho como base, um azul de destaque só para ações e item ativo, números grandes e alinhados. As cores fortes ficam reservadas para as **notas A–E** e as **palavras de ação** dos cards, que são a informação do app.
 
 **Referências:** Stripe Dashboard (KPIs e tabelas limpas), Salesforce Lightning (densidade de CRM e sidebar escura), HubSpot (kanban de deals).
 
@@ -38,7 +38,7 @@ Ferramenta de trabalho de vendas, para três públicos: o vendedor (usa o dia to
 | `--ds-side-muted` (novo) | `#b6c4d6` | `#8798ad` | itens inativos da sidebar |
 | `--ds-side-active` (novo) | `#1b3150` | `#15263c` | fundo do item ativo da sidebar |
 
-**Notas A–E e tags de prazo não mudam** (`--grade-*`, `--on-grade*`, `--time-*`): A `#dc2626`, B `#c2410c`, C `#fbbf24` com texto `#78350f`, D `#2563eb`, E `#64748b`. Ficam iguais nos dois temas porque o texto é medido contra a própria cor da nota.
+**Notas A–E e cores de status não mudam** (`--grade-*`, `--on-grade*`, `--time-*`): A `#dc2626`, B `#c2410c`, C `#fbbf24` com texto `#78350f`, D `#2563eb`, E `#64748b`. Ficam iguais nos dois temas porque o texto é medido contra a própria cor da nota.
 
 ## Contraste (WCAG 2.1 AA, mínimo 4,5:1)
 

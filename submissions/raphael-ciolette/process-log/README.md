@@ -7,6 +7,7 @@ Evidências de como a IA foi usada, por etapa.
 | 01 — Análise de regras e dados | [../docs/01-analise-regras-e-dados.md](../docs/01-analise-regras-e-dados.md) |
 | 02 — Modelo de scoring | [02-modelo-scoring.md](02-modelo-scoring.md) |
 | 03 — Simulação de 3 modelos | [../docs/03-simulacao-3-modelos.md](../docs/03-simulacao-3-modelos.md) |
+| 03b — Tags, kanban, acessos e arquitetura (specs em `docs/app-spec/`) | [03-tags-e-arquitetura.md](03-tags-e-arquitetura.md) |
 | 04 — Setup do repositório e da branch | [04-setup-repo.md](04-setup-repo.md) |
 | 05 — Design system e cards | [05-design-system-cards.md](05-design-system-cards.md) |
 | 06 — Camada de dados e score em TS | [06-dados-e-score-ts.md](06-dados-e-score-ts.md) |
@@ -16,6 +17,7 @@ Evidências de como a IA foi usada, por etapa.
 | 10 — Deploy na Vercel | [10-deploy-vercel.md](10-deploy-vercel.md) |
 | 11 — Revisão final do app publicado (ponto a ponto) | [11-revisao-final.md](11-revisao-final.md) |
 | 12 — Identidade visual e tema | [12-identidade-visual.md](12-identidade-visual.md) |
+| 13 — Conferência geral antes da submissão | [13-conferencia-geral.md](13-conferencia-geral.md) |
 | Conversas com a IA (prints, linha do tempo e narrativa) | [chat-exports/](chat-exports/) |
 | Síntese — O que eu adicionei (decisões do Raphael) | [decisoes-do-raphael.md](decisoes-do-raphael.md) |
 

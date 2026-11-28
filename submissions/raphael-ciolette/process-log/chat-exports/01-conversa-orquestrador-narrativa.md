@@ -1,6 +1,6 @@
 # Conversa com o orquestrador: narrativa do processo
 
-Challenge 003, Lead Scorer. Raphael Ciolette, 28/11/2026, das 15h05 às 17h12 (horário de Brasília).
+Challenge 003, Lead Scorer. Raphael Ciolette, 28/11/2026, das 15h05 às 18h50 (horário de Brasília).
 Ferramentas: um projeto no Claude com um orquestrador e agentes em threads separadas, Claude Code, GitHub, GitHub Desktop e Vercel.
 
 ---
@@ -126,14 +126,12 @@ Distribuição final: A 67, B 112, C 865, D 925 e E 120. A nota E ficou só com 
   - URLs de deploy com hash são protegidas por login. A URL pública é **https://ai-master-challenge-ten.vercel.app**.
 - **Limites do ambiente:** os agentes na nuvem não acessam `vercel.app` nem o meu computador. Os prints do app no ar e a revisão local passaram a ser feitos por mim, com o Claude Code local.
 
-## 9. Revisão final (em andamento)
-- **Etapa 1, conformidade:** nada desclassifica.
-- **Pendências:**
-  - Prints das conversas (este arquivo começa a resolver isso).
-  - URL do deploy no README.
-  - Marcas de rascunho no README e no arquivo de decisões.
-  - Comandos do Setup.
-  - Etapa 10 na tabela do process log.
+## 9. Revisão final
+- **Etapa 1, conformidade (17:09):** nada desclassifica. As pendências levantadas (URL e Setup no README, etapa 10 no índice, prints das conversas) foram resolvidas no commit `bd54361` e nos prints deste diretório.
+- **Revisão ponto a ponto no app publicado (17:17–19:15)**, numa sessão local do Claude Code: tela de acesso por perfil, Pipeline com ficha do deal, filtros que não escondem os fechados, **palavras de ação no lugar das tags de prazo**, ficha de fechamento com dificuldade e objeção, páginas de Vendas, Relatórios e Configurações (data simulada e rotina). Detalhe em [`../11-revisao-final.md`](../11-revisao-final.md).
+- **Identidade visual (18:00 em diante)**, em outra sessão local, em paralelo e com arquivos separados para não colidir: 3 direções, escolhi a Navy Executivo. Detalhe em [`../12-identidade-visual.md`](../12-identidade-visual.md).
+- **Premissa de Prospecting (18:47):** mantive 41% como premissa explícita, mostrada separada do esperado em negociação.
+- O texto final do "O que eu adicionei" fica para eu escrever por último, com o projeto fechado.
 
 ## Princípios que guiaram as decisões
 1. Começar simples e iterar. O RevOps pediu algo útil, não um modelo de ML perfeito.

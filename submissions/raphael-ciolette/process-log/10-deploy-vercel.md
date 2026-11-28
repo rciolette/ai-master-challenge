@@ -14,6 +14,7 @@ Data: 2026-11-28.
 
 ## Testes
 - Build local com a mesma config: OK, 6 rotas estáticas (`/`, `/pipeline`, `/time`, `/como-funciona`, `/preview`, `/_not-found`).
+  - _Atualização (etapa 11):_ hoje são 9 rotas, com `/vendas`, `/relatorios` e `/configuracoes`.
 
 ## Evidências
 - `screenshots/10-deploy/01-vercel-root-directory-so-main.png`

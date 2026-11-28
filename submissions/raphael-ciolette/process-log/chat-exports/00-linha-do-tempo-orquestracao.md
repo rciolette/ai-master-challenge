@@ -25,7 +25,7 @@ Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coo
 | 16:36 | Revisor + deploy | Threads "Revisar MVP" e "Configurar deploy" | 4 bugs corrigidos, README rascunhado |
 | 16:38–16:58 | Configuração da Vercel (prints 05–11) | Diagnóstico: o import só enxerga a main. Erro NEXT_NO_VERSION esperado | Branch tracking + root dir + push = build OK |
 | 16:59 | — | — | **No ar: https://ai-master-challenge-ten.vercel.app** |
-| 17:01 | LinkedIn + síntese das decisões | `revisao/decisoes-do-raphael.md` | — |
+| 17:01 | LinkedIn + síntese das decisões | `process-log/decisoes-do-raphael.md` | — |
 | 17:03 | Revisão geral na máquina local | Prompt de revisão em 6 etapas (print 12) | Sessão local do Claude Code |
 | 17:09 | Etapa 1 de conformidade (print 13) | Recomendação: corrigir 2, 5 e 6 agora; 1, 3 e 4 com a voz do Raphael | Nada desclassifica |
 
@@ -49,3 +49,8 @@ Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coo
 - 16: insights da análise de clientes e do time, o PR aberto por engano e a aprovação para levar o trabalho à branch oficial
 - 17: import da Vercel, em que o seletor de Root Directory só enxerga a main
 - 18: Branch Tracking salvo e Redeploy, momento em que foi identificado que o redeploy reconstruiria a main
+
+## Prints adicionais (19–21)
+- 19: sessão local do Claude Code na revisão, etapa 2 (rodar local)
+- 20 (18:09): as duas sessões locais em paralelo, Revisão (etapa 11) e Identidade visual (etapa 12)
+- 21 (18:36): o chat do orquestrador (pedido da conferência geral), a sessão de Revisão no ponto 10 e a de Identidade visual na etapa 12

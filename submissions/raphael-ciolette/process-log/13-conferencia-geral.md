@@ -1,0 +1,13 @@
+# Etapa 13 — Conferência geral antes da submissão
+
+> 28/11/2026, a partir das 18:35. Thread do projeto no Claude ("Conferir projeto antes da submissão"), em paralelo às sessões locais de Revisão (etapa 11) e Identidade visual (etapa 12).
+
+| Hora | Pedido do Raphael | O que foi feito | Decisão e motivo |
+|---|---|---|---|
+| 18:34 | Conferência geral: o que foi pedido, o que foi executado, o que falta, como fizemos e o arquivo "o que eu adicionei" | Leitura do challenge, do guia de submissão, da branch inteira e dos arquivos do projeto. Rodado numa cópia limpa: `npm ci`, `npm test` 39/39, lint, build (9 rotas) e `score.py` (JSON idênticos). `git diff` contra a `main`: nada fora da pasta. Resultado: pedido × executado, 16 pendências, método, riscos e uma revisão crítica do `decisoes-do-raphael.md` | Só leitura, porque as duas sessões locais estavam commitando |
+| 18:41 | Tabela de ferramentas do README tem de listar tudo que foi usado | Rascunho com 11 ferramentas, para completar depois dos commits das sessões | Fica para quando as sessões terminarem |
+| 18:42 | "Vou reescrever o 'O que eu adicionei' com as minhas palavras": registrar como regra antes da PR | Regra no `CLAUDE.md` (seção "Antes da PR") e na memória do projeto | O julgamento humano é o que o avaliador procura; a IA não finaliza esse texto |
+| 18:47 | Premissa de 41% em Prospecting | Raphael decidiu manter 41% como premissa explícita e mostrar separado do esperado em negociação | Não há histórico de prospecção para medir; separar evita que 70% do esperado pareça certo |
+| 18:48 | Executar a organização (itens 7 a 14 da conferência) | Specs `docs/app-spec/04–07`, `process-log/03-tags-e-arquitetura.md` e `scoring/tags.py` trazidos dos arquivos do projeto (sem a nota interna "projeto pessoal"; caminhos do `tags.py` ajustados e testado). `docs/00-INDICE.md` sem links quebrados (6 corrigidos) e com aviso de que as specs são o desenho original. Índice do process log com a 03b e a 13. `CLAUDE.md` com o estado atual e a regra antes da PR. `docs/identidade-visual.md` fala em palavras de ação, não em tags de prazo. Log 10 com nota das 9 rotas. Narrativa e linha do tempo fechadas com as etapas 11 a 13 e caminho corrigido. Prints 20 e 21 trazidos para `chat-exports/` | AUC (item 14): README "0,48–0,52" cobre validação cruzada (0,48–0,51) e split temporal (0,48–0,52), então não havia contradição. Pendências da etapa 12 (sidebar navy e KPIs 5 + 1) continuam com a sessão de Identidade visual |
+
+Pendente com o Raphael: export do chat e prints das conversas (numerar a partir do 22), voz dos logs, tamanho do README, texto do "O que eu adicionei", marcas de rascunho e data da submissão.

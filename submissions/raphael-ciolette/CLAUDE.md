@@ -17,10 +17,16 @@ Responder em **português**, de forma objetiva e curta.
 - Classificação M1: matriz **Momento × Valor**. Notas A–E com cor; **E só para Prospecting de baixo valor (MG Special)**; deals > 138 dias = alerta (follow-up ou revisar oportunidade); `priority_rank` 1..2089.
 - App: kanban das 4 etapas; acessos vendedor (só os próprios deals), manager (só o seu time, com filtro por vendedor), diretoria (tudo, só leitura).
 
-## Estado atual (2026-11-28)
-- MVP do app pronto em `solution/` (Início, Pipeline, Painel do time, Como funciona, `/preview`). Schema dos cards e tags definido: `solution/src/lib/types.ts` é o contrato oficial.
-- Process log até a etapa 09 (revisão). README preenchido como rascunho; falta revisar `process-log/decisoes-do-raphael.md` e os chat exports.
-- Deploy: Vercel, Root Directory `submissions/raphael-ciolette/solution`, Production Branch `submission/raphael-ciolette`.
+## Estado atual (2026-11-28, noite)
+- App no ar em https://ai-master-challenge-ten.vercel.app (push na branch = deploy). Páginas: acesso por perfil (sem senha), Início, Pipeline (kanban + ficha do deal + registrar ganho/perda), Vendas, Relatórios, Configurações (data simulada, rotina e alertas), Painel do time, Como funciona e `/preview`. `solution/src/lib/types.ts` é o contrato oficial.
+- Cards mostram a **palavra de ação** (Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Engajar em lote, Encerrar), não a tag de prazo. A regra M1 não mudou.
+- Identidade visual: Navy Executivo, IBM Plex Sans, temas claro/escuro/sistema (`docs/identidade-visual.md`).
+- Process log com as etapas 01 a 12 e `chat-exports/`. Testes: 39 (`npm test`).
+- Decisão (Raphael, 18:47): Prospecting mantém **41% como premissa** e é mostrado separado do esperado em negociação.
+
+## Antes da PR (regra do Raphael)
+- O Raphael reescreve, com as palavras dele e por último, o "O que eu adicionei" do README e o `process-log/decisoes-do-raphael.md`. Agentes não finalizam esse texto, só sugerem.
+- A PR só abre com pedido explícito, depois de: sem marcas de rascunho no README e nas decisões, data da submissão preenchida, tabela de ferramentas completa e chat-exports trazidos.
 
 ## Organização multiagente
 Cada papel trabalha na sua thread e só mexe na sua área:
