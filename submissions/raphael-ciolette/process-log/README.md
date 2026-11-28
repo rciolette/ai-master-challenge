@@ -12,5 +12,6 @@ Evidências de como a IA foi usada, por etapa.
 | 06 — Camada de dados e score em TS | [06-dados-e-score-ts.md](06-dados-e-score-ts.md) |
 | 07 — Perfil de clientes, time e sinais | [07-perfil-clientes-time-e-sinais.md](07-perfil-clientes-time-e-sinais.md) |
 | 08 — MVP do app e preparo da Vercel | [08-mvp-app.md](08-mvp-app.md) |
+| 09 — Revisão do MVP (agente Revisor) | [09-revisao-mvp.md](09-revisao-mvp.md) |
 
 Pastas: `screenshots/` (prints das conversas), `chat-exports/` (exports).
