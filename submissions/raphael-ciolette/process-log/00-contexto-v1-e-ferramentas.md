@@ -1,6 +1,6 @@
 # 00 — Contexto: a v1 de quinta-feira e onde cada ferramenta entrou
 
-> Rascunho montado pela IA a partir do que o Raphael contou. Os trechos marcados com [RAPHAEL: ...] são dele e ficam para ele escrever.
+> Montado pela IA a partir do que eu contei e do resumo da v1; os trechos de raciocínio são meus.
 
 ## 1. Duas formas de usar o Claude, em paralelo
 
@@ -39,6 +39,6 @@ Na última tentativa, fiz um planejamento baseado em dados de contas ativas e de
 
 Levei da v1 conhecimento, não código: a limpeza dos dados, o vazamento do campo de conta, o corte de 138 dias, a régua de comparação antes do score, as decisões fechadas antes do primeiro prompt, no máximo 3 agentes executores e o git só com o orquestrador.
 
-[RAPHAEL: o que você deixou de fora de propósito, se quiser acrescentar]
+Tirei algumas confusões que aconteceram quando múltiplos agentes fizeram atualizações ao mesmo tempo na v1 e criei uma forma mais simples e sequencial de execução, para que não ocorressem casos em que múltiplos agentes, simultaneamente, atropelassem a tarefa de outro agente. Assim, distribuindo de 7 para 3 agentes, consegui segmentar melhor as tarefas, já que, no momento inicial de analisar os dados, consegui executar com um projeto único em que pude contar com a autonomia do Claude para distribuir as tarefas de subagentes com threads, gerenciando com o orquestrador no chat geral do projeto. Foi mais eficiente, organizado e rentável em tempo, em entrega e em contextualização para o usuário.
 
 A v2 começou mais simples de propósito: ler as regras e os dados primeiro, testar cada sinal antes de usar (`process-log/02`) e só depois construir o app. O caminho completo de hoje está na [linha do tempo](chat-exports/00-linha-do-tempo-orquestracao.md).
