@@ -1,6 +1,6 @@
 # Challenge 003 — Lead Scorer · Análise de regras e dados (etapa 1)
 
-> Projeto pessoal de aprendizado (não é ROI Ventures). Data: 2026-11-28.
+> Data: 2026-11-28.
 > Fonte: repo público `Gestao-Quatro-Ponto-Zero/ai-master-challenge` (hiring challenge do G4).
 > Dados: Kaggle "CRM Sales Predictive Analytics" (CC0). Kaggle bloqueado no ambiente; baixado de mirror público no GitHub e validado contra as contagens do brief (85 contas, 7 produtos, 35 vendedores, 8.800 oportunidades). Cópia em `challenge-003/data/`.
 

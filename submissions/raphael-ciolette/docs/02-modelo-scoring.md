@@ -1,6 +1,6 @@
 # Challenge 003 · Etapa 2 — Modelo de scoring (proposta v0)
 
-> Projeto pessoal (não é ROI Ventures). 2026-11-28. Código: `scoring/score.py` → `scoring/leads.json`. Backtests: `scoring/backtest_atributos.py`, `scoring/backtest_idade.py`.
+> 2026-11-28. Código: `scoring/score.py` → `scoring/leads.json`. Backtests: `scoring/backtest_atributos.py`, `scoring/backtest_idade.py`.
 
 ## Achado principal (muda o design)
 **Vendedor, produto, conta, setor, região e vendedor × produto não preveem nada.**

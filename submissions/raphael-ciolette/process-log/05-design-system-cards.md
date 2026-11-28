@@ -1,6 +1,6 @@
 # 05 — Design system e cards (onda 1 da construção)
 
-> Projeto pessoal (não ROI Ventures). Agente "Design system & Cards", em paralelo com o agente de dados (`solution/src/lib`).
+> Agente "Design system & Cards", em paralelo com o agente de dados (`solution/src/lib`).
 
 ## O que foi pedido
 Prompt do orquestrador (resumo): *"Em `solution/`, criar tokens de cor, componentes de badge e tag, e o card do deal nos estados compacto e expandido, com uma página de preview usando dados reais do leads.json. Ainda não fazer kanban nem perfis de acesso. Ficar em `src/components` e `app/preview`. Usar os tipos da lib de dados quando existirem; senão, tipo provisório local."*

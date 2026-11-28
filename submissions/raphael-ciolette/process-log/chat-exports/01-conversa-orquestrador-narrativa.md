@@ -1,7 +1,7 @@
 # Conversa com o orquestrador: narrativa do processo
 
 Challenge 003, Lead Scorer. Raphael Ciolette, 28/11/2026, das 15h05 às 17h12 (horário de Brasília).
-Ferramentas: um projeto no Claude com um orquestrador e agentes em threads separadas, Claude Code, GitHub, GitHub Desktop e Vercel. Projeto pessoal, sem vínculo com a ROI Ventures.
+Ferramentas: um projeto no Claude com um orquestrador e agentes em threads separadas, Claude Code, GitHub, GitHub Desktop e Vercel.
 
 ---
 

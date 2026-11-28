@@ -1,6 +1,6 @@
 # Challenge 003 · Lead Scorer — Índice da documentação
 
-> Projeto pessoal do Raphael (não é ROI Ventures). Atualizado em 2026-11-28.
+> Atualizado em 2026-11-28.
 
 ## Linha do tempo
 | Etapa | Documento | Resumo |

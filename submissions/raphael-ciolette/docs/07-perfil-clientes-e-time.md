@@ -1,6 +1,6 @@
 # Etapa 07 — Perfil de clientes, performance do time e sinais além do óbvio
 
-> Projeto pessoal (não é ROI Ventures). 2026-11-28. "Hoje" do app = 2017-12-31.
+> 2026-11-28. "Hoje" do app = 2017-12-31.
 > Código: `scoring/analise_perfil.py` → `data/processed/insights.json` · `scoring/backtest_sinais.py` → `data/processed/backtest_sinais.json`.
 > Regra usada em tudo: **só chamo uma diferença de real quando ela passa num teste** (permutação ou backtest fora do tempo). O resto aparece no painel como contexto, com o tamanho da amostra, e nunca como "quem é melhor".
 

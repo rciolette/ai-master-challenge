@@ -1,6 +1,6 @@
 # Etapa 08 — MVP do app (todas as páginas) e preparo da Vercel
 
-> Projeto pessoal (não é ROI Ventures). 2026-11-28.
+> 2026-11-28.
 
 ## O que foi pedido
 Raphael: "quero o modelo do app em MVP para subir na Vercel e testar todas as páginas. Sem pull request, estamos em testes."

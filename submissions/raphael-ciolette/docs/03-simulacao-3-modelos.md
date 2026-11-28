@@ -1,6 +1,6 @@
 # Challenge 003 · Etapa 3 — Simulação de 3 modelos de classificação (2026-11-28)
 
-> Projeto pessoal (não é ROI Ventures). Código: `scoring/simulacao_3_modelos.py`.
+> Código: `scoring/simulacao_3_modelos.py`.
 
 Regras do Raphael: Engaging primeiro; camadas condicionais por etapa; **E só para Prospecting de menor valor**; deals > 138 dias saem do E e ganham sinalização "follow-up ou revisar".
 

@@ -1,6 +1,6 @@
 # 07 — Perfil de clientes, performance do time e sinais além do óbvio
 
-> Projeto pessoal (não é ROI Ventures). 2026-11-28. Resultado: [`docs/07-perfil-clientes-e-time.md`](../docs/07-perfil-clientes-e-time.md).
+> 2026-11-28. Resultado: [`docs/07-perfil-clientes-e-time.md`](../docs/07-perfil-clientes-e-time.md).
 
 ## O que foi pedido (Raphael)
 - Começar simples e iterar (dica do README: RevOps quer algo útil, não ML perfeito). Explicabilidade ganha de XGBoost sem interface.

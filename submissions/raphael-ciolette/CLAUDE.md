@@ -1,6 +1,6 @@
 # CLAUDE.md — regras para agentes nesta submissão
 
-Projeto **pessoal** de Raphael (AI Master Challenge 003 — Lead Scorer). **Não é ROI Ventures.**
+Projeto de Raphael (AI Master Challenge 003 — Lead Scorer).
 Responder em **português**, de forma objetiva e curta.
 
 ## Regras do desafio (inegociáveis)

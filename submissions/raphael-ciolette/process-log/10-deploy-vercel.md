@@ -1,6 +1,6 @@
 # Etapa 10 — Deploy na Vercel
 
-Data: 2026-11-28. Projeto pessoal (não ROI Ventures).
+Data: 2026-11-28.
 
 ## Configuração
 - Repo importado: `rciolette/ai-master-challenge` (conta Vercel do Raphael).

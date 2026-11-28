@@ -1,6 +1,6 @@
 # Etapa 06 — Camada de dados e score em TypeScript (2026-11-28)
 
-> Projeto pessoal (não é ROI Ventures). Agente "Dados & Score", onda 1, em paralelo com o agente de design system.
+> Agente "Dados & Score", onda 1, em paralelo com o agente de design system.
 
 ## Pedido
 Tipos TS do schema, loader do seed, porte da regra M1 para TS com teste de paridade contra o `score.py`, filtro de acesso por perfil, persistência das edições no localStorage, "hoje" fixo em 31/12/2017. Sem UI.

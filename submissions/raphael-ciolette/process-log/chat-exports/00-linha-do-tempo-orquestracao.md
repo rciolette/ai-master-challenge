@@ -1,6 +1,6 @@
 # Linha do tempo da orquestração — 28/11/2026 (horário de Brasília)
 
-Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coordena os agentes. Projeto pessoal, sem vínculo com a ROI Ventures.
+Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coordena os agentes.
 
 | Hora | Raphael pediu / decidiu | Orquestrador / agentes | Resultado |
 |---|---|---|---|

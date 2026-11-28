@@ -1,7 +1,6 @@
 # O que eu adicionei que a IA sozinha não faria
 
 > Síntese das decisões do Raphael registradas em `docs/` e `process-log/` (2026-11-28). Rascunho para revisão final antes de publicar; reescrever na voz do Raphael.
-> Projeto pessoal (não é ROI Ventures).
 
 ## 1. Método: entender antes de executar
 - Regra do projeto desde o início: **analisar o desafio, o objetivo e os dados antes de abrir ferramenta**, e registrar evidência de cada etapa (prints, prompts, docs). Isso está nas regras do projeto e gerou o process log de 10 etapas.
