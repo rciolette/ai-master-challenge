@@ -1,0 +1,5812 @@
+{
+ "empresa": {
+  "hoje": "2017-12-31",
+  "base_win_rate": 0.632,
+  "contas": 85,
+  "contas_com_ganho": 85,
+  "contas_com_aberto": 85,
+  "contas_so_perdas": 0,
+  "contas_sem_negociacao": 0,
+  "abertos": 2089,
+  "abertos_sem_conta": 1425,
+  "pct_receita_top10_contas": 0.207,
+  "status_contas": {
+   "Ativa (compra ≤30d)": 84,
+   "Esfriando (31–90d)": 1
+  },
+  "vendedores_cadastrados": 35,
+  "vendedores_com_deals": 30,
+  "vendedores_sem_deals": [
+   "Carl Lin",
+   "Carol Thompson",
+   "Elizabeth Anderson",
+   "Mei-Mei Johns",
+   "Natalya Ivanova"
+  ],
+  "sazonalidade": {
+   "2017-03": {
+    "fechados": 647,
+    "win_rate": 0.821
+   },
+   "2017-04": {
+    "fechados": 586,
+    "win_rate": 0.486
+   },
+   "2017-05": {
+    "fechados": 805,
+    "win_rate": 0.544
+   },
+   "2017-06": {
+    "fechados": 641,
+    "win_rate": 0.828
+   },
+   "2017-07": {
+    "fechados": 627,
+    "win_rate": 0.491
+   },
+   "2017-08": {
+    "fechados": 785,
+    "win_rate": 0.568
+   },
+   "2017-09": {
+    "fechados": 635,
+    "win_rate": 0.792
+   },
+   "2017-10": {
+    "fechados": 566,
+    "win_rate": 0.493
+   },
+   "2017-11": {
+    "fechados": 768,
+    "win_rate": 0.529
+   },
+   "2017-12": {
+    "fechados": 651,
+    "win_rate": 0.785
+   }
+  },
+  "whitespace_contas": {
+   "GTK": 73,
+   "GTX": 0,
+   "MG": 0
+  },
+  "engajamentos_por_mes": {
+   "2016-10": {
+    "Central": 5,
+    "East": 0,
+    "West": 2
+   },
+   "2016-11": {
+    "Central": 44,
+    "East": 27,
+    "West": 44
+   },
+   "2016-12": {
+    "Central": 75,
+    "East": 66,
+    "West": 95
+   },
+   "2017-01": {
+    "Central": 96,
+    "East": 83,
+    "West": 133
+   },
+   "2017-02": {
+    "Central": 152,
+    "East": 160,
+    "West": 203
+   },
+   "2017-03": {
+    "Central": 252,
+    "East": 232,
+    "West": 308
+   },
+   "2017-04": {
+    "Central": 291,
+    "East": 247,
+    "West": 336
+   },
+   "2017-05": {
+    "Central": 233,
+    "East": 202,
+    "West": 287
+   },
+   "2017-06": {
+    "Central": 281,
+    "East": 238,
+    "West": 273
+   },
+   "2017-07": {
+    "Central": 595,
+    "East": 269,
+    "West": 334
+   },
+   "2017-08": {
+    "Central": 314,
+    "East": 222,
+    "West": 257
+   },
+   "2017-09": {
+    "Central": 273,
+    "East": 209,
+    "West": 297
+   },
+   "2017-10": {
+    "Central": 285,
+    "East": 211,
+    "West": 265
+   },
+   "2017-11": {
+    "Central": 80,
+    "East": 94,
+    "West": 109
+   },
+   "2017-12": {
+    "Central": 36,
+    "East": 31,
+    "West": 54
+   }
+  },
+  "prospecting_por_escritorio": {
+   "Central": 500
+  },
+  "ultimo_engajamento_por_manager": {
+   "Cara Losch": "2017-12-24",
+   "Celia Rouche": "2017-12-22",
+   "Dustin Brinkmann": "2017-12-24",
+   "Melvin Marxen": "2017-12-27",
+   "Rocco Neubert": "2017-12-23",
+   "Summer Sewald": "2017-12-26"
+  }
+ },
+ "testes": {
+  "sales_agent_wr": {
+   "spread_real": 0.154,
+   "spread_acaso_p95": 0.2,
+   "p_valor": 0.374,
+   "veredito": "ruído"
+  },
+  "sales_agent_cycle": {
+   "spread_real": 60.5,
+   "spread_acaso_p95": 59.0,
+   "p_valor": 0.03,
+   "veredito": "real"
+  },
+  "manager_wr": {
+   "spread_real": 0.023,
+   "spread_acaso_p95": 0.061,
+   "p_valor": 0.866,
+   "veredito": "ruído"
+  },
+  "manager_cycle": {
+   "spread_real": 18.0,
+   "spread_acaso_p95": 18.0,
+   "p_valor": 0.052,
+   "veredito": "ruído"
+  },
+  "regional_office_wr": {
+   "spread_real": 0.014,
+   "spread_acaso_p95": 0.034,
+   "p_valor": 0.628,
+   "veredito": "ruído"
+  },
+  "regional_office_cycle": {
+   "spread_real": 7.0,
+   "spread_acaso_p95": 11.0,
+   "p_valor": 0.314,
+   "veredito": "ruído"
+  },
+  "sector_wr": {
+   "spread_real": 0.037,
+   "spread_acaso_p95": 0.095,
+   "p_valor": 0.968,
+   "veredito": "ruído"
+  }
+ },
+ "escritorios": {
+  "West": {
+   "fechados": 2249,
+   "ganhos": 1438,
+   "win_rate": 0.639,
+   "receita": 3568647.0,
+   "ticket": 2482.0,
+   "ciclo_mediano": 59.0,
+   "abertos": 748,
+   "engaging": 748,
+   "prospecting": 0,
+   "vencidos": 562,
+   "pct_vencidos": 0.751,
+   "sem_conta": 518,
+   "notas": {
+    "D": 335,
+    "C": 304,
+    "B": 67,
+    "A": 42
+   },
+   "receita_esperada": 119991.0,
+   "receita_viva": 119991.0,
+   "mix_series": {
+    "GTK": 0.112,
+    "GTX": 0.679,
+    "MG": 0.209
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 428
+  },
+  "Central": {
+   "fechados": 2604,
+   "ganhos": 1629,
+   "win_rate": 0.626,
+   "receita": 3346293.0,
+   "ticket": 2054.0,
+   "ciclo_mediano": 58.0,
+   "abertos": 908,
+   "engaging": 408,
+   "prospecting": 500,
+   "vencidos": 403,
+   "pct_vencidos": 0.988,
+   "sem_conta": 611,
+   "notas": {
+    "D": 417,
+    "C": 370,
+    "E": 120,
+    "B": 1
+   },
+   "receita_esperada": 441158.0,
+   "receita_viva": 441158.0,
+   "mix_series": {
+    "GTX": 0.746,
+    "MG": 0.254
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 456
+  },
+  "East": {
+   "fechados": 1858,
+   "ganhos": 1171,
+   "win_rate": 0.63,
+   "receita": 3090594.0,
+   "ticket": 2639.0,
+   "ciclo_mediano": 52.0,
+   "abertos": 433,
+   "engaging": 433,
+   "prospecting": 0,
+   "vencidos": 326,
+   "pct_vencidos": 0.753,
+   "sem_conta": 296,
+   "notas": {
+    "C": 191,
+    "D": 173,
+    "B": 44,
+    "A": 25
+   },
+   "receita_esperada": 69135.0,
+   "receita_viva": 69135.0,
+   "mix_series": {
+    "GTX": 0.785,
+    "MG": 0.215
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 312
+  }
+ },
+ "managers": {
+  "Melvin Marxen": {
+   "fechados": 1418,
+   "ganhos": 882,
+   "win_rate": 0.622,
+   "receita": 2251930.0,
+   "ticket": 2553.0,
+   "ciclo_mediano": 51.5,
+   "abertos": 511,
+   "engaging": 215,
+   "prospecting": 296,
+   "vencidos": 213,
+   "pct_vencidos": 0.991,
+   "sem_conta": 339,
+   "notas": {
+    "C": 242,
+    "D": 228,
+    "E": 40,
+    "B": 1
+   },
+   "receita_esperada": 316790.0,
+   "receita_viva": 316790.0,
+   "mix_series": {
+    "GTX": 0.833,
+    "MG": 0.167
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 243
+  },
+  "Summer Sewald": {
+   "fechados": 1287,
+   "ganhos": 828,
+   "win_rate": 0.643,
+   "receita": 1964750.0,
+   "ticket": 2373.0,
+   "ciclo_mediano": 57.0,
+   "abertos": 414,
+   "engaging": 414,
+   "prospecting": 0,
+   "vencidos": 305,
+   "pct_vencidos": 0.737,
+   "sem_conta": 286,
+   "notas": {
+    "D": 178,
+    "C": 159,
+    "B": 51,
+    "A": 26
+   },
+   "receita_esperada": 72964.0,
+   "receita_viva": 72964.0,
+   "mix_series": {
+    "GTX": 0.898,
+    "MG": 0.102
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 249
+  },
+  "Rocco Neubert": {
+   "fechados": 1113,
+   "ganhos": 691,
+   "win_rate": 0.621,
+   "receita": 1960545.0,
+   "ticket": 2837.0,
+   "ciclo_mediano": 45.0,
+   "abertos": 214,
+   "engaging": 214,
+   "prospecting": 0,
+   "vencidos": 157,
+   "pct_vencidos": 0.734,
+   "sem_conta": 142,
+   "notas": {
+    "C": 101,
+    "D": 76,
+    "B": 25,
+    "A": 12
+   },
+   "receita_esperada": 34496.0,
+   "receita_viva": 34496.0,
+   "mix_series": {
+    "GTX": 0.798,
+    "MG": 0.202
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 175
+  },
+  "Celia Rouche": {
+   "fechados": 962,
+   "ganhos": 610,
+   "win_rate": 0.634,
+   "receita": 1603897.0,
+   "ticket": 2629.0,
+   "ciclo_mediano": 61.0,
+   "abertos": 334,
+   "engaging": 334,
+   "prospecting": 0,
+   "vencidos": 257,
+   "pct_vencidos": 0.769,
+   "sem_conta": 232,
+   "notas": {
+    "D": 157,
+    "C": 145,
+    "A": 16,
+    "B": 16
+   },
+   "receita_esperada": 47027.0,
+   "receita_viva": 47027.0,
+   "mix_series": {
+    "GTK": 0.25,
+    "GTX": 0.411,
+    "MG": 0.339
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 179
+  },
+  "Cara Losch": {
+   "fechados": 745,
+   "ganhos": 480,
+   "win_rate": 0.644,
+   "receita": 1130049.0,
+   "ticket": 2354.0,
+   "ciclo_mediano": 58.0,
+   "abertos": 219,
+   "engaging": 219,
+   "prospecting": 0,
+   "vencidos": 169,
+   "pct_vencidos": 0.772,
+   "sem_conta": 154,
+   "notas": {
+    "D": 97,
+    "C": 90,
+    "B": 19,
+    "A": 13
+   },
+   "receita_esperada": 34639.0,
+   "receita_viva": 34639.0,
+   "mix_series": {
+    "GTX": 0.762,
+    "MG": 0.238
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 137
+  },
+  "Dustin Brinkmann": {
+   "fechados": 1186,
+   "ganhos": 747,
+   "win_rate": 0.63,
+   "receita": 1094363.0,
+   "ticket": 1465.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 397,
+   "engaging": 193,
+   "prospecting": 204,
+   "vencidos": 190,
+   "pct_vencidos": 0.984,
+   "sem_conta": 272,
+   "notas": {
+    "D": 189,
+    "C": 128,
+    "E": 80
+   },
+   "receita_esperada": 124368.0,
+   "receita_viva": 124368.0,
+   "mix_series": {
+    "GTX": 0.567,
+    "MG": 0.433
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 213
+  }
+ },
+ "vendedores": {
+  "Darcel Schlecht": {
+   "fechados": 553,
+   "ganhos": 349,
+   "win_rate": 0.631,
+   "receita": 1153214.0,
+   "ticket": 3304.0,
+   "ciclo_mediano": 48.0,
+   "abertos": 194,
+   "engaging": 83,
+   "prospecting": 111,
+   "vencidos": 83,
+   "pct_vencidos": 1.0,
+   "sem_conta": 134,
+   "notas": {
+    "C": 129,
+    "D": 58,
+    "E": 7
+   },
+   "receita_esperada": 156852.0,
+   "receita_viva": 156852.0,
+   "mix_series": {
+    "GTX": 0.894,
+    "MG": 0.106
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 94,
+   "manager": "Melvin Marxen",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.59,
+    0.67
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Vicki Laflamme": {
+   "fechados": 347,
+   "ganhos": 221,
+   "win_rate": 0.637,
+   "receita": 478396.0,
+   "ticket": 2165.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 104,
+   "engaging": 104,
+   "prospecting": 0,
+   "vencidos": 80,
+   "pct_vencidos": 0.769,
+   "sem_conta": 77,
+   "notas": {
+    "D": 52,
+    "C": 41,
+    "A": 7,
+    "B": 4
+   },
+   "receita_esperada": 15895.0,
+   "receita_viva": 15895.0,
+   "mix_series": {
+    "GTX": 0.675,
+    "MG": 0.325
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 68,
+   "manager": "Celia Rouche",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.585,
+    0.686
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Kary Hendrixson": {
+   "fechados": 335,
+   "ganhos": 209,
+   "win_rate": 0.624,
+   "receita": 454298.0,
+   "ticket": 2174.0,
+   "ciclo_mediano": 60.0,
+   "abertos": 103,
+   "engaging": 103,
+   "prospecting": 0,
+   "vencidos": 82,
+   "pct_vencidos": 0.796,
+   "sem_conta": 66,
+   "notas": {
+    "C": 46,
+    "D": 41,
+    "B": 10,
+    "A": 6
+   },
+   "receita_esperada": 15286.0,
+   "receita_viva": 15286.0,
+   "mix_series": {
+    "GTX": 0.937,
+    "MG": 0.063
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 64,
+   "manager": "Summer Sewald",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.571,
+    0.674
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Cassey Cress": {
+   "fechados": 261,
+   "ganhos": 163,
+   "win_rate": 0.625,
+   "receita": 450489.0,
+   "ticket": 2764.0,
+   "ciclo_mediano": 43.0,
+   "abertos": 85,
+   "engaging": 85,
+   "prospecting": 0,
+   "vencidos": 62,
+   "pct_vencidos": 0.729,
+   "sem_conta": 56,
+   "notas": {
+    "C": 45,
+    "D": 28,
+    "B": 9,
+    "A": 3
+   },
+   "receita_esperada": 11004.0,
+   "receita_viva": 11004.0,
+   "mix_series": {
+    "GTX": 0.724,
+    "MG": 0.276
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 39,
+   "manager": "Rocco Neubert",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.564,
+    0.681
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Donn Cantrell": {
+   "fechados": 275,
+   "ganhos": 158,
+   "win_rate": 0.575,
+   "receita": 445860.0,
+   "ticket": 2822.0,
+   "ciclo_mediano": 58.5,
+   "abertos": 0,
+   "engaging": 0,
+   "prospecting": 0,
+   "vencidos": 0,
+   "pct_vencidos": 0.0,
+   "sem_conta": 0,
+   "notas": {},
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.756,
+    "MG": 0.244
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 37,
+   "manager": "Rocco Neubert",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.515,
+    0.632
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Reed Clapper": {
+   "fechados": 237,
+   "ganhos": 155,
+   "win_rate": 0.654,
+   "receita": 438336.0,
+   "ticket": 2828.0,
+   "ciclo_mediano": 39.0,
+   "abertos": 0,
+   "engaging": 0,
+   "prospecting": 0,
+   "vencidos": 0,
+   "pct_vencidos": 0.0,
+   "sem_conta": 0,
+   "notas": {},
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.785,
+    "MG": 0.215
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 38,
+   "manager": "Rocco Neubert",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.591,
+    0.712
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Zane Levy": {
+   "fechados": 261,
+   "ganhos": 161,
+   "win_rate": 0.617,
+   "receita": 430068.0,
+   "ticket": 2671.0,
+   "ciclo_mediano": 53.0,
+   "abertos": 88,
+   "engaging": 88,
+   "prospecting": 0,
+   "vencidos": 57,
+   "pct_vencidos": 0.648,
+   "sem_conta": 59,
+   "notas": {
+    "C": 36,
+    "D": 34,
+    "B": 14,
+    "A": 4
+   },
+   "receita_esperada": 14868.0,
+   "receita_viva": 14868.0,
+   "mix_series": {
+    "GTX": 0.917,
+    "MG": 0.083
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 52,
+   "manager": "Summer Sewald",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.557,
+    0.674
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Corliss Cosme": {
+   "fechados": 229,
+   "ganhos": 150,
+   "win_rate": 0.655,
+   "receita": 421036.0,
+   "ticket": 2807.0,
+   "ciclo_mediano": 56.5,
+   "abertos": 81,
+   "engaging": 81,
+   "prospecting": 0,
+   "vencidos": 63,
+   "pct_vencidos": 0.778,
+   "sem_conta": 54,
+   "notas": {
+    "C": 34,
+    "D": 33,
+    "B": 9,
+    "A": 5
+   },
+   "receita_esperada": 14139.0,
+   "receita_viva": 14139.0,
+   "mix_series": {
+    "GTX": 0.928,
+    "MG": 0.072
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 43,
+   "manager": "Cara Losch",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.591,
+    0.714
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "James Ascencio": {
+   "fechados": 206,
+   "ganhos": 135,
+   "win_rate": 0.655,
+   "receita": 413533.0,
+   "ticket": 3063.0,
+   "ciclo_mediano": 60.0,
+   "abertos": 61,
+   "engaging": 61,
+   "prospecting": 0,
+   "vencidos": 47,
+   "pct_vencidos": 0.77,
+   "sem_conta": 44,
+   "notas": {
+    "C": 29,
+    "D": 20,
+    "A": 6,
+    "B": 6
+   },
+   "receita_esperada": 15894.0,
+   "receita_viva": 15894.0,
+   "mix_series": {
+    "GTX": 0.899,
+    "MG": 0.101
+   },
+   "produto_top": "GTX Plus Pro",
+   "vendas_q4": 45,
+   "manager": "Summer Sewald",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.588,
+    0.717
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Daniell Hammack": {
+   "fechados": 187,
+   "ganhos": 114,
+   "win_rate": 0.61,
+   "receita": 364229.0,
+   "ticket": 3195.0,
+   "ciclo_mediano": 43.0,
+   "abertos": 72,
+   "engaging": 72,
+   "prospecting": 0,
+   "vencidos": 51,
+   "pct_vencidos": 0.708,
+   "sem_conta": 47,
+   "notas": {
+    "C": 33,
+    "D": 23,
+    "B": 12,
+    "A": 4
+   },
+   "receita_esperada": 12881.0,
+   "receita_viva": 12881.0,
+   "mix_series": {
+    "GTX": 0.925,
+    "MG": 0.075
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 27,
+   "manager": "Rocco Neubert",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.538,
+    0.677
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Maureen Marcano": {
+   "fechados": 213,
+   "ganhos": 149,
+   "win_rate": 0.7,
+   "receita": 350395.0,
+   "ticket": 2352.0,
+   "ciclo_mediano": 60.0,
+   "abertos": 72,
+   "engaging": 72,
+   "prospecting": 0,
+   "vencidos": 54,
+   "pct_vencidos": 0.75,
+   "sem_conta": 56,
+   "notas": {
+    "D": 39,
+    "C": 21,
+    "B": 7,
+    "A": 5
+   },
+   "receita_esperada": 12263.0,
+   "receita_viva": 12263.0,
+   "mix_series": {
+    "GTX": 0.904,
+    "MG": 0.096
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 37,
+   "manager": "Summer Sewald",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.635,
+    0.757
+   ],
+   "wr_fora_do_esperado": true
+  },
+  "Gladys Colclough": {
+   "fechados": 232,
+   "ganhos": 135,
+   "win_rate": 0.582,
+   "receita": 345674.0,
+   "ticket": 2561.0,
+   "ciclo_mediano": 62.0,
+   "abertos": 85,
+   "engaging": 36,
+   "prospecting": 49,
+   "vencidos": 36,
+   "pct_vencidos": 1.0,
+   "sem_conta": 55,
+   "notas": {
+    "C": 39,
+    "D": 36,
+    "E": 10
+   },
+   "receita_esperada": 53191.0,
+   "receita_viva": 53191.0,
+   "mix_series": {
+    "GTX": 0.673,
+    "MG": 0.327
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 41,
+   "manager": "Melvin Marxen",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.518,
+    0.644
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Markita Hansen": {
+   "fechados": 227,
+   "ganhos": 130,
+   "win_rate": 0.573,
+   "receita": 328792.0,
+   "ticket": 2529.0,
+   "ciclo_mediano": 65.0,
+   "abertos": 79,
+   "engaging": 79,
+   "prospecting": 0,
+   "vencidos": 60,
+   "pct_vencidos": 0.759,
+   "sem_conta": 52,
+   "notas": {
+    "C": 37,
+    "D": 33,
+    "B": 5,
+    "A": 4
+   },
+   "receita_esperada": 9854.0,
+   "receita_viva": 9854.0,
+   "mix_series": {
+    "GTK": 0.254,
+    "GTX": 0.487,
+    "MG": 0.259
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 35,
+   "manager": "Celia Rouche",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.508,
+    0.635
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Kami Bicknell": {
+   "fechados": 272,
+   "ganhos": 174,
+   "win_rate": 0.64,
+   "receita": 316456.0,
+   "ticket": 1819.0,
+   "ciclo_mediano": 49.0,
+   "abertos": 90,
+   "engaging": 90,
+   "prospecting": 0,
+   "vencidos": 65,
+   "pct_vencidos": 0.722,
+   "sem_conta": 61,
+   "notas": {
+    "D": 44,
+    "C": 27,
+    "B": 14,
+    "A": 5
+   },
+   "receita_esperada": 14653.0,
+   "receita_viva": 14653.0,
+   "mix_series": {
+    "GTX": 0.807,
+    "MG": 0.193
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 51,
+   "manager": "Summer Sewald",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.581,
+    0.694
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Marty Freudenburg": {
+   "fechados": 194,
+   "ganhos": 122,
+   "win_rate": 0.629,
+   "receita": 291195.0,
+   "ticket": 2387.0,
+   "ciclo_mediano": 46.5,
+   "abertos": 87,
+   "engaging": 33,
+   "prospecting": 54,
+   "vencidos": 33,
+   "pct_vencidos": 1.0,
+   "sem_conta": 53,
+   "notas": {
+    "D": 40,
+    "C": 39,
+    "E": 8
+   },
+   "receita_esperada": 49507.0,
+   "receita_viva": 49507.0,
+   "mix_series": {
+    "GTX": 0.763,
+    "MG": 0.237
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 39,
+   "manager": "Melvin Marxen",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.559,
+    0.694
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Elease Gluck": {
+   "fechados": 126,
+   "ganhos": 80,
+   "win_rate": 0.635,
+   "receita": 289195.0,
+   "ticket": 3615.0,
+   "ciclo_mediano": 17.5,
+   "abertos": 51,
+   "engaging": 51,
+   "prospecting": 0,
+   "vencidos": 39,
+   "pct_vencidos": 0.765,
+   "sem_conta": 33,
+   "notas": {
+    "D": 25,
+    "C": 21,
+    "B": 3,
+    "A": 2
+   },
+   "receita_esperada": 5283.0,
+   "receita_viva": 5283.0,
+   "mix_series": {
+    "GTK": 0.638,
+    "GTX": 0.202,
+    "MG": 0.159
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 23,
+   "manager": "Celia Rouche",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.548,
+    0.714
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Jonathan Berthelot": {
+   "fechados": 264,
+   "ganhos": 171,
+   "win_rate": 0.648,
+   "receita": 284886.0,
+   "ticket": 1666.0,
+   "ciclo_mediano": 56.0,
+   "abertos": 81,
+   "engaging": 33,
+   "prospecting": 48,
+   "vencidos": 33,
+   "pct_vencidos": 1.0,
+   "sem_conta": 58,
+   "notas": {
+    "D": 57,
+    "C": 18,
+    "E": 6
+   },
+   "receita_esperada": 36000.0,
+   "receita_viva": 36000.0,
+   "mix_series": {
+    "GTX": 0.889,
+    "MG": 0.111
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 46,
+   "manager": "Melvin Marxen",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.588,
+    0.703
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Anna Snelling": {
+   "fechados": 336,
+   "ganhos": 208,
+   "win_rate": 0.619,
+   "receita": 275056.0,
+   "ticket": 1322.0,
+   "ciclo_mediano": 59.5,
+   "abertos": 112,
+   "engaging": 57,
+   "prospecting": 55,
+   "vencidos": 56,
+   "pct_vencidos": 0.982,
+   "sem_conta": 69,
+   "notas": {
+    "D": 50,
+    "C": 35,
+    "E": 27
+   },
+   "receita_esperada": 31956.0,
+   "receita_viva": 31956.0,
+   "mix_series": {
+    "GTX": 0.717,
+    "MG": 0.283
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 57,
+   "manager": "Dustin Brinkmann",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.566,
+    0.669
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Hayden Neloms": {
+   "fechados": 152,
+   "ganhos": 107,
+   "win_rate": 0.704,
+   "receita": 272111.0,
+   "ticket": 2543.0,
+   "ciclo_mediano": 54.0,
+   "abertos": 50,
+   "engaging": 50,
+   "prospecting": 0,
+   "vencidos": 44,
+   "pct_vencidos": 0.88,
+   "sem_conta": 36,
+   "notas": {
+    "C": 30,
+    "D": 18,
+    "B": 2
+   },
+   "receita_esperada": 1969.0,
+   "receita_viva": 1969.0,
+   "mix_series": {
+    "GTX": 0.264,
+    "MG": 0.736
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 32,
+   "manager": "Celia Rouche",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.627,
+    0.771
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Boris Faz": {
+   "fechados": 153,
+   "ganhos": 101,
+   "win_rate": 0.66,
+   "receita": 261631.0,
+   "ticket": 2590.0,
+   "ciclo_mediano": 45.0,
+   "abertos": 57,
+   "engaging": 57,
+   "prospecting": 0,
+   "vencidos": 44,
+   "pct_vencidos": 0.772,
+   "sem_conta": 39,
+   "notas": {
+    "D": 25,
+    "C": 23,
+    "A": 5,
+    "B": 4
+   },
+   "receita_esperada": 10611.0,
+   "receita_viva": 10611.0,
+   "mix_series": {
+    "GTX": 0.843,
+    "MG": 0.157
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 34,
+   "manager": "Rocco Neubert",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.582,
+    0.73
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Rosalina Dieter": {
+   "fechados": 110,
+   "ganhos": 72,
+   "win_rate": 0.655,
+   "receita": 235403.0,
+   "ticket": 3269.0,
+   "ciclo_mediano": 64.5,
+   "abertos": 50,
+   "engaging": 50,
+   "prospecting": 0,
+   "vencidos": 34,
+   "pct_vencidos": 0.68,
+   "sem_conta": 34,
+   "notas": {
+    "D": 29,
+    "C": 16,
+    "A": 3,
+    "B": 2
+   },
+   "receita_esperada": 14026.0,
+   "receita_viva": 14026.0,
+   "mix_series": {
+    "GTK": 0.563,
+    "GTX": 0.195,
+    "MG": 0.242
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 21,
+   "manager": "Celia Rouche",
+   "regional_office": "West",
+   "wr_ic95": [
+    0.562,
+    0.737
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Rosie Papadopoulos": {
+   "fechados": 121,
+   "ganhos": 78,
+   "win_rate": 0.645,
+   "receita": 230169.0,
+   "ticket": 2951.0,
+   "ciclo_mediano": 35.0,
+   "abertos": 39,
+   "engaging": 39,
+   "prospecting": 0,
+   "vencidos": 33,
+   "pct_vencidos": 0.846,
+   "sem_conta": 24,
+   "notas": {
+    "C": 21,
+    "D": 13,
+    "A": 4,
+    "B": 1
+   },
+   "receita_esperada": 8069.0,
+   "receita_viva": 8069.0,
+   "mix_series": {
+    "GTX": 0.803,
+    "MG": 0.197
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 21,
+   "manager": "Cara Losch",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.556,
+    0.724
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Cecily Lampkin": {
+   "fechados": 160,
+   "ganhos": 107,
+   "win_rate": 0.669,
+   "receita": 229800.0,
+   "ticket": 2148.0,
+   "ciclo_mediano": 18.0,
+   "abertos": 43,
+   "engaging": 19,
+   "prospecting": 24,
+   "vencidos": 19,
+   "pct_vencidos": 1.0,
+   "sem_conta": 33,
+   "notas": {
+    "C": 20,
+    "D": 17,
+    "E": 6
+   },
+   "receita_esperada": 23464.0,
+   "receita_viva": 23464.0,
+   "mix_series": {
+    "GTX": 0.499,
+    "MG": 0.501
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 33,
+   "manager": "Dustin Brinkmann",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.593,
+    0.737
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Moses Frase": {
+   "fechados": 195,
+   "ganhos": 129,
+   "win_rate": 0.662,
+   "receita": 207182.0,
+   "ticket": 1606.0,
+   "ciclo_mediano": 78.0,
+   "abertos": 65,
+   "engaging": 34,
+   "prospecting": 31,
+   "vencidos": 34,
+   "pct_vencidos": 1.0,
+   "sem_conta": 44,
+   "notas": {
+    "D": 33,
+    "C": 26,
+    "E": 6
+   },
+   "receita_esperada": 23641.0,
+   "receita_viva": 23641.0,
+   "mix_series": {
+    "GTX": 0.559,
+    "MG": 0.441
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 36,
+   "manager": "Dustin Brinkmann",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.593,
+    0.724
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Garret Kinder": {
+   "fechados": 123,
+   "ganhos": 75,
+   "win_rate": 0.61,
+   "receita": 197773.0,
+   "ticket": 2637.0,
+   "ciclo_mediano": 59.0,
+   "abertos": 0,
+   "engaging": 0,
+   "prospecting": 0,
+   "vencidos": 0,
+   "pct_vencidos": 0.0,
+   "sem_conta": 0,
+   "notas": {},
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.727,
+    "MG": 0.273
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 16,
+   "manager": "Cara Losch",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.521,
+    0.691
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Lajuana Vencill": {
+   "fechados": 231,
+   "ganhos": 127,
+   "win_rate": 0.55,
+   "receita": 194632.0,
+   "ticket": 1533.0,
+   "ciclo_mediano": 72.0,
+   "abertos": 80,
+   "engaging": 40,
+   "prospecting": 40,
+   "vencidos": 39,
+   "pct_vencidos": 0.975,
+   "sem_conta": 57,
+   "notas": {
+    "D": 47,
+    "C": 25,
+    "E": 8
+   },
+   "receita_esperada": 23644.0,
+   "receita_viva": 23644.0,
+   "mix_series": {
+    "GTX": 0.519,
+    "MG": 0.481
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 36,
+   "manager": "Dustin Brinkmann",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.485,
+    0.613
+   ],
+   "wr_fora_do_esperado": true
+  },
+  "Versie Hillebrand": {
+   "fechados": 264,
+   "ganhos": 176,
+   "win_rate": 0.667,
+   "receita": 187693.0,
+   "ticket": 1066.0,
+   "ciclo_mediano": 49.0,
+   "abertos": 97,
+   "engaging": 43,
+   "prospecting": 54,
+   "vencidos": 42,
+   "pct_vencidos": 0.977,
+   "sem_conta": 69,
+   "notas": {
+    "D": 42,
+    "E": 33,
+    "C": 22
+   },
+   "receita_esperada": 21663.0,
+   "receita_viva": 21663.0,
+   "mix_series": {
+    "GTX": 0.486,
+    "MG": 0.514
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 51,
+   "manager": "Dustin Brinkmann",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.608,
+    0.721
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Niesha Huffines": {
+   "fechados": 175,
+   "ganhos": 105,
+   "win_rate": 0.6,
+   "receita": 176961.0,
+   "ticket": 1685.0,
+   "ciclo_mediano": 50.0,
+   "abertos": 64,
+   "engaging": 30,
+   "prospecting": 34,
+   "vencidos": 28,
+   "pct_vencidos": 0.933,
+   "sem_conta": 39,
+   "notas": {
+    "D": 37,
+    "C": 17,
+    "E": 9,
+    "B": 1
+   },
+   "receita_esperada": 21240.0,
+   "receita_viva": 21240.0,
+   "mix_series": {
+    "GTX": 0.768,
+    "MG": 0.232
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 23,
+   "manager": "Melvin Marxen",
+   "regional_office": "Central",
+   "wr_ic95": [
+    0.526,
+    0.67
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Wilburn Farren": {
+   "fechados": 79,
+   "ganhos": 55,
+   "win_rate": 0.696,
+   "receita": 157640.0,
+   "ticket": 2866.0,
+   "ciclo_mediano": 66.0,
+   "abertos": 31,
+   "engaging": 31,
+   "prospecting": 0,
+   "vencidos": 22,
+   "pct_vencidos": 0.71,
+   "sem_conta": 28,
+   "notas": {
+    "C": 12,
+    "D": 10,
+    "B": 5,
+    "A": 4
+   },
+   "receita_esperada": 10243.0,
+   "receita_viva": 10243.0,
+   "mix_series": {
+    "GTX": 0.55,
+    "MG": 0.45
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 22,
+   "manager": "Cara Losch",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.588,
+    0.787
+   ],
+   "wr_fora_do_esperado": false
+  },
+  "Violet Mclelland": {
+   "fechados": 193,
+   "ganhos": 122,
+   "win_rate": 0.632,
+   "receita": 123431.0,
+   "ticket": 1012.0,
+   "ciclo_mediano": 71.0,
+   "abertos": 68,
+   "engaging": 68,
+   "prospecting": 0,
+   "vencidos": 51,
+   "pct_vencidos": 0.75,
+   "sem_conta": 48,
+   "notas": {
+    "D": 41,
+    "C": 23,
+    "B": 4
+   },
+   "receita_esperada": 2188.0,
+   "receita_viva": 2188.0,
+   "mix_series": {
+    "GTX": 0.449,
+    "MG": 0.551
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 35,
+   "manager": "Cara Losch",
+   "regional_office": "East",
+   "wr_ic95": [
+    0.562,
+    0.697
+   ],
+   "wr_fora_do_esperado": false
+  }
+ },
+ "contas": {
+  "Kan-code": {
+   "fechados": 187,
+   "ganhos": 115,
+   "win_rate": 0.615,
+   "receita": 341455.0,
+   "ticket": 2969.0,
+   "ciclo_mediano": 53.0,
+   "abertos": 9,
+   "engaging": 8,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.625,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 3,
+    "A": 1
+   },
+   "receita_esperada": 4145.0,
+   "receita_viva": 4145.0,
+   "mix_series": {
+    "GTK": 0.076,
+    "GTX": 0.721,
+    "MG": 0.204
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 29,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 24,
+   "sector": "software",
+   "year_established": 1982,
+   "revenue": 11698.03,
+   "employees": 34288,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.034,
+   "grupo": "Kan-code"
+  },
+  "Konex": {
+   "fechados": 171,
+   "ganhos": 108,
+   "win_rate": 0.632,
+   "receita": 269245.0,
+   "ticket": 2493.0,
+   "ciclo_mediano": 24.5,
+   "abertos": 7,
+   "engaging": 4,
+   "prospecting": 3,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "C": 2,
+    "A": 1,
+    "E": 1
+   },
+   "receita_esperada": 4316.0,
+   "receita_viva": 4316.0,
+   "mix_series": {
+    "GTX": 0.721,
+    "MG": 0.279
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 31,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-13",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 23,
+   "sector": "technology",
+   "year_established": 1980,
+   "revenue": 7708.38,
+   "employees": 13756,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.061,
+   "grupo": "Konex"
+  },
+  "Condax": {
+   "fechados": 159,
+   "ganhos": 105,
+   "win_rate": 0.66,
+   "receita": 206410.0,
+   "ticket": 1966.0,
+   "ciclo_mediano": 67.0,
+   "abertos": 11,
+   "engaging": 8,
+   "prospecting": 3,
+   "vencidos": 6,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "C": 6,
+    "D": 4,
+    "B": 1
+   },
+   "receita_esperada": 5730.0,
+   "receita_viva": 5730.0,
+   "mix_series": {
+    "GTX": 0.836,
+    "MG": 0.164
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 39,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 30,
+   "sector": "medical",
+   "year_established": 2017,
+   "revenue": 4.54,
+   "employees": 9,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.082,
+   "grupo": "Condax"
+  },
+  "Cheers": {
+   "fechados": 90,
+   "ganhos": 57,
+   "win_rate": 0.633,
+   "receita": 198020.0,
+   "ticket": 3474.0,
+   "ciclo_mediano": 38.0,
+   "abertos": 8,
+   "engaging": 7,
+   "prospecting": 1,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3,
+    "B": 1
+   },
+   "receita_esperada": 2659.0,
+   "receita_viva": 2659.0,
+   "mix_series": {
+    "GTK": 0.417,
+    "GTX": 0.397,
+    "MG": 0.186
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 17,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-05",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 14,
+   "sector": "entertainment",
+   "year_established": 1993,
+   "revenue": 4269.9,
+   "employees": 6472,
+   "office_location": "United States",
+   "subsidiary_of": "Massive Dynamic",
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.101,
+   "grupo": "Massive Dynamic"
+  },
+  "Hottechi": {
+   "fechados": 193,
+   "ganhos": 111,
+   "win_rate": 0.575,
+   "receita": 194957.0,
+   "ticket": 1756.0,
+   "ciclo_mediano": 61.0,
+   "abertos": 7,
+   "engaging": 5,
+   "prospecting": 2,
+   "vencidos": 4,
+   "pct_vencidos": 0.8,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 487.0,
+   "receita_viva": 487.0,
+   "mix_series": {
+    "GTX": 0.75,
+    "MG": 0.25
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 28,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 20,
+   "sector": "technology",
+   "year_established": 1997,
+   "revenue": 8170.38,
+   "employees": 16499,
+   "office_location": "Korea",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.121,
+   "grupo": "Hottechi"
+  },
+  "Goodsilron": {
+   "fechados": 88,
+   "ganhos": 65,
+   "win_rate": 0.739,
+   "receita": 182522.0,
+   "ticket": 2808.0,
+   "ciclo_mediano": 20.0,
+   "abertos": 7,
+   "engaging": 5,
+   "prospecting": 2,
+   "vencidos": 3,
+   "pct_vencidos": 0.6,
+   "sem_conta": 0,
+   "notas": {
+    "B": 2,
+    "D": 2,
+    "E": 2,
+    "C": 1
+   },
+   "receita_esperada": 620.0,
+   "receita_viva": 620.0,
+   "mix_series": {
+    "GTK": 0.162,
+    "GTX": 0.707,
+    "MG": 0.131
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 15,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 16,
+   "sector": "marketing",
+   "year_established": 2000,
+   "revenue": 2952.73,
+   "employees": 5107,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.139,
+   "grupo": "Goodsilron"
+  },
+  "Treequote": {
+   "fechados": 106,
+   "ganhos": 65,
+   "win_rate": 0.613,
+   "receita": 176751.0,
+   "ticket": 2719.0,
+   "ciclo_mediano": 66.0,
+   "abertos": 10,
+   "engaging": 9,
+   "prospecting": 1,
+   "vencidos": 8,
+   "pct_vencidos": 0.889,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "C": 4,
+    "A": 1
+   },
+   "receita_esperada": 4028.0,
+   "receita_viva": 4028.0,
+   "mix_series": {
+    "GTX": 0.757,
+    "MG": 0.243
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 23,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "telecommunications",
+   "year_established": 1988,
+   "revenue": 5266.09,
+   "employees": 8595,
+   "office_location": "United States",
+   "subsidiary_of": "Sonron",
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.157,
+   "grupo": "Sonron"
+  },
+  "Warephase": {
+   "fechados": 101,
+   "ganhos": 70,
+   "win_rate": 0.693,
+   "receita": 170046.0,
+   "ticket": 2429.0,
+   "ciclo_mediano": 65.5,
+   "abertos": 5,
+   "engaging": 4,
+   "prospecting": 1,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 2,
+    "B": 1
+   },
+   "receita_esperada": 2417.0,
+   "receita_viva": 2417.0,
+   "mix_series": {
+    "GTX": 0.754,
+    "MG": 0.246
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 21,
+   "dias_desde_ultima_compra": 5,
+   "cliente_desde": "2017-03-24",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "services",
+   "year_established": 1997,
+   "revenue": 2041.73,
+   "employees": 5276,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.174,
+   "grupo": "Warephase"
+  },
+  "Xx-holding": {
+   "fechados": 79,
+   "ganhos": 48,
+   "win_rate": 0.608,
+   "receita": 169357.0,
+   "ticket": 3528.0,
+   "ciclo_mediano": 60.5,
+   "abertos": 8,
+   "engaging": 8,
+   "prospecting": 0,
+   "vencidos": 5,
+   "pct_vencidos": 0.625,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3,
+    "B": 2
+   },
+   "receita_esperada": 685.0,
+   "receita_viva": 685.0,
+   "mix_series": {
+    "GTK": 0.327,
+    "GTX": 0.5,
+    "MG": 0.173
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 13,
+   "cliente_desde": "2017-03-06",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 14,
+   "sector": "finance",
+   "year_established": 1993,
+   "revenue": 7537.24,
+   "employees": 20293,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.191,
+   "grupo": "Xx-holding"
+  },
+  "Isdom": {
+   "fechados": 112,
+   "ganhos": 65,
+   "win_rate": 0.58,
+   "receita": 164683.0,
+   "ticket": 2534.0,
+   "ciclo_mediano": 20.0,
+   "abertos": 7,
+   "engaging": 6,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3
+   },
+   "receita_esperada": 454.0,
+   "receita_viva": 454.0,
+   "mix_series": {
+    "GTX": 0.7,
+    "MG": 0.3
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "medical",
+   "year_established": 2002,
+   "revenue": 3178.24,
+   "employees": 4540,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.207,
+   "grupo": "Isdom"
+  },
+  "Singletechno": {
+   "fechados": 104,
+   "ganhos": 72,
+   "win_rate": 0.692,
+   "receita": 163339.0,
+   "ticket": 2269.0,
+   "ciclo_mediano": 68.0,
+   "abertos": 8,
+   "engaging": 7,
+   "prospecting": 1,
+   "vencidos": 7,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 4
+   },
+   "receita_esperada": 1392.0,
+   "receita_viva": 1392.0,
+   "mix_series": {
+    "GTX": 0.716,
+    "MG": 0.284
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 22,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "retail",
+   "year_established": 1996,
+   "revenue": 2214.94,
+   "employees": 5374,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.224,
+   "grupo": "Singletechno"
+  },
+  "Mathtouch": {
+   "fechados": 81,
+   "ganhos": 52,
+   "win_rate": 0.642,
+   "receita": 163339.0,
+   "ticket": 3141.0,
+   "ciclo_mediano": 52.5,
+   "abertos": 7,
+   "engaging": 7,
+   "prospecting": 0,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 6,
+    "C": 1
+   },
+   "receita_esperada": 4.0,
+   "receita_viva": 4.0,
+   "mix_series": {
+    "GTX": 0.828,
+    "MG": 0.172
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 13,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "marketing",
+   "year_established": 1984,
+   "revenue": 3027.46,
+   "employees": 9516,
+   "office_location": "Jordan",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.24,
+   "grupo": "Mathtouch"
+  },
+  "Scotfind": {
+   "fechados": 98,
+   "ganhos": 67,
+   "win_rate": 0.684,
+   "receita": 162725.0,
+   "ticket": 2429.0,
+   "ciclo_mediano": 47.0,
+   "abertos": 7,
+   "engaging": 6,
+   "prospecting": 1,
+   "vencidos": 4,
+   "pct_vencidos": 0.667,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "B": 1,
+    "D": 1,
+    "E": 1
+   },
+   "receita_esperada": 254.0,
+   "receita_viva": 254.0,
+   "mix_series": {
+    "GTX": 0.779,
+    "MG": 0.221
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 8,
+   "cliente_desde": "2017-03-06",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "software",
+   "year_established": 1996,
+   "revenue": 6354.87,
+   "employees": 16780,
+   "office_location": "United States",
+   "subsidiary_of": "Bubba Gump",
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.256,
+   "grupo": "Bubba Gump"
+  },
+  "Plussunin": {
+   "fechados": 91,
+   "ganhos": 55,
+   "win_rate": 0.604,
+   "receita": 155195.0,
+   "ticket": 2822.0,
+   "ciclo_mediano": 46.0,
+   "abertos": 12,
+   "engaging": 7,
+   "prospecting": 5,
+   "vencidos": 7,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 6,
+    "C": 4,
+    "E": 2
+   },
+   "receita_esperada": 2971.0,
+   "receita_viva": 2971.0,
+   "mix_series": {
+    "GTX": 0.738,
+    "MG": 0.262
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-10",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 17,
+   "sector": "retail",
+   "year_established": 2003,
+   "revenue": 1419.98,
+   "employees": 4018,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.272,
+   "grupo": "Plussunin"
+  },
+  "Umbrella Corporation": {
+   "fechados": 77,
+   "ganhos": 48,
+   "win_rate": 0.623,
+   "receita": 152701.0,
+   "ticket": 3181.0,
+   "ciclo_mediano": 29.0,
+   "abertos": 7,
+   "engaging": 7,
+   "prospecting": 0,
+   "vencidos": 7,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 2
+   },
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.795,
+    "MG": 0.205
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 16,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "finance",
+   "year_established": 1998,
+   "revenue": 2022.14,
+   "employees": 5113,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.287,
+   "grupo": "Umbrella Corporation"
+  },
+  "Rangreen": {
+   "fechados": 100,
+   "ganhos": 75,
+   "win_rate": 0.75,
+   "receita": 151777.0,
+   "ticket": 2024.0,
+   "ciclo_mediano": 71.0,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3,
+    "A": 1,
+    "E": 1
+   },
+   "receita_esperada": 3483.0,
+   "receita_viva": 3483.0,
+   "mix_series": {
+    "GTX": 0.599,
+    "MG": 0.401
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 28,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "technology",
+   "year_established": 1987,
+   "revenue": 2938.67,
+   "employees": 8775,
+   "office_location": "Panama",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.302,
+   "grupo": "Rangreen"
+  },
+  "Donquadtech": {
+   "fechados": 77,
+   "ganhos": 55,
+   "win_rate": 0.714,
+   "receita": 147976.0,
+   "ticket": 2690.0,
+   "ciclo_mediano": 67.0,
+   "abertos": 14,
+   "engaging": 9,
+   "prospecting": 5,
+   "vencidos": 8,
+   "pct_vencidos": 0.889,
+   "sem_conta": 0,
+   "notas": {
+    "C": 8,
+    "D": 6
+   },
+   "receita_esperada": 5473.0,
+   "receita_viva": 5473.0,
+   "mix_series": {
+    "GTX": 0.81,
+    "MG": 0.19
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 19,
+   "sector": "technology",
+   "year_established": 1992,
+   "revenue": 1712.68,
+   "employees": 3194,
+   "office_location": "United States",
+   "subsidiary_of": "Acme Corporation",
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.317,
+   "grupo": "Acme Corporation"
+  },
+  "Plexzap": {
+   "fechados": 74,
+   "ganhos": 47,
+   "win_rate": 0.635,
+   "receita": 144976.0,
+   "ticket": 3085.0,
+   "ciclo_mediano": 67.0,
+   "abertos": 8,
+   "engaging": 4,
+   "prospecting": 4,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "B": 1,
+    "C": 1,
+    "E": 1
+   },
+   "receita_esperada": 3731.0,
+   "receita_viva": 3731.0,
+   "mix_series": {
+    "GTK": 0.172,
+    "GTX": 0.559,
+    "MG": 0.269
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 7,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 15,
+   "sector": "retail",
+   "year_established": 2001,
+   "revenue": 2437.85,
+   "employees": 4874,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.331,
+   "grupo": "Plexzap"
+  },
+  "Stanredtax": {
+   "fechados": 100,
+   "ganhos": 69,
+   "win_rate": 0.69,
+   "receita": 142711.0,
+   "ticket": 2068.0,
+   "ciclo_mediano": 20.0,
+   "abertos": 6,
+   "engaging": 4,
+   "prospecting": 2,
+   "vencidos": 2,
+   "pct_vencidos": 0.5,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3
+   },
+   "receita_esperada": 594.0,
+   "receita_viva": 594.0,
+   "mix_series": {
+    "GTX": 0.662,
+    "MG": 0.338
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 26,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "finance",
+   "year_established": 1987,
+   "revenue": 1698.2,
+   "employees": 3798,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.346,
+   "grupo": "Stanredtax"
+  },
+  "Inity": {
+   "fechados": 100,
+   "ganhos": 68,
+   "win_rate": 0.68,
+   "receita": 141858.0,
+   "ticket": 2086.0,
+   "ciclo_mediano": 46.5,
+   "abertos": 13,
+   "engaging": 10,
+   "prospecting": 3,
+   "vencidos": 8,
+   "pct_vencidos": 0.8,
+   "sem_conta": 0,
+   "notas": {
+    "C": 7,
+    "D": 4,
+    "A": 1,
+    "B": 1
+   },
+   "receita_esperada": 6033.0,
+   "receita_viva": 6033.0,
+   "mix_series": {
+    "GTX": 0.852,
+    "MG": 0.148
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 21,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "marketing",
+   "year_established": 1986,
+   "revenue": 2403.58,
+   "employees": 8801,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.36,
+   "grupo": "Inity"
+  },
+  "Codehow": {
+   "fechados": 117,
+   "ganhos": 72,
+   "win_rate": 0.615,
+   "receita": 140183.0,
+   "ticket": 1947.0,
+   "ciclo_mediano": 72.5,
+   "abertos": 4,
+   "engaging": 2,
+   "prospecting": 2,
+   "vencidos": 2,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "E": 2,
+    "C": 1,
+    "D": 1
+   },
+   "receita_esperada": 46.0,
+   "receita_viva": 46.0,
+   "mix_series": {
+    "GTX": 0.726,
+    "MG": 0.274
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 19,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 11,
+   "sector": "software",
+   "year_established": 1998,
+   "revenue": 2714.9,
+   "employees": 2641,
+   "office_location": "United States",
+   "subsidiary_of": "Acme Corporation",
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.374,
+   "grupo": "Acme Corporation"
+  },
+  "Labdrill": {
+   "fechados": 71,
+   "ganhos": 46,
+   "win_rate": 0.648,
+   "receita": 140086.0,
+   "ticket": 3045.0,
+   "ciclo_mediano": 75.5,
+   "abertos": 10,
+   "engaging": 9,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.556,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 2,
+    "A": 1,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 1788.0,
+   "receita_viva": 1788.0,
+   "mix_series": {
+    "GTK": 0.195,
+    "GTX": 0.5,
+    "MG": 0.305
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 17,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-09",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 13,
+   "sector": "medical",
+   "year_established": 1985,
+   "revenue": 2741.37,
+   "employees": 9226,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.388,
+   "grupo": "Labdrill"
+  },
+  "Zotware": {
+   "fechados": 70,
+   "ganhos": 47,
+   "win_rate": 0.671,
+   "receita": 138339.0,
+   "ticket": 2943.0,
+   "ciclo_mediano": 37.0,
+   "abertos": 5,
+   "engaging": 5,
+   "prospecting": 0,
+   "vencidos": 4,
+   "pct_vencidos": 0.8,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "B": 1,
+    "C": 1
+   },
+   "receita_esperada": 311.0,
+   "receita_viva": 311.0,
+   "mix_series": {
+    "GTX": 0.78,
+    "MG": 0.22
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-15",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "software",
+   "year_established": 1979,
+   "revenue": 4478.47,
+   "employees": 13809,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.402,
+   "grupo": "Zotware"
+  },
+  "Xx-zobam": {
+   "fechados": 83,
+   "ganhos": 46,
+   "win_rate": 0.554,
+   "receita": 135346.0,
+   "ticket": 2942.0,
+   "ciclo_mediano": 17.5,
+   "abertos": 11,
+   "engaging": 7,
+   "prospecting": 4,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "C": 6,
+    "D": 4,
+    "B": 1
+   },
+   "receita_esperada": 4232.0,
+   "receita_viva": 4232.0,
+   "mix_series": {
+    "GTX": 0.636,
+    "MG": 0.364
+   },
+   "produto_top": "MG Advanced",
+   "vendas_q4": 7,
+   "dias_desde_ultima_compra": 5,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 18,
+   "sector": "entertainment",
+   "year_established": 1989,
+   "revenue": 3838.39,
+   "employees": 8274,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.415,
+   "grupo": "Xx-zobam"
+  },
+  "Gekko & Co": {
+   "fechados": 85,
+   "ganhos": 60,
+   "win_rate": 0.706,
+   "receita": 134731.0,
+   "ticket": 2246.0,
+   "ciclo_mediano": 43.5,
+   "abertos": 3,
+   "engaging": 3,
+   "prospecting": 0,
+   "vencidos": 3,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 2,
+    "C": 1
+   },
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.764,
+    "MG": 0.236
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 21,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "retail",
+   "year_established": 1990,
+   "revenue": 2520.83,
+   "employees": 3502,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.429,
+   "grupo": "Gekko & Co"
+  },
+  "Y-corporation": {
+   "fechados": 85,
+   "ganhos": 54,
+   "win_rate": 0.635,
+   "receita": 131427.0,
+   "ticket": 2434.0,
+   "ciclo_mediano": 64.0,
+   "abertos": 7,
+   "engaging": 7,
+   "prospecting": 0,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 3
+   },
+   "receita_esperada": 71.0,
+   "receita_viva": 71.0,
+   "mix_series": {
+    "GTK": 0.192,
+    "GTX": 0.654,
+    "MG": 0.153
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 6,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 13,
+   "sector": "employment",
+   "year_established": 1983,
+   "revenue": 2871.35,
+   "employees": 9561,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.442,
+   "grupo": "Y-corporation"
+  },
+  "Dontechi": {
+   "fechados": 117,
+   "ganhos": 70,
+   "win_rate": 0.598,
+   "receita": 128048.0,
+   "ticket": 1829.0,
+   "ciclo_mediano": 69.0,
+   "abertos": 12,
+   "engaging": 9,
+   "prospecting": 3,
+   "vencidos": 9,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 8,
+    "C": 3,
+    "E": 1
+   },
+   "receita_esperada": 2227.0,
+   "receita_viva": 2227.0,
+   "mix_series": {
+    "GTX": 0.659,
+    "MG": 0.341
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 16,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "software",
+   "year_established": 1982,
+   "revenue": 4618.0,
+   "employees": 10083,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.455,
+   "grupo": "Dontechi"
+  },
+  "Finjob": {
+   "fechados": 81,
+   "ganhos": 57,
+   "win_rate": 0.704,
+   "receita": 127569.0,
+   "ticket": 2238.0,
+   "ciclo_mediano": 59.0,
+   "abertos": 8,
+   "engaging": 4,
+   "prospecting": 4,
+   "vencidos": 4,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 3
+   },
+   "receita_esperada": 7011.0,
+   "receita_viva": 7011.0,
+   "mix_series": {
+    "GTK": 0.194,
+    "GTX": 0.454,
+    "MG": 0.352
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 21,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 15,
+   "sector": "employment",
+   "year_established": 1988,
+   "revenue": 2059.9,
+   "employees": 3644,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.467,
+   "grupo": "Finjob"
+  },
+  "Funholding": {
+   "fechados": 99,
+   "ganhos": 59,
+   "win_rate": 0.596,
+   "receita": 127050.0,
+   "ticket": 2153.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 10,
+   "engaging": 9,
+   "prospecting": 1,
+   "vencidos": 9,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 7,
+    "D": 3
+   },
+   "receita_esperada": 1392.0,
+   "receita_viva": 1392.0,
+   "mix_series": {
+    "GTX": 0.809,
+    "MG": 0.191
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 12,
+   "dias_desde_ultima_compra": 11,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "finance",
+   "year_established": 1991,
+   "revenue": 2819.5,
+   "employees": 7227,
+   "office_location": "United States",
+   "subsidiary_of": "Golddex",
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.48,
+   "grupo": "Golddex"
+  },
+  "Fasehatice": {
+   "fechados": 81,
+   "ganhos": 49,
+   "win_rate": 0.605,
+   "receita": 127009.0,
+   "ticket": 2592.0,
+   "ciclo_mediano": 51.0,
+   "abertos": 4,
+   "engaging": 2,
+   "prospecting": 2,
+   "vencidos": 1,
+   "pct_vencidos": 0.5,
+   "sem_conta": 0,
+   "notas": {
+    "D": 2,
+    "B": 1,
+    "C": 1
+   },
+   "receita_esperada": 1825.0,
+   "receita_viva": 1825.0,
+   "mix_series": {
+    "GTX": 0.863,
+    "MG": 0.137
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 12,
+   "cliente_desde": "2017-03-07",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "retail",
+   "year_established": 1990,
+   "revenue": 4968.91,
+   "employees": 7523,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.493,
+   "grupo": "Fasehatice"
+  },
+  "Ron-tech": {
+   "fechados": 107,
+   "ganhos": 70,
+   "win_rate": 0.654,
+   "receita": 125481.0,
+   "ticket": 1793.0,
+   "ciclo_mediano": 27.0,
+   "abertos": 5,
+   "engaging": 2,
+   "prospecting": 3,
+   "vencidos": 2,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 1
+   },
+   "receita_esperada": 5348.0,
+   "receita_viva": 5348.0,
+   "mix_series": {
+    "GTX": 0.662,
+    "MG": 0.338
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 17,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 11,
+   "sector": "medical",
+   "year_established": 1992,
+   "revenue": 3922.42,
+   "employees": 6837,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.505,
+   "grupo": "Ron-tech"
+  },
+  "Conecom": {
+   "fechados": 88,
+   "ganhos": 54,
+   "win_rate": 0.614,
+   "receita": 125310.0,
+   "ticket": 2321.0,
+   "ciclo_mediano": 51.5,
+   "abertos": 9,
+   "engaging": 6,
+   "prospecting": 3,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3,
+    "E": 2,
+    "A": 1
+   },
+   "receita_esperada": 2068.0,
+   "receita_viva": 2068.0,
+   "mix_series": {
+    "GTX": 0.826,
+    "MG": 0.174
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "technology",
+   "year_established": 2005,
+   "revenue": 1520.66,
+   "employees": 1806,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.518,
+   "grupo": "Conecom"
+  },
+  "Ganjaflex": {
+   "fechados": 75,
+   "ganhos": 46,
+   "win_rate": 0.613,
+   "receita": 123506.0,
+   "ticket": 2685.0,
+   "ciclo_mediano": 69.5,
+   "abertos": 6,
+   "engaging": 4,
+   "prospecting": 2,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 1,
+    "E": 1
+   },
+   "receita_esperada": 1419.0,
+   "receita_viva": 1419.0,
+   "mix_series": {
+    "GTX": 0.804,
+    "MG": 0.196
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 17,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-06",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "retail",
+   "year_established": 1995,
+   "revenue": 5158.71,
+   "employees": 17479,
+   "office_location": "Japan",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.53,
+   "grupo": "Ganjaflex"
+  },
+  "Lexiqvolax": {
+   "fechados": 66,
+   "ganhos": 39,
+   "win_rate": 0.591,
+   "receita": 121418.0,
+   "ticket": 3113.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 4,
+   "pct_vencidos": 0.571,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 3,
+    "A": 1,
+    "B": 1
+   },
+   "receita_esperada": 2308.0,
+   "receita_viva": 2308.0,
+   "mix_series": {
+    "GTK": 0.196,
+    "GTX": 0.749,
+    "MG": 0.056
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-18",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 14,
+   "sector": "medical",
+   "year_established": 2004,
+   "revenue": 1618.89,
+   "employees": 3889,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.542,
+   "grupo": "Lexiqvolax"
+  },
+  "Cancity": {
+   "fechados": 93,
+   "ganhos": 55,
+   "win_rate": 0.591,
+   "receita": 118627.0,
+   "ticket": 2157.0,
+   "ciclo_mediano": 55.0,
+   "abertos": 8,
+   "engaging": 7,
+   "prospecting": 1,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3,
+    "B": 1
+   },
+   "receita_esperada": 1896.0,
+   "receita_viva": 1896.0,
+   "mix_series": {
+    "GTX": 0.829,
+    "MG": 0.171
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 19,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "retail",
+   "year_established": 2001,
+   "revenue": 718.62,
+   "employees": 2448,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.554,
+   "grupo": "Cancity"
+  },
+  "Hatfan": {
+   "fechados": 76,
+   "ganhos": 43,
+   "win_rate": 0.566,
+   "receita": 117942.0,
+   "ticket": 2743.0,
+   "ciclo_mediano": 61.0,
+   "abertos": 11,
+   "engaging": 9,
+   "prospecting": 2,
+   "vencidos": 8,
+   "pct_vencidos": 0.889,
+   "sem_conta": 0,
+   "notas": {
+    "C": 6,
+    "D": 5
+   },
+   "receita_esperada": 4502.0,
+   "receita_viva": 4502.0,
+   "mix_series": {
+    "GTX": 0.946,
+    "MG": 0.054
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "services",
+   "year_established": 1982,
+   "revenue": 792.46,
+   "employees": 1299,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.566,
+   "grupo": "Hatfan"
+  },
+  "Streethex": {
+   "fechados": 104,
+   "ganhos": 63,
+   "win_rate": 0.606,
+   "receita": 117463.0,
+   "ticket": 1864.0,
+   "ciclo_mediano": 71.0,
+   "abertos": 5,
+   "engaging": 3,
+   "prospecting": 2,
+   "vencidos": 3,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "C": 2
+   },
+   "receita_esperada": 1842.0,
+   "receita_viva": 1842.0,
+   "mix_series": {
+    "GTX": 0.878,
+    "MG": 0.122
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 21,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-16",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 11,
+   "sector": "retail",
+   "year_established": 1988,
+   "revenue": 1376.8,
+   "employees": 1165,
+   "office_location": "Belgium",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.578,
+   "grupo": "Streethex"
+  },
+  "Finhigh": {
+   "fechados": 93,
+   "ganhos": 54,
+   "win_rate": 0.581,
+   "receita": 117255.0,
+   "ticket": 2171.0,
+   "ciclo_mediano": 72.5,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 4,
+   "pct_vencidos": 0.571,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "C": 3,
+    "E": 1
+   },
+   "receita_esperada": 2051.0,
+   "receita_viva": 2051.0,
+   "mix_series": {
+    "GTX": 0.651,
+    "MG": 0.349
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "finance",
+   "year_established": 2006,
+   "revenue": 1102.43,
+   "employees": 1759,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.589,
+   "grupo": "Finhigh"
+  },
+  "dambase": {
+   "fechados": 91,
+   "ganhos": 54,
+   "win_rate": 0.593,
+   "receita": 116394.0,
+   "ticket": 2155.0,
+   "ciclo_mediano": 64.5,
+   "abertos": 1,
+   "engaging": 1,
+   "prospecting": 0,
+   "vencidos": 1,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 1
+   },
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.803,
+    "MG": 0.197
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 20,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 11,
+   "sector": "marketing",
+   "year_established": 1995,
+   "revenue": 2173.98,
+   "employees": 2928,
+   "office_location": "United States",
+   "subsidiary_of": "Inity",
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.601,
+   "grupo": "Inity"
+  },
+  "Globex Corporation": {
+   "fechados": 85,
+   "ganhos": 50,
+   "win_rate": 0.588,
+   "receita": 115712.0,
+   "ticket": 2314.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 6,
+   "engaging": 4,
+   "prospecting": 2,
+   "vencidos": 4,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 2,
+    "E": 1
+   },
+   "receita_esperada": 473.0,
+   "receita_viva": 473.0,
+   "mix_series": {
+    "GTX": 0.742,
+    "MG": 0.258
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 12,
+   "dias_desde_ultima_compra": 10,
+   "cliente_desde": "2017-03-17",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "technology",
+   "year_established": 2000,
+   "revenue": 1223.72,
+   "employees": 2497,
+   "office_location": "Norway",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.613,
+   "grupo": "Globex Corporation"
+  },
+  "Genco Pura Olive Oil Company": {
+   "fechados": 87,
+   "ganhos": 54,
+   "win_rate": 0.621,
+   "receita": 114352.0,
+   "ticket": 2118.0,
+   "ciclo_mediano": 30.5,
+   "abertos": 7,
+   "engaging": 6,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 3
+   },
+   "receita_esperada": 2084.0,
+   "receita_viva": 2084.0,
+   "mix_series": {
+    "GTX": 0.746,
+    "MG": 0.254
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-06",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "retail",
+   "year_established": 2007,
+   "revenue": 894.33,
+   "employees": 1635,
+   "office_location": "Italy",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.624,
+   "grupo": "Genco Pura Olive Oil Company"
+  },
+  "Faxquote": {
+   "fechados": 76,
+   "ganhos": 48,
+   "win_rate": 0.632,
+   "receita": 113557.0,
+   "ticket": 2366.0,
+   "ciclo_mediano": 70.5,
+   "abertos": 12,
+   "engaging": 7,
+   "prospecting": 5,
+   "vencidos": 7,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 8,
+    "D": 3,
+    "E": 1
+   },
+   "receita_esperada": 5821.0,
+   "receita_viva": 5821.0,
+   "mix_series": {
+    "GTX": 0.722,
+    "MG": 0.278
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "telecommunications",
+   "year_established": 1995,
+   "revenue": 1825.82,
+   "employees": 5595,
+   "office_location": "United States",
+   "subsidiary_of": "Sonron",
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.635,
+   "grupo": "Sonron"
+  },
+  "Vehement Capital Partners": {
+   "fechados": 57,
+   "ganhos": 34,
+   "win_rate": 0.596,
+   "receita": 111533.0,
+   "ticket": 3280.0,
+   "ciclo_mediano": 60.5,
+   "abertos": 9,
+   "engaging": 6,
+   "prospecting": 3,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 4,
+    "E": 1
+   },
+   "receita_esperada": 2502.0,
+   "receita_viva": 2502.0,
+   "mix_series": {
+    "GTX": 0.857,
+    "MG": 0.143
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 6,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 17,
+   "sector": "finance",
+   "year_established": 1993,
+   "revenue": 646.1,
+   "employees": 883,
+   "office_location": "United States",
+   "subsidiary_of": "Golddex",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.646,
+   "grupo": "Golddex"
+  },
+  "Rundofase": {
+   "fechados": 96,
+   "ganhos": 65,
+   "win_rate": 0.677,
+   "receita": 110512.0,
+   "ticket": 1700.0,
+   "ciclo_mediano": 52.0,
+   "abertos": 8,
+   "engaging": 4,
+   "prospecting": 4,
+   "vencidos": 4,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3,
+    "E": 2
+   },
+   "receita_esperada": 4002.0,
+   "receita_viva": 4002.0,
+   "mix_series": {
+    "GTX": 0.805,
+    "MG": 0.195
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 18,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "technology",
+   "year_established": 1983,
+   "revenue": 1008.06,
+   "employees": 1238,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.658,
+   "grupo": "Rundofase"
+  },
+  "Ontomedia": {
+   "fechados": 56,
+   "ganhos": 34,
+   "win_rate": 0.607,
+   "receita": 110098.0,
+   "ticket": 3238.0,
+   "ciclo_mediano": 41.5,
+   "abertos": 3,
+   "engaging": 3,
+   "prospecting": 0,
+   "vencidos": 2,
+   "pct_vencidos": 0.667,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 1
+   },
+   "receita_esperada": 211.0,
+   "receita_viva": 211.0,
+   "mix_series": {
+    "GTX": 0.84,
+    "MG": 0.16
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 7,
+   "dias_desde_ultima_compra": 12,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 10,
+   "sector": "employment",
+   "year_established": 1997,
+   "revenue": 882.12,
+   "employees": 2769,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.669,
+   "grupo": "Ontomedia"
+  },
+  "Betatech": {
+   "fechados": 86,
+   "ganhos": 53,
+   "win_rate": 0.616,
+   "receita": 107408.0,
+   "ticket": 2027.0,
+   "ciclo_mediano": 12.0,
+   "abertos": 6,
+   "engaging": 5,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "C": 2,
+    "E": 1
+   },
+   "receita_esperada": 23.0,
+   "receita_viva": 23.0,
+   "mix_series": {
+    "GTX": 0.734,
+    "MG": 0.266
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "medical",
+   "year_established": 1986,
+   "revenue": 647.18,
+   "employees": 1185,
+   "office_location": "Kenya",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.679,
+   "grupo": "Betatech"
+  },
+  "Sunnamplex": {
+   "fechados": 68,
+   "ganhos": 45,
+   "win_rate": 0.662,
+   "receita": 106754.0,
+   "ticket": 2372.0,
+   "ciclo_mediano": 17.0,
+   "abertos": 3,
+   "engaging": 2,
+   "prospecting": 1,
+   "vencidos": 2,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 1
+   },
+   "receita_esperada": 2249.0,
+   "receita_viva": 2249.0,
+   "mix_series": {
+    "GTX": 0.683,
+    "MG": 0.317
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "marketing",
+   "year_established": 2008,
+   "revenue": 894.37,
+   "employees": 1593,
+   "office_location": "Poland",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.69,
+   "grupo": "Sunnamplex"
+  },
+  "Groovestreet": {
+   "fechados": 55,
+   "ganhos": 35,
+   "win_rate": 0.636,
+   "receita": 106098.0,
+   "ticket": 3031.0,
+   "ciclo_mediano": 53.0,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 7,
+    "C": 2
+   },
+   "receita_esperada": 463.0,
+   "receita_viva": 463.0,
+   "mix_series": {
+    "GTK": 0.285,
+    "GTX": 0.546,
+    "MG": 0.169
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-16",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 16,
+   "sector": "retail",
+   "year_established": 2003,
+   "revenue": 223.8,
+   "employees": 299,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.701,
+   "grupo": "Groovestreet"
+  },
+  "Sonron": {
+   "fechados": 73,
+   "ganhos": 46,
+   "win_rate": 0.63,
+   "receita": 103673.0,
+   "ticket": 2254.0,
+   "ciclo_mediano": 56.5,
+   "abertos": 6,
+   "engaging": 5,
+   "prospecting": 1,
+   "vencidos": 4,
+   "pct_vencidos": 0.8,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "B": 1,
+    "D": 1,
+    "E": 1
+   },
+   "receita_esperada": 950.0,
+   "receita_viva": 950.0,
+   "mix_series": {
+    "GTX": 0.828,
+    "MG": 0.172
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "telecommunications",
+   "year_established": 1999,
+   "revenue": 1699.85,
+   "employees": 5108,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.711,
+   "grupo": "Sonron"
+  },
+  "J-Texon": {
+   "fechados": 73,
+   "ganhos": 50,
+   "win_rate": 0.685,
+   "receita": 102610.0,
+   "ticket": 2052.0,
+   "ciclo_mediano": 16.5,
+   "abertos": 4,
+   "engaging": 3,
+   "prospecting": 1,
+   "vencidos": 2,
+   "pct_vencidos": 0.667,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 1,
+    "E": 1
+   },
+   "receita_esperada": 234.0,
+   "receita_viva": 234.0,
+   "mix_series": {
+    "GTX": 0.66,
+    "MG": 0.34
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 18,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "retail",
+   "year_established": 1989,
+   "revenue": 1388.67,
+   "employees": 3583,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.721,
+   "grupo": "J-Texon"
+  },
+  "Acme Corporation": {
+   "fechados": 58,
+   "ganhos": 34,
+   "win_rate": 0.586,
+   "receita": 101744.0,
+   "ticket": 2992.0,
+   "ciclo_mediano": 41.5,
+   "abertos": 10,
+   "engaging": 8,
+   "prospecting": 2,
+   "vencidos": 6,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "C": 6,
+    "D": 3,
+    "B": 1
+   },
+   "receita_esperada": 2276.0,
+   "receita_viva": 2276.0,
+   "mix_series": {
+    "GTX": 0.829,
+    "MG": 0.171
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "technology",
+   "year_established": 1996,
+   "revenue": 1100.04,
+   "employees": 2822,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.731,
+   "grupo": "Acme Corporation"
+  },
+  "Domzoom": {
+   "fechados": 78,
+   "ganhos": 53,
+   "win_rate": 0.679,
+   "receita": 99639.0,
+   "ticket": 1880.0,
+   "ciclo_mediano": 24.0,
+   "abertos": 5,
+   "engaging": 5,
+   "prospecting": 0,
+   "vencidos": 5,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 2
+   },
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.657,
+    "MG": 0.343
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "entertainment",
+   "year_established": 1998,
+   "revenue": 217.87,
+   "employees": 551,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.741,
+   "grupo": "Domzoom"
+  },
+  "Green-Plus": {
+   "fechados": 72,
+   "ganhos": 41,
+   "win_rate": 0.569,
+   "receita": 99293.0,
+   "ticket": 2422.0,
+   "ciclo_mediano": 66.0,
+   "abertos": 9,
+   "engaging": 6,
+   "prospecting": 3,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "C": 2,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 2809.0,
+   "receita_viva": 2809.0,
+   "mix_series": {
+    "GTX": 0.859,
+    "MG": 0.141
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 14,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "services",
+   "year_established": 2003,
+   "revenue": 692.19,
+   "employees": 1922,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.751,
+   "grupo": "Green-Plus"
+  },
+  "Betasoloin": {
+   "fechados": 54,
+   "ganhos": 34,
+   "win_rate": 0.63,
+   "receita": 97036.0,
+   "ticket": 2854.0,
+   "ciclo_mediano": 64.5,
+   "abertos": 14,
+   "engaging": 12,
+   "prospecting": 2,
+   "vencidos": 10,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "D": 7,
+    "C": 6,
+    "A": 1
+   },
+   "receita_esperada": 11873.0,
+   "receita_viva": 11873.0,
+   "mix_series": {
+    "GTX": 0.762,
+    "MG": 0.238
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 6,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 19,
+   "sector": "medical",
+   "year_established": 1999,
+   "revenue": 251.41,
+   "employees": 495,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.761,
+   "grupo": "Betasoloin"
+  },
+  "Kinnamplus": {
+   "fechados": 62,
+   "ganhos": 40,
+   "win_rate": 0.645,
+   "receita": 95060.0,
+   "ticket": 2376.0,
+   "ciclo_mediano": 11.0,
+   "abertos": 11,
+   "engaging": 9,
+   "prospecting": 2,
+   "vencidos": 9,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 6,
+    "C": 5
+   },
+   "receita_esperada": 1618.0,
+   "receita_viva": 1618.0,
+   "mix_series": {
+    "GTX": 0.747,
+    "MG": 0.253
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 32,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 17,
+   "sector": "retail",
+   "year_established": 2004,
+   "revenue": 702.72,
+   "employees": 1831,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Esfriando (31–90d)",
+   "pct_receita_acum": 0.77,
+   "grupo": "Kinnamplus"
+  },
+  "Bioholding": {
+   "fechados": 85,
+   "ganhos": 50,
+   "win_rate": 0.588,
+   "receita": 90991.0,
+   "ticket": 1820.0,
+   "ciclo_mediano": 57.5,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 3,
+    "B": 1
+   },
+   "receita_esperada": 4430.0,
+   "receita_viva": 4430.0,
+   "mix_series": {
+    "GTX": 0.838,
+    "MG": 0.162
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-10",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "medical",
+   "year_established": 2012,
+   "revenue": 587.34,
+   "employees": 1356,
+   "office_location": "Philipines",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.779,
+   "grupo": "Bioholding"
+  },
+  "Massive Dynamic": {
+   "fechados": 59,
+   "ganhos": 38,
+   "win_rate": 0.644,
+   "receita": 90110.0,
+   "ticket": 2371.0,
+   "ciclo_mediano": 53.0,
+   "abertos": 3,
+   "engaging": 3,
+   "prospecting": 0,
+   "vencidos": 3,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 1
+   },
+   "receita_esperada": 0.0,
+   "receita_viva": 0.0,
+   "mix_series": {
+    "GTX": 0.709,
+    "MG": 0.291
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 6,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-05",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "entertainment",
+   "year_established": 1989,
+   "revenue": 665.06,
+   "employees": 1095,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.789,
+   "grupo": "Massive Dynamic"
+  },
+  "Initech": {
+   "fechados": 63,
+   "ganhos": 37,
+   "win_rate": 0.587,
+   "receita": 89792.0,
+   "ticket": 2427.0,
+   "ciclo_mediano": 63.0,
+   "abertos": 7,
+   "engaging": 5,
+   "prospecting": 2,
+   "vencidos": 3,
+   "pct_vencidos": 0.6,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3,
+    "A": 1
+   },
+   "receita_esperada": 6217.0,
+   "receita_viva": 6217.0,
+   "mix_series": {
+    "GTX": 0.809,
+    "MG": 0.191
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 8,
+   "dias_desde_ultima_compra": 7,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 17,
+   "sector": "telecommunications",
+   "year_established": 1994,
+   "revenue": 6395.05,
+   "employees": 20275,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.797,
+   "grupo": "Initech"
+  },
+  "Bubba Gump": {
+   "fechados": 54,
+   "ganhos": 36,
+   "win_rate": 0.667,
+   "receita": 89248.0,
+   "ticket": 2479.0,
+   "ciclo_mediano": 53.5,
+   "abertos": 5,
+   "engaging": 4,
+   "prospecting": 1,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "C": 2
+   },
+   "receita_esperada": 1403.0,
+   "receita_viva": 1403.0,
+   "mix_series": {
+    "GTX": 0.835,
+    "MG": 0.165
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 16,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-14",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "software",
+   "year_established": 2002,
+   "revenue": 987.39,
+   "employees": 2253,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.806,
+   "grupo": "Bubba Gump"
+  },
+  "Plusstrip": {
+   "fechados": 46,
+   "ganhos": 33,
+   "win_rate": 0.717,
+   "receita": 89208.0,
+   "ticket": 2703.0,
+   "ciclo_mediano": 55.0,
+   "abertos": 10,
+   "engaging": 5,
+   "prospecting": 5,
+   "vencidos": 5,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 6,
+    "C": 4
+   },
+   "receita_esperada": 6024.0,
+   "receita_viva": 6024.0,
+   "mix_series": {
+    "GTX": 0.801,
+    "MG": 0.199
+   },
+   "produto_top": "GTX Plus Pro",
+   "vendas_q4": 16,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-06",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "entertainment",
+   "year_established": 2002,
+   "revenue": 349.81,
+   "employees": 315,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.815,
+   "grupo": "Plusstrip"
+  },
+  "Blackzim": {
+   "fechados": 71,
+   "ganhos": 41,
+   "win_rate": 0.577,
+   "receita": 87715.0,
+   "ticket": 2139.0,
+   "ciclo_mediano": 62.0,
+   "abertos": 12,
+   "engaging": 9,
+   "prospecting": 3,
+   "vencidos": 9,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 5,
+    "E": 2
+   },
+   "receita_esperada": 2024.0,
+   "receita_viva": 2024.0,
+   "mix_series": {
+    "GTX": 0.689,
+    "MG": 0.311
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-11",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "retail",
+   "year_established": 2009,
+   "revenue": 497.11,
+   "employees": 1588,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.824,
+   "grupo": "Blackzim"
+  },
+  "Zencorporation": {
+   "fechados": 48,
+   "ganhos": 33,
+   "win_rate": 0.688,
+   "receita": 86690.0,
+   "ticket": 2627.0,
+   "ciclo_mediano": 19.0,
+   "abertos": 10,
+   "engaging": 6,
+   "prospecting": 4,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "D": 7,
+    "C": 2,
+    "A": 1
+   },
+   "receita_esperada": 6896.0,
+   "receita_viva": 6896.0,
+   "mix_series": {
+    "GTX": 0.921,
+    "MG": 0.079
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 13,
+   "cliente_desde": "2017-03-12",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "technology",
+   "year_established": 2011,
+   "revenue": 40.79,
+   "employees": 142,
+   "office_location": "China",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.833,
+   "grupo": "Zencorporation"
+  },
+  "Toughzap": {
+   "fechados": 63,
+   "ganhos": 39,
+   "win_rate": 0.619,
+   "receita": 85902.0,
+   "ticket": 2203.0,
+   "ciclo_mediano": 66.0,
+   "abertos": 9,
+   "engaging": 8,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.625,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 3,
+    "A": 2
+   },
+   "receita_esperada": 3825.0,
+   "receita_viva": 3825.0,
+   "mix_series": {
+    "GTX": 0.793,
+    "MG": 0.207
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "retail",
+   "year_established": 1995,
+   "revenue": 332.43,
+   "employees": 799,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.841,
+   "grupo": "Toughzap"
+  },
+  "Gogozoom": {
+   "fechados": 73,
+   "ganhos": 51,
+   "win_rate": 0.699,
+   "receita": 85047.0,
+   "ticket": 1668.0,
+   "ciclo_mediano": 56.0,
+   "abertos": 6,
+   "engaging": 5,
+   "prospecting": 1,
+   "vencidos": 3,
+   "pct_vencidos": 0.6,
+   "sem_conta": 0,
+   "notas": {
+    "A": 2,
+    "C": 2,
+    "D": 2
+   },
+   "receita_esperada": 4129.0,
+   "receita_viva": 4129.0,
+   "mix_series": {
+    "GTX": 0.757,
+    "MG": 0.243
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "telecommunications",
+   "year_established": 2007,
+   "revenue": 86.68,
+   "employees": 187,
+   "office_location": "United States",
+   "subsidiary_of": "Sonron",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.85,
+   "grupo": "Sonron"
+  },
+  "Rantouch": {
+   "fechados": 65,
+   "ganhos": 38,
+   "win_rate": 0.585,
+   "receita": 84754.0,
+   "ticket": 2230.0,
+   "ciclo_mediano": 54.5,
+   "abertos": 4,
+   "engaging": 4,
+   "prospecting": 0,
+   "vencidos": 2,
+   "pct_vencidos": 0.5,
+   "sem_conta": 0,
+   "notas": {
+    "C": 2,
+    "D": 2
+   },
+   "receita_esperada": 142.0,
+   "receita_viva": 142.0,
+   "mix_series": {
+    "GTK": 0.294,
+    "GTX": 0.478,
+    "MG": 0.228
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 9,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 11,
+   "sector": "telecommunications",
+   "year_established": 1994,
+   "revenue": 1188.42,
+   "employees": 3015,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.858,
+   "grupo": "Rantouch"
+  },
+  "Silis": {
+   "fechados": 63,
+   "ganhos": 35,
+   "win_rate": 0.556,
+   "receita": 83816.0,
+   "ticket": 2395.0,
+   "ciclo_mediano": 78.0,
+   "abertos": 9,
+   "engaging": 6,
+   "prospecting": 3,
+   "vencidos": 4,
+   "pct_vencidos": 0.667,
+   "sem_conta": 0,
+   "notas": {
+    "C": 4,
+    "D": 4,
+    "B": 1
+   },
+   "receita_esperada": 4349.0,
+   "receita_viva": 4349.0,
+   "mix_series": {
+    "GTX": 0.722,
+    "MG": 0.278
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 7,
+   "cliente_desde": "2017-03-14",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 18,
+   "sector": "medical",
+   "year_established": 1994,
+   "revenue": 2818.38,
+   "employees": 6290,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "grande",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.867,
+   "grupo": "Silis"
+  },
+  "Newex": {
+   "fechados": 51,
+   "ganhos": 37,
+   "win_rate": 0.725,
+   "receita": 82622.0,
+   "ticket": 2233.0,
+   "ciclo_mediano": 49.0,
+   "abertos": 4,
+   "engaging": 4,
+   "prospecting": 0,
+   "vencidos": 3,
+   "pct_vencidos": 0.75,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "A": 1
+   },
+   "receita_esperada": 1932.0,
+   "receita_viva": 1932.0,
+   "mix_series": {
+    "GTX": 0.735,
+    "MG": 0.265
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 6,
+   "cliente_desde": "2017-03-05",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "services",
+   "year_established": 1991,
+   "revenue": 1012.72,
+   "employees": 3492,
+   "office_location": "Germany",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.875,
+   "grupo": "Newex"
+  },
+  "Scottech": {
+   "fechados": 77,
+   "ganhos": 48,
+   "win_rate": 0.623,
+   "receita": 82360.0,
+   "ticket": 1716.0,
+   "ciclo_mediano": 47.0,
+   "abertos": 7,
+   "engaging": 6,
+   "prospecting": 1,
+   "vencidos": 5,
+   "pct_vencidos": 0.833,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3
+   },
+   "receita_esperada": 297.0,
+   "receita_viva": 297.0,
+   "mix_series": {
+    "GTX": 0.821,
+    "MG": 0.179
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 6,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "marketing",
+   "year_established": 2012,
+   "revenue": 45.39,
+   "employees": 100,
+   "office_location": "United States",
+   "subsidiary_of": "Inity",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.883,
+   "grupo": "Inity"
+  },
+  "Doncon": {
+   "fechados": 56,
+   "ganhos": 33,
+   "win_rate": 0.589,
+   "receita": 82118.0,
+   "ticket": 2488.0,
+   "ciclo_mediano": 42.0,
+   "abertos": 3,
+   "engaging": 1,
+   "prospecting": 2,
+   "vencidos": 1,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "E": 2,
+    "C": 1
+   },
+   "receita_esperada": 46.0,
+   "receita_viva": 46.0,
+   "mix_series": {
+    "GTX": 0.818,
+    "MG": 0.182
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 13,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "technology",
+   "year_established": 2010,
+   "revenue": 587.72,
+   "employees": 1501,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.891,
+   "grupo": "Doncon"
+  },
+  "Opentech": {
+   "fechados": 50,
+   "ganhos": 30,
+   "win_rate": 0.6,
+   "receita": 78669.0,
+   "ticket": 2622.0,
+   "ciclo_mediano": 27.0,
+   "abertos": 10,
+   "engaging": 8,
+   "prospecting": 2,
+   "vencidos": 7,
+   "pct_vencidos": 0.875,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 3,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 2312.0,
+   "receita_viva": 2312.0,
+   "mix_series": {
+    "GTX": 0.827,
+    "MG": 0.173
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 6,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 19,
+   "sector": "finance",
+   "year_established": 1994,
+   "revenue": 355.23,
+   "employees": 853,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.899,
+   "grupo": "Opentech"
+  },
+  "Zumgoity": {
+   "fechados": 57,
+   "ganhos": 36,
+   "win_rate": 0.632,
+   "receita": 78237.0,
+   "ticket": 2173.0,
+   "ciclo_mediano": 49.0,
+   "abertos": 6,
+   "engaging": 3,
+   "prospecting": 3,
+   "vencidos": 2,
+   "pct_vencidos": 0.667,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 2
+   },
+   "receita_esperada": 2899.0,
+   "receita_viva": 2899.0,
+   "mix_series": {
+    "GTX": 0.693,
+    "MG": 0.307
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 8,
+   "dias_desde_ultima_compra": 4,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 12,
+   "sector": "medical",
+   "year_established": 1984,
+   "revenue": 441.08,
+   "employees": 1210,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.907,
+   "grupo": "Zumgoity"
+  },
+  "Dalttechnology": {
+   "fechados": 61,
+   "ganhos": 43,
+   "win_rate": 0.705,
+   "receita": 77936.0,
+   "ticket": 1812.0,
+   "ciclo_mediano": 17.0,
+   "abertos": 11,
+   "engaging": 9,
+   "prospecting": 2,
+   "vencidos": 8,
+   "pct_vencidos": 0.889,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 5,
+    "B": 1
+   },
+   "receita_esperada": 2252.0,
+   "receita_viva": 2252.0,
+   "mix_series": {
+    "GTX": 0.85,
+    "MG": 0.15
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 15,
+   "dias_desde_ultima_compra": 10,
+   "cliente_desde": "2017-03-01",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "software",
+   "year_established": 2013,
+   "revenue": 98.79,
+   "employees": 96,
+   "office_location": "United States",
+   "subsidiary_of": "Bubba Gump",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.915,
+   "grupo": "Bubba Gump"
+  },
+  "Zoomit": {
+   "fechados": 46,
+   "ganhos": 33,
+   "win_rate": 0.717,
+   "receita": 76684.0,
+   "ticket": 2324.0,
+   "ciclo_mediano": 85.0,
+   "abertos": 12,
+   "engaging": 10,
+   "prospecting": 2,
+   "vencidos": 7,
+   "pct_vencidos": 0.7,
+   "sem_conta": 0,
+   "notas": {
+    "D": 6,
+    "C": 3,
+    "A": 1,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 2656.0,
+   "receita_viva": 2656.0,
+   "mix_series": {
+    "GTK": 0.338,
+    "GTX": 0.469,
+    "MG": 0.193
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-09",
+   "series_compradas": [
+    "GTK",
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [],
+   "vendedores": 16,
+   "sector": "entertainment",
+   "year_established": 1992,
+   "revenue": 324.19,
+   "employees": 978,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.923,
+   "grupo": "Zoomit"
+  },
+  "The New York Inquirer": {
+   "fechados": 44,
+   "ganhos": 28,
+   "win_rate": 0.636,
+   "receita": 76636.0,
+   "ticket": 2737.0,
+   "ciclo_mediano": 16.0,
+   "abertos": 8,
+   "engaging": 7,
+   "prospecting": 1,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "D": 3,
+    "A": 1,
+    "E": 1
+   },
+   "receita_esperada": 2394.0,
+   "receita_viva": 2394.0,
+   "mix_series": {
+    "GTX": 0.735,
+    "MG": 0.265
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 8,
+   "cliente_desde": "2017-03-07",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "medical",
+   "year_established": 1996,
+   "revenue": 439.21,
+   "employees": 792,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.93,
+   "grupo": "The New York Inquirer"
+  },
+  "Yearin": {
+   "fechados": 56,
+   "ganhos": 36,
+   "win_rate": 0.643,
+   "receita": 75424.0,
+   "ticket": 2095.0,
+   "ciclo_mediano": 61.0,
+   "abertos": 6,
+   "engaging": 2,
+   "prospecting": 4,
+   "vencidos": 2,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "E": 2,
+    "C": 1
+   },
+   "receita_esperada": 2474.0,
+   "receita_viva": 2474.0,
+   "mix_series": {
+    "GTX": 0.81,
+    "MG": 0.19
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "retail",
+   "year_established": 2005,
+   "revenue": 2261.05,
+   "employees": 3851,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.938,
+   "grupo": "Yearin"
+  },
+  "Iselectrics": {
+   "fechados": 38,
+   "ganhos": 25,
+   "win_rate": 0.658,
+   "receita": 72543.0,
+   "ticket": 2902.0,
+   "ciclo_mediano": 12.0,
+   "abertos": 13,
+   "engaging": 10,
+   "prospecting": 3,
+   "vencidos": 6,
+   "pct_vencidos": 0.6,
+   "sem_conta": 0,
+   "notas": {
+    "C": 6,
+    "D": 5,
+    "B": 2
+   },
+   "receita_esperada": 4409.0,
+   "receita_viva": 4409.0,
+   "mix_series": {
+    "GTX": 0.848,
+    "MG": 0.152
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 5,
+   "dias_desde_ultima_compra": 3,
+   "cliente_desde": "2017-03-25",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 18,
+   "sector": "technology",
+   "year_established": 2011,
+   "revenue": 527.11,
+   "employees": 1428,
+   "office_location": "United States",
+   "subsidiary_of": "Acme Corporation",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.945,
+   "grupo": "Acme Corporation"
+  },
+  "Konmatfix": {
+   "fechados": 64,
+   "ganhos": 42,
+   "win_rate": 0.656,
+   "receita": 72457.0,
+   "ticket": 1725.0,
+   "ciclo_mediano": 60.5,
+   "abertos": 10,
+   "engaging": 7,
+   "prospecting": 3,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 7,
+    "B": 1,
+    "C": 1,
+    "E": 1
+   },
+   "receita_esperada": 3281.0,
+   "receita_viva": 3281.0,
+   "mix_series": {
+    "GTX": 0.688,
+    "MG": 0.312
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 10,
+   "dias_desde_ultima_compra": 11,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "marketing",
+   "year_established": 1985,
+   "revenue": 375.43,
+   "employees": 1190,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.952,
+   "grupo": "Konmatfix"
+  },
+  "Bioplex": {
+   "fechados": 46,
+   "ganhos": 31,
+   "win_rate": 0.674,
+   "receita": 67393.0,
+   "ticket": 2174.0,
+   "ciclo_mediano": 41.0,
+   "abertos": 7,
+   "engaging": 5,
+   "prospecting": 2,
+   "vencidos": 3,
+   "pct_vencidos": 0.6,
+   "sem_conta": 0,
+   "notas": {
+    "D": 3,
+    "C": 2,
+    "B": 1,
+    "E": 1
+   },
+   "receita_esperada": 1759.0,
+   "receita_viva": 1759.0,
+   "mix_series": {
+    "GTX": 0.816,
+    "MG": 0.184
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 15,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 14,
+   "sector": "medical",
+   "year_established": 1991,
+   "revenue": 326.82,
+   "employees": 1016,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.959,
+   "grupo": "Bioplex"
+  },
+  "Statholdings": {
+   "fechados": 64,
+   "ganhos": 34,
+   "win_rate": 0.531,
+   "receita": 67080.0,
+   "ticket": 1973.0,
+   "ciclo_mediano": 55.0,
+   "abertos": 7,
+   "engaging": 6,
+   "prospecting": 1,
+   "vencidos": 6,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "D": 4,
+    "C": 3
+   },
+   "receita_esperada": 226.0,
+   "receita_viva": 226.0,
+   "mix_series": {
+    "GTX": 0.692,
+    "MG": 0.308
+   },
+   "produto_top": "MG Special",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 0,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 15,
+   "sector": "employment",
+   "year_established": 1997,
+   "revenue": 291.27,
+   "employees": 586,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.966,
+   "grupo": "Statholdings"
+  },
+  "Nam-zim": {
+   "fechados": 52,
+   "ganhos": 32,
+   "win_rate": 0.615,
+   "receita": 63103.0,
+   "ticket": 1972.0,
+   "ciclo_mediano": 60.5,
+   "abertos": 9,
+   "engaging": 7,
+   "prospecting": 2,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 5,
+    "C": 3,
+    "E": 1
+   },
+   "receita_esperada": 579.0,
+   "receita_viva": 579.0,
+   "mix_series": {
+    "GTX": 0.874,
+    "MG": 0.126
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 7,
+   "dias_desde_ultima_compra": 8,
+   "cliente_desde": "2017-03-04",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "services",
+   "year_established": 1987,
+   "revenue": 405.59,
+   "employees": 1179,
+   "office_location": "Brazil",
+   "subsidiary_of": "Warephase",
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.972,
+   "grupo": "Warephase"
+  },
+  "Sumace": {
+   "fechados": 41,
+   "ganhos": 23,
+   "win_rate": 0.561,
+   "receita": 59905.0,
+   "ticket": 2605.0,
+   "ciclo_mediano": 19.0,
+   "abertos": 11,
+   "engaging": 8,
+   "prospecting": 3,
+   "vencidos": 8,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 5,
+    "E": 1
+   },
+   "receita_esperada": 2722.0,
+   "receita_viva": 2722.0,
+   "mix_series": {
+    "GTX": 0.838,
+    "MG": 0.162
+   },
+   "produto_top": "GTX Pro",
+   "vendas_q4": 7,
+   "dias_desde_ultima_compra": 6,
+   "cliente_desde": "2017-03-02",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "retail",
+   "year_established": 2000,
+   "revenue": 167.89,
+   "employees": 493,
+   "office_location": "Romania",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.978,
+   "grupo": "Sumace"
+  },
+  "Bluth Company": {
+   "fechados": 48,
+   "ganhos": 28,
+   "win_rate": 0.583,
+   "receita": 56903.0,
+   "ticket": 2032.0,
+   "ciclo_mediano": 60.5,
+   "abertos": 11,
+   "engaging": 7,
+   "prospecting": 4,
+   "vencidos": 6,
+   "pct_vencidos": 0.857,
+   "sem_conta": 0,
+   "notas": {
+    "D": 7,
+    "C": 2,
+    "A": 1,
+    "E": 1
+   },
+   "receita_esperada": 4974.0,
+   "receita_viva": 4974.0,
+   "mix_series": {
+    "GTX": 0.755,
+    "MG": 0.245
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 11,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-05-06",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 16,
+   "sector": "technology",
+   "year_established": 1993,
+   "revenue": 1242.32,
+   "employees": 3027,
+   "office_location": "United States",
+   "subsidiary_of": "Acme Corporation",
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.984,
+   "grupo": "Acme Corporation"
+  },
+  "Donware": {
+   "fechados": 54,
+   "ganhos": 30,
+   "win_rate": 0.556,
+   "receita": 56637.0,
+   "ticket": 1888.0,
+   "ciclo_mediano": 61.5,
+   "abertos": 3,
+   "engaging": 2,
+   "prospecting": 1,
+   "vencidos": 1,
+   "pct_vencidos": 0.5,
+   "sem_conta": 0,
+   "notas": {
+    "A": 1,
+    "C": 1,
+    "D": 1
+   },
+   "receita_esperada": 3247.0,
+   "receita_viva": 3247.0,
+   "mix_series": {
+    "GTX": 0.658,
+    "MG": 0.342
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 7,
+   "dias_desde_ultima_compra": 8,
+   "cliente_desde": "2017-03-08",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "marketing",
+   "year_established": 1999,
+   "revenue": 1197.44,
+   "employees": 2570,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "média",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.989,
+   "grupo": "Donware"
+  },
+  "Zathunicon": {
+   "fechados": 52,
+   "ganhos": 34,
+   "win_rate": 0.654,
+   "receita": 55616.0,
+   "ticket": 1636.0,
+   "ciclo_mediano": 68.0,
+   "abertos": 7,
+   "engaging": 5,
+   "prospecting": 2,
+   "vencidos": 5,
+   "pct_vencidos": 1.0,
+   "sem_conta": 0,
+   "notas": {
+    "C": 5,
+    "D": 2
+   },
+   "receita_esperada": 4227.0,
+   "receita_viva": 4227.0,
+   "mix_series": {
+    "GTX": 0.821,
+    "MG": 0.179
+   },
+   "produto_top": "GTX Plus Basic",
+   "vendas_q4": 9,
+   "dias_desde_ultima_compra": 1,
+   "cliente_desde": "2017-03-21",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "retail",
+   "year_established": 2010,
+   "revenue": 71.12,
+   "employees": 144,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 0.995,
+   "grupo": "Zathunicon"
+  },
+  "Golddex": {
+   "fechados": 58,
+   "ganhos": 33,
+   "win_rate": 0.569,
+   "receita": 51632.0,
+   "ticket": 1565.0,
+   "ciclo_mediano": 75.0,
+   "abertos": 6,
+   "engaging": 5,
+   "prospecting": 1,
+   "vencidos": 4,
+   "pct_vencidos": 0.8,
+   "sem_conta": 0,
+   "notas": {
+    "C": 3,
+    "B": 1,
+    "D": 1,
+    "E": 1
+   },
+   "receita_esperada": 276.0,
+   "receita_viva": 276.0,
+   "mix_series": {
+    "GTX": 0.785,
+    "MG": 0.215
+   },
+   "produto_top": "GTX Basic",
+   "vendas_q4": 8,
+   "dias_desde_ultima_compra": 2,
+   "cliente_desde": "2017-03-03",
+   "series_compradas": [
+    "GTX",
+    "MG"
+   ],
+   "whitespace": [
+    "GTK"
+   ],
+   "vendedores": 13,
+   "sector": "finance",
+   "year_established": 2008,
+   "revenue": 52.5,
+   "employees": 165,
+   "office_location": "United States",
+   "subsidiary_of": null,
+   "porte": "pequena",
+   "status": "Ativa (compra ≤30d)",
+   "pct_receita_acum": 1.0,
+   "grupo": "Golddex"
+  }
+ },
+ "grupos": {
+  "Acme Corporation": {
+   "contas": 5,
+   "receita": 519349.0
+  },
+  "Sonron": {
+   "contas": 4,
+   "receita": 479028.0
+  },
+  "Kan-code": {
+   "contas": 1,
+   "receita": 341455.0
+  },
+  "Inity": {
+   "contas": 3,
+   "receita": 340612.0
+  },
+  "Bubba Gump": {
+   "contas": 3,
+   "receita": 329909.0
+  },
+  "Golddex": {
+   "contas": 3,
+   "receita": 290215.0
+  },
+  "Massive Dynamic": {
+   "contas": 2,
+   "receita": 288130.0
+  },
+  "Konex": {
+   "contas": 1,
+   "receita": 269245.0
+  },
+  "Warephase": {
+   "contas": 2,
+   "receita": 233149.0
+  },
+  "Condax": {
+   "contas": 1,
+   "receita": 206410.0
+  },
+  "Hottechi": {
+   "contas": 1,
+   "receita": 194957.0
+  },
+  "Goodsilron": {
+   "contas": 1,
+   "receita": 182522.0
+  },
+  "Xx-holding": {
+   "contas": 1,
+   "receita": 169357.0
+  },
+  "Isdom": {
+   "contas": 1,
+   "receita": 164683.0
+  },
+  "Singletechno": {
+   "contas": 1,
+   "receita": 163339.0
+  },
+  "Mathtouch": {
+   "contas": 1,
+   "receita": 163339.0
+  },
+  "Plussunin": {
+   "contas": 1,
+   "receita": 155195.0
+  },
+  "Umbrella Corporation": {
+   "contas": 1,
+   "receita": 152701.0
+  },
+  "Rangreen": {
+   "contas": 1,
+   "receita": 151777.0
+  },
+  "Plexzap": {
+   "contas": 1,
+   "receita": 144976.0
+  },
+  "Stanredtax": {
+   "contas": 1,
+   "receita": 142711.0
+  },
+  "Labdrill": {
+   "contas": 1,
+   "receita": 140086.0
+  },
+  "Zotware": {
+   "contas": 1,
+   "receita": 138339.0
+  },
+  "Xx-zobam": {
+   "contas": 1,
+   "receita": 135346.0
+  },
+  "Gekko & Co": {
+   "contas": 1,
+   "receita": 134731.0
+  },
+  "Y-corporation": {
+   "contas": 1,
+   "receita": 131427.0
+  },
+  "Dontechi": {
+   "contas": 1,
+   "receita": 128048.0
+  },
+  "Finjob": {
+   "contas": 1,
+   "receita": 127569.0
+  },
+  "Fasehatice": {
+   "contas": 1,
+   "receita": 127009.0
+  },
+  "Ron-tech": {
+   "contas": 1,
+   "receita": 125481.0
+  },
+  "Conecom": {
+   "contas": 1,
+   "receita": 125310.0
+  },
+  "Ganjaflex": {
+   "contas": 1,
+   "receita": 123506.0
+  },
+  "Lexiqvolax": {
+   "contas": 1,
+   "receita": 121418.0
+  },
+  "Cancity": {
+   "contas": 1,
+   "receita": 118627.0
+  },
+  "Hatfan": {
+   "contas": 1,
+   "receita": 117942.0
+  },
+  "Streethex": {
+   "contas": 1,
+   "receita": 117463.0
+  },
+  "Finhigh": {
+   "contas": 1,
+   "receita": 117255.0
+  },
+  "Globex Corporation": {
+   "contas": 1,
+   "receita": 115712.0
+  },
+  "Genco Pura Olive Oil Company": {
+   "contas": 1,
+   "receita": 114352.0
+  },
+  "Rundofase": {
+   "contas": 1,
+   "receita": 110512.0
+  },
+  "Ontomedia": {
+   "contas": 1,
+   "receita": 110098.0
+  },
+  "Betatech": {
+   "contas": 1,
+   "receita": 107408.0
+  },
+  "Sunnamplex": {
+   "contas": 1,
+   "receita": 106754.0
+  },
+  "Groovestreet": {
+   "contas": 1,
+   "receita": 106098.0
+  },
+  "J-Texon": {
+   "contas": 1,
+   "receita": 102610.0
+  },
+  "Domzoom": {
+   "contas": 1,
+   "receita": 99639.0
+  },
+  "Green-Plus": {
+   "contas": 1,
+   "receita": 99293.0
+  },
+  "Betasoloin": {
+   "contas": 1,
+   "receita": 97036.0
+  },
+  "Kinnamplus": {
+   "contas": 1,
+   "receita": 95060.0
+  },
+  "Bioholding": {
+   "contas": 1,
+   "receita": 90991.0
+  },
+  "Initech": {
+   "contas": 1,
+   "receita": 89792.0
+  },
+  "Plusstrip": {
+   "contas": 1,
+   "receita": 89208.0
+  },
+  "Blackzim": {
+   "contas": 1,
+   "receita": 87715.0
+  },
+  "Zencorporation": {
+   "contas": 1,
+   "receita": 86690.0
+  },
+  "Toughzap": {
+   "contas": 1,
+   "receita": 85902.0
+  },
+  "Rantouch": {
+   "contas": 1,
+   "receita": 84754.0
+  },
+  "Silis": {
+   "contas": 1,
+   "receita": 83816.0
+  },
+  "Newex": {
+   "contas": 1,
+   "receita": 82622.0
+  },
+  "Doncon": {
+   "contas": 1,
+   "receita": 82118.0
+  },
+  "Opentech": {
+   "contas": 1,
+   "receita": 78669.0
+  },
+  "Zumgoity": {
+   "contas": 1,
+   "receita": 78237.0
+  },
+  "Zoomit": {
+   "contas": 1,
+   "receita": 76684.0
+  },
+  "The New York Inquirer": {
+   "contas": 1,
+   "receita": 76636.0
+  },
+  "Yearin": {
+   "contas": 1,
+   "receita": 75424.0
+  },
+  "Konmatfix": {
+   "contas": 1,
+   "receita": 72457.0
+  },
+  "Bioplex": {
+   "contas": 1,
+   "receita": 67393.0
+  },
+  "Statholdings": {
+   "contas": 1,
+   "receita": 67080.0
+  },
+  "Sumace": {
+   "contas": 1,
+   "receita": 59905.0
+  },
+  "Donware": {
+   "contas": 1,
+   "receita": 56637.0
+  },
+  "Zathunicon": {
+   "contas": 1,
+   "receita": 55616.0
+  }
+ },
+ "setores": {
+  "employment": {
+   "fechados": 286,
+   "win_rate": 0.626,
+   "ticket": 2436.726
+  },
+  "entertainment": {
+   "fechados": 402,
+   "win_rate": 0.647,
+   "ticket": 2650.027
+  },
+  "finance": {
+   "fechados": 613,
+   "win_rate": 0.612,
+   "ticket": 2535.755
+  },
+  "marketing": {
+   "fechados": 623,
+   "win_rate": 0.648,
+   "ticket": 2282.973
+  },
+  "medical": {
+   "fechados": 950,
+   "win_rate": 0.623,
+   "ticket": 2296.613
+  },
+  "retail": {
+   "fechados": 1267,
+   "win_rate": 0.631,
+   "ticket": 2337.332
+  },
+  "services": {
+   "fechados": 352,
+   "win_rate": 0.634,
+   "ticket": 2390.161
+  },
+  "software": {
+   "fechados": 704,
+   "win_rate": 0.639,
+   "ticket": 2395.409
+  },
+  "technology": {
+   "fechados": 1058,
+   "win_rate": 0.634,
+   "ticket": 2258.55
+  },
+  "telecommunications": {
+   "fechados": 456,
+   "win_rate": 0.625,
+   "ticket": 2293.242
+  }
+ }
+}

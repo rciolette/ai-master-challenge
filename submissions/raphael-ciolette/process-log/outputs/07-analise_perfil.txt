@@ -1,0 +1,140 @@
+EMPRESA {"hoje": "2017-12-31", "base_win_rate": 0.632, "contas": 85, "contas_com_ganho": 85, "contas_com_aberto": 85, "contas_so_perdas": 0, "contas_sem_negociacao": 0, "abertos": 2089, "abertos_sem_conta": 1425, "pct_receita_top10_contas": 0.207, "status_contas": {"Ativa (compra ≤30d)": 84, "Esfriando (31–90d)": 1}, "vendedores_cadastrados": 35, "vendedores_com_deals": 30, "vendedores_sem_deals": ["Carl Lin", "Carol Thompson", "Elizabeth Anderson", "Mei-Mei Johns", "Natalya Ivanova"], "whitespace_contas": {"GTK": 73, "GTX": 0, "MG": 0}, "engajamentos_por_mes": {"2016-10": {"Central": 5, "East": 0, "West": 2}, "2016-11": {"Central": 44, "East": 27, "West": 44}, "2016-12": {"Central": 75, "East": 66, "West": 95}, "2017-01": {"Central": 96, "East": 83, "West": 133}, "2017-02": {"Central": 152, "East": 160, "West": 203}, "2017-03": {"Central": 252, "East": 232, "West": 308}, "2017-04": {"Central": 291, "East": 247, "West": 336}, "2017-05": {"Central": 233, "East": 202, "West": 287}, "2017-06": {"Central": 281, "East": 238, "West": 273}, "2017-07": {"Central": 595, "East": 269, "West": 334}, "2017-08": {"Central": 314, "East": 222, "West": 257}, "2017-09": {"Central": 273, "East": 209, "West": 297}, "2017-10": {"Central": 285, "East": 211, "West": 265}, "2017-11": {"Central": 80, "East": 94, "West": 109}, "2017-12": {"Central": 36, "East": 31, "West": 54}}, "prospecting_por_escritorio": {"Central": 500}, "ultimo_engajamento_por_manager": {"Cara Losch": "2017-12-24", "Celia Rouche": "2017-12-22", "Dustin Brinkmann": "2017-12-24", "Melvin Marxen": "2017-12-27", "Rocco Neubert": "2017-12-23", "Summer Sewald": "2017-12-26"}}
+TESTES {
+"sales_agent_wr": {
+"spread_real": 0.154,
+"spread_acaso_p95": 0.2,
+"p_valor": 0.374,
+"veredito": "ruído"
+},
+"sales_agent_cycle": {
+"spread_real": 60.5,
+"spread_acaso_p95": 59.0,
+"p_valor": 0.03,
+"veredito": "real"
+},
+"manager_wr": {
+"spread_real": 0.023,
+"spread_acaso_p95": 0.061,
+"p_valor": 0.866,
+"veredito": "ruído"
+},
+"manager_cycle": {
+"spread_real": 18.0,
+"spread_acaso_p95": 18.0,
+"p_valor": 0.052,
+"veredito": "ruído"
+},
+"regional_office_wr": {
+"spread_real": 0.014,
+"spread_acaso_p95": 0.034,
+"p_valor": 0.628,
+"veredito": "ruído"
+},
+"regional_office_cycle": {
+"spread_real": 7.0,
+"spread_acaso_p95": 11.0,
+"p_valor": 0.314,
+"veredito": "ruído"
+},
+"sector_wr": {
+"spread_real": 0.037,
+"spread_acaso_p95": 0.095,
+"p_valor": 0.968,
+"veredito": "ruído"
+}
+}
+                 fechados  win_rate    receita  ticket  ciclo_mediano  abertos  vencidos  pct_vencidos  sem_conta  receita_viva
+regional_office                                                                                                                
+West                 2249     0.639  3568647.0  2482.0           59.0      748       562         0.751        518      119991.0
+Central              2604     0.626  3346293.0  2054.0           58.0      908       403         0.988        611      441158.0
+East                 1858     0.630  3090594.0  2639.0           52.0      433       326         0.753        296       69135.0
+                  fechados  win_rate    receita  ticket  ciclo_mediano  abertos  vencidos  pct_vencidos  sem_conta  receita_viva
+manager                                                                                                                         
+Melvin Marxen         1418     0.622  2251930.0  2553.0           51.5      511       213         0.991        339      316790.0
+Summer Sewald         1287     0.643  1964750.0  2373.0           57.0      414       305         0.737        286       72964.0
+Rocco Neubert         1113     0.621  1960545.0  2837.0           45.0      214       157         0.734        142       34496.0
+Celia Rouche           962     0.634  1603897.0  2629.0           61.0      334       257         0.769        232       47027.0
+Cara Losch             745     0.644  1130049.0  2354.0           58.0      219       169         0.772        154       34639.0
+Dustin Brinkmann      1186     0.630  1094363.0  1465.0           63.0      397       190         0.984        272      124368.0
+                    fechados  win_rate    receita  ticket  ciclo_mediano  abertos  vencidos  pct_vencidos  sem_conta  receita_viva           manager     produto_top
+sales_agent                                                                                                                                                         
+Darcel Schlecht          553     0.631  1153214.0  3304.0           48.0      194        83         1.000        134      156852.0     Melvin Marxen         GTX Pro
+Vicki Laflamme           347     0.637   478396.0  2165.0           63.0      104        80         0.769         77       15895.0      Celia Rouche       GTX Basic
+Kary Hendrixson          335     0.624   454298.0  2174.0           60.0      103        82         0.796         66       15286.0     Summer Sewald       GTX Basic
+Cassey Cress             261     0.625   450489.0  2764.0           43.0       85        62         0.729         56       11004.0     Rocco Neubert         GTX Pro
+Donn Cantrell            275     0.575   445860.0  2822.0           58.5        0         0         0.000          0           0.0     Rocco Neubert       GTX Basic
+Reed Clapper             237     0.654   438336.0  2828.0           39.0        0         0         0.000          0           0.0     Rocco Neubert         GTX Pro
+Zane Levy                261     0.617   430068.0  2671.0           53.0       88        57         0.648         59       14868.0     Summer Sewald       GTX Basic
+Corliss Cosme            229     0.655   421036.0  2807.0           56.5       81        63         0.778         54       14139.0        Cara Losch         GTX Pro
+James Ascencio           206     0.655   413533.0  3063.0           60.0       61        47         0.770         44       15894.0     Summer Sewald    GTX Plus Pro
+Daniell Hammack          187     0.610   364229.0  3195.0           43.0       72        51         0.708         47       12881.0     Rocco Neubert         GTX Pro
+Maureen Marcano          213     0.700   350395.0  2352.0           60.0       72        54         0.750         56       12263.0     Summer Sewald  GTX Plus Basic
+Gladys Colclough         232     0.582   345674.0  2561.0           62.0       85        36         1.000         55       53191.0     Melvin Marxen     MG Advanced
+Markita Hansen           227     0.573   328792.0  2529.0           65.0       79        60         0.759         52        9854.0      Celia Rouche       GTX Basic
+Kami Bicknell            272     0.640   316456.0  1819.0           49.0       90        65         0.722         61       14653.0     Summer Sewald       GTX Basic
+Marty Freudenburg        194     0.629   291195.0  2387.0           46.5       87        33         1.000         53       49507.0     Melvin Marxen  GTX Plus Basic
+Elease Gluck             126     0.635   289195.0  3615.0           17.5       51        39         0.765         33        5283.0      Celia Rouche      MG Special
+Jonathan Berthelot       264     0.648   284886.0  1666.0           56.0       81        33         1.000         58       36000.0     Melvin Marxen       GTX Basic
+Anna Snelling            336     0.619   275056.0  1322.0           59.5      112        56         0.982         69       31956.0  Dustin Brinkmann      MG Special
+Hayden Neloms            152     0.704   272111.0  2543.0           54.0       50        44         0.880         36        1969.0      Celia Rouche     MG Advanced
+Boris Faz                153     0.660   261631.0  2590.0           45.0       57        44         0.772         39       10611.0     Rocco Neubert  GTX Plus Basic
+Rosalina Dieter          110     0.655   235403.0  3269.0           64.5       50        34         0.680         34       14026.0      Celia Rouche      MG Special
+Rosie Papadopoulos       121     0.645   230169.0  2951.0           35.0       39        33         0.846         24        8069.0        Cara Losch         GTX Pro
+Cecily Lampkin           160     0.669   229800.0  2148.0           18.0       43        19         1.000         33       23464.0  Dustin Brinkmann     MG Advanced
+Moses Frase              195     0.662   207182.0  1606.0           78.0       65        34         1.000         44       23641.0  Dustin Brinkmann       GTX Basic
+Garret Kinder            123     0.610   197773.0  2637.0           59.0        0         0         0.000          0           0.0        Cara Losch       GTX Basic
+Lajuana Vencill          231     0.550   194632.0  1533.0           72.0       80        39         0.975         57       23644.0  Dustin Brinkmann       GTX Basic
+Versie Hillebrand        264     0.667   187693.0  1066.0           49.0       97        42         0.977         69       21663.0  Dustin Brinkmann      MG Special
+Niesha Huffines          175     0.600   176961.0  1685.0           50.0       64        28         0.933         39       21240.0     Melvin Marxen  GTX Plus Basic
+Wilburn Farren            79     0.696   157640.0  2866.0           66.0       31        22         0.710         28       10243.0        Cara Losch     MG Advanced
+Violet Mclelland         193     0.632   123431.0  1012.0           71.0       68        51         0.750         48        2188.0        Cara Losch      MG Special
+                       receita  ganhos  win_rate  dias_desde_ultima_compra               status  abertos  vencidos whitespace    porte              sector  pct_receita_acum
+account                                                                                                                                                                     
+Kan-code              341455.0     115     0.615                         0  Ativa (compra ≤30d)        9         5         []   grande            software             0.034
+Konex                 269245.0     108     0.632                         0  Ativa (compra ≤30d)        7         3      [GTK]   grande          technology             0.061
+Condax                206410.0     105     0.660                         3  Ativa (compra ≤30d)       11         6      [GTK]  pequena             medical             0.082
+Cheers                198020.0      57     0.633                         0  Ativa (compra ≤30d)        8         6         []   grande       entertainment             0.101
+Hottechi              194957.0     111     0.575                         0  Ativa (compra ≤30d)        7         4      [GTK]   grande          technology             0.121
+Goodsilron            182522.0      65     0.739                        15  Ativa (compra ≤30d)        7         3         []   grande           marketing             0.139
+Treequote             176751.0      65     0.613                         1  Ativa (compra ≤30d)       10         8      [GTK]   grande  telecommunications             0.157
+Warephase             170046.0      70     0.693                         5  Ativa (compra ≤30d)        5         3      [GTK]   grande            services             0.174
+Xx-holding            169357.0      48     0.608                        13  Ativa (compra ≤30d)        8         5         []   grande             finance             0.191
+Isdom                 164683.0      65     0.580                         0  Ativa (compra ≤30d)        7         5      [GTK]    média             medical             0.207
+Singletechno          163339.0      72     0.692                         1  Ativa (compra ≤30d)        8         7      [GTK]   grande              retail             0.224
+Mathtouch             163339.0      52     0.642                        13  Ativa (compra ≤30d)        7         6      [GTK]   grande           marketing             0.240
+Scotfind              162725.0      67     0.684                         8  Ativa (compra ≤30d)        7         4      [GTK]   grande            software             0.256
+Plussunin             155195.0      55     0.604                         1  Ativa (compra ≤30d)       12         7      [GTK]    média              retail             0.272
+Umbrella Corporation  152701.0      48     0.623                         3  Ativa (compra ≤30d)        7         7      [GTK]   grande             finance             0.287
+                      n  abertos  vencidos
+status                                    
+Ativa (compra ≤30d)  84      653       403
+Esfriando (31–90d)    1       11         9
+                  contas   receita
+grupo                             
+Acme Corporation       5  519349.0
+Sonron                 4  479028.0
+Kan-code               1  341455.0
+Inity                  3  340612.0
+Bubba Gump             3  329909.0
+Golddex                3  290215.0
+Massive Dynamic        2  288130.0
+Konex                  1  269245.0
+                    fechados  win_rate    ticket
+sector                                          
+employment               286     0.626  2436.726
+entertainment            402     0.647  2650.027
+finance                  613     0.612  2535.755
+marketing                623     0.648  2282.973
+medical                  950     0.623  2296.613
+retail                  1267     0.631  2337.332
+services                 352     0.634  2390.161
+software                 704     0.639  2395.409
+technology              1058     0.634  2258.550
+telecommunications       456     0.625  2293.242
+{"2017-03": {"fechados": 647, "win_rate": 0.821}, "2017-04": {"fechados": 586, "win_rate": 0.486}, "2017-05": {"fechados": 805, "win_rate": 0.544}, "2017-06": {"fechados": 641, "win_rate": 0.828}, "2017-07": {"fechados": 627, "win_rate": 0.491}, "2017-08": {"fechados": 785, "win_rate": 0.568}, "2017-09": {"fechados": 635, "win_rate": 0.792}, "2017-10": {"fechados": 566, "win_rate": 0.493}, "2017-11": {"fechados": 768, "win_rate": 0.529}, "2017-12": {"fechados": 651, "win_rate": 0.785}}
+{"2016-10": {"Central": 5, "East": 0, "West": 2}, "2016-11": {"Central": 44, "East": 27, "West": 44}, "2016-12": {"Central": 75, "East": 66, "West": 95}, "2017-01": {"Central": 96, "East": 83, "West": 133}, "2017-02": {"Central": 152, "East": 160, "West": 203}, "2017-03": {"Central": 252, "East": 232, "West": 308}, "2017-04": {"Central": 291, "East": 247, "West": 336}, "2017-05": {"Central": 233, "East": 202, "West": 287}, "2017-06": {"Central": 281, "East": 238, "West": 273}, "2017-07": {"Central": 595, "East": 269, "West": 334}, "2017-08": {"Central": 314, "East": 222, "West": 257}, "2017-09": {"Central": 273, "East": 209, "West": 297}, "2017-10": {"Central": 285, "East": 211, "West": 265}, "2017-11": {"Central": 80, "East": 94, "West": 109}, "2017-12": {"Central": 36, "East": 31, "West": 54}}
+{'Central': 500} {'Cara Losch': '2017-12-24', 'Celia Rouche': '2017-12-22', 'Dustin Brinkmann': '2017-12-24', 'Melvin Marxen': '2017-12-27', 'Rocco Neubert': '2017-12-23', 'Summer Sewald': '2017-12-26'}
+                 win_rate  fechados         wr_ic95
+sales_agent                                        
+Maureen Marcano      0.70       213  (0.635, 0.757)
+Lajuana Vencill      0.55       231  (0.485, 0.613)

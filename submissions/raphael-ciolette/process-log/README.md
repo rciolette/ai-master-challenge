@@ -10,5 +10,6 @@ Evidências de como a IA foi usada, por etapa.
 | 04 — Setup do repositório e da branch | [04-setup-repo.md](04-setup-repo.md) |
 | 05 — Design system e cards | [05-design-system-cards.md](05-design-system-cards.md) |
 | 06 — Camada de dados e score em TS | [06-dados-e-score-ts.md](06-dados-e-score-ts.md) |
+| 07 — Perfil de clientes, time e sinais | [07-perfil-clientes-time-e-sinais.md](07-perfil-clientes-time-e-sinais.md) |
 
 Pastas: `screenshots/` (prints das conversas), `chat-exports/` (exports).

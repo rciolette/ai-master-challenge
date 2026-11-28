@@ -1,0 +1,181 @@
+{
+ "snapshot": [
+  {
+   "sinal": "idade (referência)",
+   "auc_todos": 0.606,
+   "auc_janela_viva": 0.493,
+   "ic95": "0.48–0.50",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "preço (referência)",
+   "auc_todos": 0.503,
+   "auc_janela_viva": 0.507,
+   "ic95": "0.50–0.52",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "conta: nº de compras anteriores",
+   "auc_todos": 0.453,
+   "auc_janela_viva": 0.473,
+   "ic95": "0.46–0.49",
+   "cobertura": "76%"
+  },
+  {
+   "sinal": "conta: win rate histórico",
+   "auc_todos": 0.498,
+   "auc_janela_viva": 0.49,
+   "ic95": "0.48–0.50",
+   "cobertura": "68%"
+  },
+  {
+   "sinal": "conta: dias desde a última compra",
+   "auc_todos": 0.525,
+   "auc_janela_viva": 0.521,
+   "ic95": "0.51–0.53",
+   "cobertura": "68%"
+  },
+  {
+   "sinal": "conta: já comprou este produto",
+   "auc_todos": 0.475,
+   "auc_janela_viva": 0.485,
+   "ic95": "0.48–0.49",
+   "cobertura": "76%"
+  },
+  {
+   "sinal": "conta: já comprou esta série",
+   "auc_todos": 0.483,
+   "auc_janela_viva": 0.491,
+   "ic95": "0.48–0.50",
+   "cobertura": "76%"
+  },
+  {
+   "sinal": "conta: outros deals abertos",
+   "auc_todos": 0.498,
+   "auc_janela_viva": 0.499,
+   "ic95": "0.49–0.51",
+   "cobertura": "76%"
+  },
+  {
+   "sinal": "vendedor: carteira aberta (nº deals)",
+   "auc_todos": 0.619,
+   "auc_janela_viva": 0.584,
+   "ic95": "0.57–0.59",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "vendedor: % carteira vencida >138d",
+   "auc_todos": 0.634,
+   "auc_janela_viva": 0.561,
+   "ic95": "0.55–0.57",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "vendedor: win rate últimos 90d",
+   "auc_todos": 0.531,
+   "auc_janela_viva": 0.508,
+   "ic95": "0.50–0.52",
+   "cobertura": "90%"
+  },
+  {
+   "sinal": "vendedor: vendas últimos 90d",
+   "auc_todos": 0.449,
+   "auc_janela_viva": 0.459,
+   "ic95": "0.45–0.47",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "vendedor: capacidade (vendas 90d / carteira)",
+   "auc_todos": 0.54,
+   "auc_janela_viva": 0.518,
+   "ic95": "0.51–0.53",
+   "cobertura": "100%"
+  },
+  {
+   "sinal": "vendedor: ciclo mediano",
+   "auc_todos": 0.49,
+   "auc_janela_viva": 0.493,
+   "ic95": "0.48–0.51",
+   "cobertura": "90%"
+  },
+  {
+   "sinal": "engage no mês de fim de trimestre",
+   "auc_todos": 0.554,
+   "auc_janela_viva": 0.567,
+   "ic95": "0.56–0.58",
+   "cobertura": "100%"
+  }
+ ],
+ "fechados": [
+  {
+   "sinal": "preço (referência)",
+   "auc_won_vs_lost": 0.496,
+   "ic95": "0.48–0.51"
+  },
+  {
+   "sinal": "conta: nº de compras anteriores",
+   "auc_won_vs_lost": 0.479,
+   "ic95": "0.46–0.49"
+  },
+  {
+   "sinal": "conta: win rate histórico",
+   "auc_won_vs_lost": 0.474,
+   "ic95": "0.46–0.49"
+  },
+  {
+   "sinal": "conta: dias desde a última compra",
+   "auc_won_vs_lost": 0.49,
+   "ic95": "0.47–0.51"
+  },
+  {
+   "sinal": "conta: já comprou este produto",
+   "auc_won_vs_lost": 0.482,
+   "ic95": "0.47–0.49"
+  },
+  {
+   "sinal": "conta: já comprou esta série",
+   "auc_won_vs_lost": 0.477,
+   "ic95": "0.47–0.49"
+  },
+  {
+   "sinal": "conta: outros deals abertos",
+   "auc_won_vs_lost": 0.519,
+   "ic95": "0.50–0.53"
+  },
+  {
+   "sinal": "vendedor: carteira aberta (nº deals)",
+   "auc_won_vs_lost": 0.524,
+   "ic95": "0.51–0.54"
+  },
+  {
+   "sinal": "vendedor: % carteira vencida >138d",
+   "auc_won_vs_lost": 0.499,
+   "ic95": "0.49–0.51"
+  },
+  {
+   "sinal": "vendedor: win rate últimos 90d",
+   "auc_won_vs_lost": 0.488,
+   "ic95": "0.47–0.50"
+  },
+  {
+   "sinal": "vendedor: vendas últimos 90d",
+   "auc_won_vs_lost": 0.476,
+   "ic95": "0.46–0.49"
+  },
+  {
+   "sinal": "vendedor: capacidade (vendas 90d / carteira)",
+   "auc_won_vs_lost": 0.482,
+   "ic95": "0.47–0.49"
+  },
+  {
+   "sinal": "vendedor: ciclo mediano",
+   "auc_won_vs_lost": 0.533,
+   "ic95": "0.52–0.55"
+  },
+  {
+   "sinal": "engage no mês de fim de trimestre",
+   "auc_won_vs_lost": 0.527,
+   "ic95": "0.52–0.54"
+  }
+ ]
+}

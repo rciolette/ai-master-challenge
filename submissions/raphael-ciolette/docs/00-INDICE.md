@@ -13,6 +13,9 @@
 | 6. Arquitetura | [app-spec/06-arquitetura-de-dados.md](app-spec/06-arquitetura-de-dados.md) | Tipos, seed + log de eventos, pastas |
 | 7. Multiagentes | [app-spec/07-plano-multiagentes.md](app-spec/07-plano-multiagentes.md) | Orquestrador + 5 agentes, ondas, pendências |
 
+## Etapa 07 — Perfil de clientes, time e sinais
+- [07-perfil-clientes-e-time.md](07-perfil-clientes-e-time.md): contas, performance do time, backtest de sinais novos, o que entra no score e métricas por visão.
+
 ## Process log (evidências)
 - [process-log/02-modelo-scoring.md](process-log/02-modelo-scoring.md): iterações 1–10 do modelo, erros da IA corrigidos.
 - [process-log/03-tags-e-arquitetura.md](process-log/03-tags-e-arquitetura.md): iteração 11 (tags, kanban, acessos, arquitetura).
@@ -24,6 +27,7 @@
 | `data/*.csv` | Dados originais do desafio |
 | `scoring/score.py` | Limpa, cruza e gera `leads.json` (M1) e `leads_accounts.json` |
 | `scoring/backtest_*.py`, `simulacao_3_modelos.py` | Backtests e comparação de modelos |
+| `scoring/analise_perfil.py`, `backtest_sinais*.py` | Etapa 07 → `insights.json`, `backtest_sinais.json` |
 | `scoring/tags.py` | Regras das tags + testes + contraste → `tags_preview.csv` |
 
 ## Decisões fechadas
