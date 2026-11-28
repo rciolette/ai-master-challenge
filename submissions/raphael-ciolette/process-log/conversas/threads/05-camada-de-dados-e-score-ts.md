@@ -1,6 +1,6 @@
 # Thread: Construir camada de dados e score em TS
 
-> 28/11/2026, 16:11–16:18 (Brasília). Thread aberta pelo orquestrador na onda 1, sem mensagem direta do Raphael (o pedido está no [export do chat](../02-export-chat-projeto.md), 16:10). Respostas do agente resumidas fielmente. Registro: [`process-log/06-dados-e-score-ts.md`](../../06-dados-e-score-ts.md).
+> 28/11/2026, 16:11–16:18 (Brasília). Thread aberta pelo orquestrador na onda 1, sem mensagem direta do Raphael (o pedido está no [export do chat](../orquestrador/02-export-chat-projeto.md), 16:10). Respostas do agente resumidas fielmente. Registro: [`process-log/06-dados-e-score-ts.md`](../../06-dados-e-score-ts.md).
 
 **16:11–16:18 · Agente** — Checklist: regras e spec, tipos TS + loader, porte do M1 com teste de paridade (2.089/2.089 às 16:14), filtro de acesso, persistência no localStorage ("hoje" = 31/12/2017), process log e push.
 

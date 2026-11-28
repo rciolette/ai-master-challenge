@@ -1,6 +1,6 @@
 # Thread: Configurar deploy na Vercel
 
-> 28/11/2026, 16:36–16:59 (Brasília). Thread aberta pelo orquestrador; as mensagens e prints do Raphael foram enviados no chat do projeto e repassados (ver [export do chat](../02-export-chat-projeto.md), 16:36–16:58). Respostas do agente resumidas fielmente. Registro: [`process-log/10-deploy-vercel.md`](../../10-deploy-vercel.md), prints `screenshots/10-deploy/` e `chat-exports/05` a `11`, `17`, `18`.
+> 28/11/2026, 16:36–16:59 (Brasília). Thread aberta pelo orquestrador; as mensagens e prints do Raphael foram enviados no chat do projeto e repassados (ver [export do chat](../orquestrador/02-export-chat-projeto.md), 16:36–16:58). Respostas do agente resumidas fielmente. Registro: [`process-log/10-deploy-vercel.md`](../../10-deploy-vercel.md), prints `screenshots/10-deploy/` e `chat-exports/05` a `11`, `17`, `18`.
 
 **16:37 · Agente** — Não controla o Chrome do Raphael; guia passo a passo (Import, Root Directory, "Include files outside the root directory", Next.js sem variáveis, primeiro deploy pode falhar, Production Branch, Redeploy).
 

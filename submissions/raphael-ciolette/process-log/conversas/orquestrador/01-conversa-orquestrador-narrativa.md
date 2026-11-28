@@ -128,11 +128,11 @@ Distribuição final: A 67, B 112, C 865, D 925 e E 120. A nota E ficou só com 
 
 ## 9. Revisão final
 - **Etapa 1, conformidade (17:09):** nada desclassifica. As pendências levantadas (URL e Setup no README, etapa 10 no índice, prints das conversas) foram resolvidas no commit `bd54361` e nos prints deste diretório.
-- **Revisão ponto a ponto no app publicado (17:17–19:15)**, numa sessão local do Claude Code: tela de acesso por perfil, Pipeline com ficha do deal, filtros que não escondem os fechados, **palavras de ação no lugar das tags de prazo**, ficha de fechamento com dificuldade e objeção, páginas de Vendas, Relatórios e Configurações (data simulada e rotina). Detalhe em [`../11-revisao-final.md`](../11-revisao-final.md).
-- **Identidade visual (18:00 em diante)**, em outra sessão local, em paralelo e com arquivos separados para não colidir: 3 direções, escolhi a Navy Executivo. Detalhe em [`../12-identidade-visual.md`](../12-identidade-visual.md).
+- **Revisão ponto a ponto no app publicado (17:17–19:15)**, numa sessão local do Claude Code: tela de acesso por perfil, Pipeline com ficha do deal, filtros que não escondem os fechados, **palavras de ação no lugar das tags de prazo**, ficha de fechamento com dificuldade e objeção, páginas de Vendas, Relatórios e Configurações (data simulada e rotina). Detalhe em [`../11-revisao-final.md`](../../11-revisao-final.md).
+- **Identidade visual (18:00 em diante)**, em outra sessão local, em paralelo e com arquivos separados para não colidir: 3 direções, escolhi a Navy Executivo. Detalhe em [`../12-identidade-visual.md`](../../12-identidade-visual.md).
 - **Premissa de Prospecting (18:47):** mantive 41% como premissa explícita, mostrada separada do esperado em negociação.
-- **Finalização (19:00–20:00):** as duas sessões fecharam o que faltava. O esperado aparece em dois números em todas as páginas (US$ 189,5 mil em negociação e US$ 440,7 mil em prospecção), há 11 testes novos de escopo para Vendas e Relatórios (55 no total), a sidebar ficou azul-marinho e os KPIs funcionam com 5, 6 e 7 cards. Resumos em [`sessoes-locais/`](sessoes-locais/).
-- **Exports e v1 (19:00–20:00):** transcrições do chat do projeto e das 11 threads em [`02-export-chat-projeto.md`](02-export-chat-projeto.md) e [`threads/`](threads/); resumo da v1 descartada em [`sessoes-locais/v1-resumo.md`](sessoes-locais/v1-resumo.md).
+- **Finalização (19:00–20:00):** as duas sessões fecharam o que faltava. O esperado aparece em dois números em todas as páginas (US$ 189,5 mil em negociação e US$ 440,7 mil em prospecção), há 11 testes novos de escopo para Vendas e Relatórios (55 no total), a sidebar ficou azul-marinho e os KPIs funcionam com 5, 6 e 7 cards. Resumos em [`sessoes-locais/`](../sessoes-locais/).
+- **Exports e v1 (19:00–20:00):** transcrições do chat do projeto e das 11 threads em [`02-export-chat-projeto.md`](02-export-chat-projeto.md) e [`threads/`](../threads/); resumo da v1 descartada em [`sessoes-locais/v1-resumo.md`](../sessoes-locais/v1-resumo.md).
 - O texto final do "O que eu adicionei" fica para eu escrever por último, com o projeto fechado.
 
 ## Princípios que guiaram as decisões

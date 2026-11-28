@@ -1,6 +1,6 @@
 # Thread: Definir modelo do lead scorer
 
-> 28/11/2026, 15:18–15:54 (Brasília). Mensagens do Raphael literais; respostas do agente resumidas fielmente. As mensagens do Raphael enviadas no chat do projeto e repassadas pelo orquestrador estão no [export do chat](../02-export-chat-projeto.md) (15:36, 15:46, 15:50). Entregas: [`docs/02-modelo-scoring.md`](../../../docs/02-modelo-scoring.md), [`docs/03-simulacao-3-modelos.md`](../../../docs/03-simulacao-3-modelos.md), [`process-log/02-modelo-scoring.md`](../../02-modelo-scoring.md), `scoring/score.py`. Prints relacionados: 15.
+> 28/11/2026, 15:18–15:54 (Brasília). Mensagens do Raphael literais; respostas do agente resumidas fielmente. As mensagens do Raphael enviadas no chat do projeto e repassadas pelo orquestrador estão no [export do chat](../orquestrador/02-export-chat-projeto.md) (15:36, 15:46, 15:50). Entregas: [`docs/02-modelo-scoring.md`](../../../docs/02-modelo-scoring.md), [`docs/03-simulacao-3-modelos.md`](../../../docs/03-simulacao-3-modelos.md), [`process-log/02-modelo-scoring.md`](../../02-modelo-scoring.md), `scoring/score.py`. Prints relacionados: 15.
 
 **15:18 · Raphael** (com os 5 CSVs)
 > Veja os dados que temos.

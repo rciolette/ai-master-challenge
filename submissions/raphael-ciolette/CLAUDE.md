@@ -24,17 +24,17 @@ Responder em **português**, de forma objetiva e curta.
 - Identidade visual: Navy Executivo, IBM Plex Sans, temas claro/escuro/sistema (`docs/identidade-visual.md`).
 - Início executivo para diretoria e manager (regionais ou vendedores, carteira por lead score, produtos, faturamento); vendedor mantém a fila de trabalho.
 - Esperado sempre em dois números: "Esperado em negociação" e "Esperado em prospecção (premissa 41%)", em todas as páginas.
-- Process log com as etapas 00 a 13 e `chat-exports/` (resumos das sessões locais em `chat-exports/sessoes-locais/`). Testes: 55 (`npm test`), com paridade 2.089/2.089 e escopo de Vendas e Relatórios por perfil.
+- Process log com as etapas 00 a 13 e `conversas/` (orquestrador, threads e resumos das sessões locais em `conversas/sessoes-locais/`). Testes: 55 (`npm test`), com paridade 2.089/2.089 e escopo de Vendas e Relatórios por perfil.
 - Decisão (Raphael, 18:47): Prospecting mantém **41% como premissa** e é mostrado separado do esperado em negociação.
 
 ## A v1 (primeira tentativa, descartada)
-- Os fatos estão em `process-log/chat-exports/sessoes-locais/v1-resumo.md`. Use os números de lá e não refaça as contas.
+- Os fatos estão em `process-log/conversas/sessoes-locais/v1-resumo.md`. Use os números de lá e não refaça as contas.
 - Em uma frase: a v1 (26 e 27/11) tinha mais estrutura (6 agentes, banco, demo) e o score dela perdeu para a IA sozinha (AUC 0,622 contra 0,672). Por isso refiz mais simples.
 - Ao citar a v1 no `README.md` ou no `process-log/00-contexto-v1-e-ferramentas.md`, seja curto e honesto e coloque o link para o resumo. As marcas `[RAPHAEL: ...]` são dele.
 
 ## Antes da PR (regra do Raphael)
 - O Raphael reescreve, com as palavras dele e por último, o "O que eu adicionei" do README e o `process-log/decisoes-do-raphael.md`. Agentes não finalizam esse texto, só sugerem.
-- A PR só abre com pedido explícito, depois de: data da submissão preenchida, ferramentas das sessões finais conferidas na tabela e chat-exports trazidos.
+- A PR só abre com pedido explícito, depois de: data da submissão preenchida, ferramentas das sessões finais conferidas na tabela e conversas trazidas para `process-log/conversas/`.
 
 ## Organização multiagente
 Cada papel trabalha na sua thread e só mexe na sua área:

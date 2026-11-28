@@ -33,6 +33,6 @@
 - Rever a premissa de 41% em Prospecting ou só mostrar separada.
 
 ## Evidências
-- Saídas completas: [`outputs/07-backtest_sinais.txt`](outputs/07-backtest_sinais.txt), [`outputs/07-teste-fora-do-tempo.txt`](outputs/07-teste-fora-do-tempo.txt), [`outputs/07-analise_perfil.txt`](outputs/07-analise_perfil.txt)
-- Prints: [`screenshots/07-backtest_sinais.png`](screenshots/07-backtest_sinais.png), [`screenshots/07-teste-fora-do-tempo.png`](screenshots/07-teste-fora-do-tempo.png), [`screenshots/07-analise_perfil.png`](screenshots/07-analise_perfil.png)
+- Saídas completas: [`outputs/07-backtest_sinais.txt`](outputs/07-analise/07-backtest_sinais.txt), [`outputs/07-teste-fora-do-tempo.txt`](outputs/07-analise/07-teste-fora-do-tempo.txt), [`outputs/07-analise_perfil.txt`](outputs/07-analise/07-analise_perfil.txt)
+- Prints: [`screenshots/07-backtest_sinais.png`](screenshots/07-analise/07-backtest_sinais.png), [`screenshots/07-teste-fora-do-tempo.png`](screenshots/07-analise/07-teste-fora-do-tempo.png), [`screenshots/07-analise_perfil.png`](screenshots/07-analise/07-analise_perfil.png)
 - Dados gerados: `data/processed/insights.json`, `data/processed/backtest_sinais.json`

@@ -1,6 +1,6 @@
 # Export do chat do projeto "Ai Master - 003" (orquestrador)
 
-> 28/11/2026, horário de Brasília. Mensagens do Raphael **literais** (com a grafia original). Respostas do orquestrador (Claude) **resumidas fielmente**. Avisos automáticos ("thread criada", "mensagem encaminhada") viram uma linha. Cada thread tem seu próprio export em [`threads/`](threads/). Prints citados por número referem-se aos arquivos desta pasta (`NN_HHMM_...png`).
+> 28/11/2026, horário de Brasília. Mensagens do Raphael **literais** (com a grafia original). Respostas do orquestrador (Claude) **resumidas fielmente**. Avisos automáticos ("thread criada", "mensagem encaminhada") viram uma linha. Cada thread tem seu próprio export em [`threads/`](../threads/). Prints citados por número referem-se aos arquivos desta pasta (`NN_HHMM_...png`).
 
 ---
 
@@ -9,7 +9,7 @@
 **15:05 · Raphael**
 > Agora, leia atentamente toda a descriçao do ai-master-challenge no README, guias de submissao, regras e afins. Já escolhi o challende 003 Lead Scorer porque já venho fazendo isso ha alguns meses na empresa em que atuo e acredito que desenvolvimento de sistemas é minha habilidade mais treinada nos ultimos 2 anos.
 
-**15:06 · Orquestrador** — Abre a thread [Analisar regras do challenge 003 Lead Scorer](threads/01-analisar-regras-do-challenge.md).
+**15:06 · Orquestrador** — Abre a thread [Analisar regras do challenge 003 Lead Scorer](../threads/01-analisar-regras-do-challenge.md).
 
 **15:08 · Orquestrador** — Resumo: pedem ferramenta que rode com dados reais, explique o porquê de cada score e tenha process log (sem ele, desclassifica). Win rate ~63% em quase todos os recortes; vendedor × produto parece variar de 47% a 81%; 81% dos abertos passaram do maior ciclo histórico. Pede 3 decisões: stack, IA generativa dentro da ferramenta e URL hospedada. (Print 14)
 
@@ -25,7 +25,7 @@
 > Veja os dados que temos.
 > Precisamos cruzar as oportunidades, classificar de acordo com os dados obtidos e definir um lead scorer para esses leads baseado nos dados obtidos de cada um.
 
-**15:18 · Orquestrador** — Abre a thread [Definir modelo do lead scorer](threads/02-definir-modelo-do-lead-scorer.md). (Print 15)
+**15:18 · Orquestrador** — Abre a thread [Definir modelo do lead scorer](../threads/02-definir-modelo-do-lead-scorer.md). (Print 15)
 
 **15:21 · Orquestrador** — Modelo validado derruba a hipótese anterior: vendedor × produto é ruído (o mesmo spread aparece com dados embaralhados). O que prevê é a idade do deal: 37–46% até 105 dias, 0% depois de 138. Score = chance × valor; top 20% ganha 35–50% contra 23–32% ordenando só por valor. 269 quentes e 1.291 zumbis entre 2.089 abertos. Pede 4 decisões: zumbis, Prospecting a 41%, valor linear ou log, IA generativa no app.
 
@@ -88,14 +88,14 @@
 >
 > Guarde toda a documentaçao do que foi feito até aqui, analise, testes e afins. estamos prontos para começar o projeto do dashboard com os multiagentes? O que falta para começarmos? Vamos ter um orquestrador e quais outros agentes voce sugere e qual estrutura podemos trabalhar com eles?
 
-**16:02 · Orquestrador** — Abre a thread [Definir tags dos cards e arquitetura de dados](threads/03-definir-tags-e-arquitetura.md). Propõe a estrutura multiagente: orquestrador + Dados e scoring, Frontend, Acessos e dashboards, QA e documentação, cada um numa thread, no mesmo repositório.
+**16:02 · Orquestrador** — Abre a thread [Definir tags dos cards e arquitetura de dados](../threads/03-definir-tags-e-arquitetura.md). Propõe a estrutura multiagente: orquestrador + Dados e scoring, Frontend, Acessos e dashboards, QA e documentação, cada um numa thread, no mesmo repositório.
 
 **16:05 · Raphael**
 > Ja tenho o fork.
 > Agora preciso configurar tudo para começarmos nosso trabalho na branch nova.
 > https://github.com/rciolette/ai-master-challenge
 
-**16:05 · Orquestrador** — Liga o fork ao projeto e abre a thread [Configurar branch de submissão no fork](threads/04-configurar-branch.md).
+**16:05 · Orquestrador** — Liga o fork ao projeto e abre a thread [Configurar branch de submissão no fork](../threads/04-configurar-branch.md).
 
 **16:06 · Orquestrador** — Tags, kanban, acessos e estrutura de dados definidos, com índice da documentação. Tags: nome (empresa ou "Conta não informada" + id), nota A–E, prazo (Em dia, Atenção, Janela, Vencido, Prospecção), ação (Fechar, Follow-up, Decidir nesta semana, Reativar, Revisar ou encerrar, Engajar). "Hoje" do app fixo em 31/12/2017. Pede 3 confirmações: escopo do manager, do vendedor, e edições só no navegador.
 
@@ -116,7 +116,7 @@
 **16:10 · Raphael**
 > isso, nome é raphael-ciolette. siga as regras a risca do challenge e das submissions
 
-**16:10 · Orquestrador** — Encaminha à thread da branch. Inicia a onda 1 com dois agentes em paralelo: [Construir camada de dados e score em TS](threads/05-camada-de-dados-e-score-ts.md) e [Construir design system e cards](threads/06-design-system-e-cards.md).
+**16:10 · Orquestrador** — Encaminha à thread da branch. Inicia a onda 1 com dois agentes em paralelo: [Construir camada de dados e score em TS](../threads/05-camada-de-dados-e-score-ts.md) e [Construir design system e cards](../threads/06-design-system-e-cards.md).
 
 **16:15 · Orquestrador** — Branch conferida: nada fora de `submissions/raphael-ciolette/`.
 
@@ -130,7 +130,7 @@
 **16:20 · Raphael**
 > Não precisamos criar uma etapa de promessa de pagamento, isso era só uma sugestão. Mas, obviamente, a gente precisa lembrar das dicas que são analisadas e que são entregues para a gente lá no desafio, no README. Que a rede de RevOps não pediu um ML perfeito, pediu algo útil, comece simples e itere. Então, a gente começa com esse MVP primeiro, depois eu avalio e te mostro o que realmente podemos melhorar. O geostage, tempo no pipeline, tamanho da conta, produto e o vendedor são features obvious. Então, a gente precisa analisar coisas mais preditivas em outros stages, uma outra visão. Então, a gente precisa entender um pouco mais sobre o perfil de clientes que a gente tem, a gente precisa mostrar um pouco mais, talvez, de performance e perfil de cada vendedor, e ali a gente ter uma referência melhor do que a gente pode trabalhar com esses leads, e não só isso, a gente precisa estudar tanto as oportunidades fechadas, como as contas já vendidas, ganhas, contas ativas, clientes perdidos, que não tem nenhuma negociação, nenhum close date, nem nada, e obviamente a gente precisa ter um scoring baseado em regras mais heurísticas. Então, tem que ser bem apresentado, e a gente precisa fazer com que isso vale mais que um XG Boost, XG Boost, sem interface. Explainability ganha. Então, a gente precisa entender que, se o vendedor entender por que o deal tem um score 85, a ferramenta é 10 vezes mais útil que um número sem contexto. Então, preciso também ter uma contextualização daquilo, por que esse deal foi classificado dessa forma. E pensar no uso real. Então, o vendedor vai abrir isso e tal, o que ele precisa ver, como ele precisa seguir para ele já começar a fazer a abordagem, fazer o processo dele comercial ali. E um bônus é os filtros, né, por vendedor, manager, região, que é o que eu já mencionei, que a gente realmente precisa ter para organizar, definir e para a gente também estruturar os dados e identificar também quais são os insights que a gente consegue ter de cada manager, de cada escritório e de cada vendedor, baseado nos resultados, não só analisando as oportunidades que a gente tem aberto, mas também as oportunidades, mas também uma análise do time que a gente tem em cada escritório.
 
-**16:21 · Orquestrador** — Abre a thread [Analisar perfil de clientes e performance do time](threads/07-analisar-perfil-de-clientes-e-time.md).
+**16:21 · Orquestrador** — Abre a thread [Analisar perfil de clientes e performance do time](../threads/07-analisar-perfil-de-clientes-e-time.md).
 
 **16:21 · Raphael**
 > Lembre-se de tirar prints das telas que usarmos
@@ -140,7 +140,7 @@
 **16:24 · Raphael**
 > Agora quero que voce me entregue o modelo do app em MVP para subir na vercel e testar todas as paginas do app. Sem pull request, estamos em testes ainda e quero avaliar enquanto voce aprimora a analise das oportunidades e das regras
 
-**16:24 · Orquestrador** — Abre a thread [Construir MVP do app para testar na Vercel](threads/08-construir-mvp.md).
+**16:24 · Orquestrador** — Abre a thread [Construir MVP do app para testar na Vercel](../threads/08-construir-mvp.md).
 
 **16:27 · Orquestrador** — Análise de clientes e time concluída; o score não muda (nenhum sinal novo melhorou a ordem). Achados: 73 das 85 contas nunca compraram GTK; 70% da receita esperada depende de Prospecting do Central; East e West sem prospects; win rate entre vendedores é ruído, o ciclo (18–78 dias) é real; 8 vendedores sem deal aberto. Avisa que um PR em rascunho foi aberto por engano e pedido para fechar. Pergunta sobre os 41%: mostrar separado (recomendado) ou revisar. (Print 16)
 
@@ -161,7 +161,7 @@
 > Branch apagada, o que podemos fazer agora enquanto eu configuro na vecel?
 > Voce pode abrir o navegador em rciolette no chrome e configure comigo
 
-**16:36 · Orquestrador** — Abre as threads [Configurar deploy na Vercel](threads/09-configurar-deploy-vercel.md) e [Revisar funcionalidades e testes do MVP](threads/10-revisar-mvp.md).
+**16:36 · Orquestrador** — Abre as threads [Configurar deploy na Vercel](../threads/09-configurar-deploy-vercel.md) e [Revisar funcionalidades e testes do MVP](../threads/10-revisar-mvp.md).
 
 **16:37 · Orquestrador** — Não consegue controlar o Chrome dele; guia o passo a passo (Import, Root Directory, "Include files outside the root directory", primeiro deploy pode falhar, Production Branch, Redeploy). Build local com a mesma config passou.
 
@@ -269,7 +269,7 @@
 
 **17:22 · Orquestrador** — Pode começar; chamar aqui se precisar de análise ou decisão.
 
-*(17:22–18:09: revisão ponto a ponto na sessão local do Claude Code, registrada em [`../11-revisao-final.md`](../11-revisao-final.md), e identidade visual em outra sessão, registrada em [`../12-identidade-visual.md`](../12-identidade-visual.md).)*
+*(17:22–18:09: revisão ponto a ponto na sessão local do Claude Code, registrada em [`../11-revisao-final.md`](../../11-revisao-final.md), e identidade visual em outra sessão, registrada em [`../12-identidade-visual.md`](../../12-identidade-visual.md).)*
 
 **18:09 · Raphael** (com print das duas sessões)
 > Print para adicionar nas documentaçoes. Instrua todos os agentes, sessoes e chats a salvarem os prints relevantes como é pedido
@@ -289,7 +289,7 @@
 **18:34 · Raphael**
 > Enquanto temos duas sessoes trabalhando agora, faça uma conferencia geral do projeto, o que foi pedido, o que foi executado, o que está pendente de preencher, revisar e etc. Vamos aguardar as sessoes terminarem para concluir, mas ja podemos revisar o que foi feito e como fizemos até aqui, dificuldades, desafios, raciocionio e o arquivo do que eu fiz que a IA nao faria
 
-**18:34 · Orquestrador** — Abre a thread [Conferir projeto antes da submissão](threads/11-conferir-projeto-antes-da-submissao.md).
+**18:34 · Orquestrador** — Abre a thread [Conferir projeto antes da submissão](../threads/11-conferir-projeto-antes-da-submissao.md).
 
 **18:37 · Raphael** (com print das duas sessões)
 > veja como estao as duas sessoes e salve esse print. continue a conferencia
@@ -313,4 +313,4 @@
 ---
 
 ## Sessões locais do Claude Code (fora deste chat)
-As sessões de Revisão (etapa 11) e Identidade visual (etapa 12) rodaram no computador do Raphael e não são acessíveis daqui. O registro delas está em [`../11-revisao-final.md`](../11-revisao-final.md) e [`../12-identidade-visual.md`](../12-identidade-visual.md), nos prints 12, 13, 19, 20 e 21, e nos exports `/export` que o Raphael salvar em `sessoes-locais/`.
+As sessões de Revisão (etapa 11) e Identidade visual (etapa 12) rodaram no computador do Raphael e não são acessíveis daqui. O registro delas está em [`../11-revisao-final.md`](../../11-revisao-final.md) e [`../12-identidade-visual.md`](../../12-identidade-visual.md), nos prints 12, 13, 19, 20 e 21, e nos exports `/export` que o Raphael salvar em `sessoes-locais/`.

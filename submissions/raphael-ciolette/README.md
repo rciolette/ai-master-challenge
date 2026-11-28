@@ -174,7 +174,7 @@ Usei o Claude de duas formas. Parte do trabalho foi feita num projeto em nuvem d
 
 Na quinta-feira (26/11) fiz uma v1 bem mais complexa em 7 sessões locais do Claude Code (orquestrador e agentes de dados, backend, UI/UX, frontend e documentação), com score de 0 a 100, banco embutido e 284 testes passando. Ela nunca foi enviada: o score perdeu para a IA sozinha na mesma régua (AUC 0,622 contra 0,672) e o processo cresceu demais. Houve várias interrupções e eu não me senti confortável com o que tinha construído, então refiz hoje. Na última tentativa, fiz um planejamento baseado em dados de contas ativas e de deals fechados como ganho ou perdido, sem considerar que alguns campos estariam vazios e que os dados poderiam estar sendo enviesados por uma iniciativa minha errada. Então decidi hoje fazer uma versão simplificada e já definida, baseada nos dados que tínhamos, usando modelos do projeto em thread no Claude desktop para estudarmos juntos o desafio e começássemos a explorar as alternativas e fazer os testes de classificação dos dados. Depois usei o Claude Code para a revisão do projeto por completo e para construir o restante do app de forma precisa. Revisamos e ajustamos UI/UX, fiz algumas observações e tive alguns insights durante o processo que me fizeram enxergar novas possibilidades futuras do projeto, como identificar os motivos de perda com texto livre para um estudo de oportunidades e de performance do time.
 
-Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md) e no [resumo da v1](process-log/chat-exports/sessoes-locais/v1-resumo.md).
+Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md) e no [resumo da v1](process-log/conversas/sessoes-locais/v1-resumo.md).
 
 Cada agente, a função dele e a sessão em que trabalhou estão em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md), seção 5.
 
@@ -207,8 +207,8 @@ _Tabela completa, com o que a IA propôs e a prova de cada decisão, em [process
 ## Evidências
 
 - [x] Screenshots do app por etapa (`process-log/screenshots/`)
-- [x] Screenshots das conversas com IA (`process-log/chat-exports/`)
-- [x] Chat exports e linha do tempo da orquestração (`process-log/chat-exports/`)
+- [x] Screenshots das conversas com IA (`process-log/conversas/orquestrador/prints/`)
+- [x] Chat exports e linha do tempo da orquestração (`process-log/conversas/`)
 - [x] Git history
 - [x] Narrativa escrita por etapa (`process-log/`, `docs/`)
 

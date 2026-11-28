@@ -1,6 +1,6 @@
 # Thread: Definir tags dos cards e arquitetura de dados
 
-> 28/11/2026, 16:02–16:09 (Brasília). Mensagens do Raphael literais; respostas do agente resumidas fielmente. Respostas do Raphael enviadas no chat do projeto (16:08 e 16:09) estão no [export do chat](../02-export-chat-projeto.md). Entregas: [`docs/app-spec/04` a `07`](../../../docs/app-spec/), [`docs/00-INDICE.md`](../../../docs/00-INDICE.md), [`process-log/03-tags-e-arquitetura.md`](../../03-tags-e-arquitetura.md), `scoring/tags.py`, prévia `docs/app-spec/prints/preview-cards.png`.
+> 28/11/2026, 16:02–16:09 (Brasília). Mensagens do Raphael literais; respostas do agente resumidas fielmente. Respostas do Raphael enviadas no chat do projeto (16:08 e 16:09) estão no [export do chat](../orquestrador/02-export-chat-projeto.md). Entregas: [`docs/app-spec/04` a `07`](../../../docs/app-spec/), [`docs/00-INDICE.md`](../../../docs/00-INDICE.md), [`process-log/03-tags-e-arquitetura.md`](../../03-tags-e-arquitetura.md), `scoring/tags.py`, prévia `docs/app-spec/prints/preview-cards.png`.
 
 **16:02 · Raphael**
 > Agora que definimos o modelos de classificaçao do lead score, quero que voce me ajude a definir também as tags que posso utilizar nos cards para que o dashboard seja visual e de fácil entendimento. Nome dos deals como nome da empresa, Identificador de Score, letra e cor e tag de identificaçao para sinalizaçao de tempo/prazo e tags de sugestao do que fazer, se é follow-up, reativar lead.

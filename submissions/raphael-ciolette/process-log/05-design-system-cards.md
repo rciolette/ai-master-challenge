@@ -18,7 +18,7 @@ Spec seguida: `docs/app-spec/04-tags-dos-cards.md` (paleta, tags, nome do deal) 
 | `solution/src/components/card/DealCard.tsx` | Card compacto ↔ expandido (botão com `aria-expanded`, controlado ou não) |
 | `solution/src/app/preview/` | Página `/preview`: seed → `buildViews` (regra M1 em TS) → paleta com contraste, tags com contagens, 11 cards reais (1 por combinação prazo × ação), 2 fechados e 3 expandidos |
 
-Prints: [`screenshots/05-preview-cards.png`](screenshots/05-preview-cards.png) (claro) e [`05-preview-cards-dark.png`](screenshots/05-preview-cards-dark.png) (escuro).
+Prints: [`screenshots/05-preview-cards.png`](screenshots/05-design/05-preview-cards.png) (claro) e [`05-preview-cards-dark.png`](screenshots/05-design/05-preview-cards-dark.png) (escuro).
 
 ## Decisões
 - **Sem biblioteca de UI** (CSS Modules + variáveis CSS): menos dependências, nada para o avaliador instalar além do Next.
