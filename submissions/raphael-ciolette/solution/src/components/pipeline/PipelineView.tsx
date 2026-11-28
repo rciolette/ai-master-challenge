@@ -1,13 +1,15 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { DealCard } from "@/components/card/DealCard";
 import { GRADE_META, TIME_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
-import { GRADE_LIST, OFFICES, daysBetween, fmtInt, fmtUSD } from "@/components/panels/metrics";
-import { PageHeader } from "@/components/panels/ui";
+import { GRADE_LIST, OFFICES, daysBetween, fmtInt, fmtPct, fmtUSD, fmtUSDk } from "@/components/panels/metrics";
+import { Kpi, PageHeader } from "@/components/panels/ui";
+import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
+import { Icon } from "@/components/app/icons";
 import { TODAY, canEdit, canReopen, seed, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
-import { EditDrawer } from "./EditDrawer";
+import { DealModal } from "./DealModal";
+import { PipelineCard } from "./PipelineCard";
 import { MoveDialog, type PendingMove } from "./MoveDialog";
 import s from "./pipeline.module.css";
 
@@ -19,6 +21,7 @@ const STAGES: { id: Stage; label: string }[] = [
 ];
 const TIME_OPEN: TimeTag[] = ["em_dia", "atencao", "janela", "vencido", "prospeccao"];
 const PAGE = 40;
+const COLLAPSE_KEY = "lead-scorer:pipeline-collapsed:v1";
 
 interface Filters {
   office: string;
@@ -41,6 +44,26 @@ export function PipelineView() {
   const [pending, setPending] = useState<PendingMove | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
+  // colunas minimizadas (lembradas neste navegador)
+  const [collapsed, setCollapsed] = useState<Stage[]>([]);
+  useEffect(() => {
+    try {
+      const v = JSON.parse(window.localStorage.getItem(COLLAPSE_KEY) ?? "[]");
+      if (Array.isArray(v)) setCollapsed(v.filter((x): x is Stage => STAGES.some((st) => st.id === x)));
+    } catch {
+      /* ignora valor inválido */
+    }
+  }, []);
+  const toggleCol = (id: Stage) =>
+    setCollapsed((prev) => {
+      const next = prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id];
+      try {
+        window.localStorage.setItem(COLLAPSE_KEY, JSON.stringify(next));
+      } catch {
+        /* sem storage */
+      }
+      return next;
+    });
 
   // Trocar de perfil zera filtros (um vendedor do time anterior deixaria o board vazio).
   const userId = user?.id;
@@ -92,6 +115,29 @@ export function PipelineView() {
     return out;
   }, [filtered, f.closedDays]);
 
+  const kpi = useMemo(() => {
+    const open = [...columns.get("Prospecting")!, ...columns.get("Engaging")!];
+    const won = columns.get("Won")!;
+    const lost = columns.get("Lost")!;
+    const eng = columns.get("Engaging")!;
+    const prosp = columns.get("Prospecting")!;
+    return {
+      open: open.length,
+      openList: open.reduce((a, d) => a + d.listPrice, 0),
+      expected: open.reduce((a, d) => a + d.expectedValue, 0),
+      prosp: prosp.length,
+      prospList: prosp.reduce((a, d) => a + d.listPrice, 0),
+      eng: eng.length,
+      overdue: eng.filter((d) => d.momento === "vencido").length,
+      window: eng.filter((d) => d.momento === "janela").length,
+      won: won.length,
+      wonValue: won.reduce((a, d) => a + (d.closeValue ?? 0), 0),
+      lost: lost.length,
+      winRate: won.length + lost.length ? won.length / (won.length + lost.length) : null,
+    };
+  }, [columns]);
+  const periodLabel = f.closedDays ? `(${f.closedDays} dias)` : "(todos)";
+
   if (!user) return null;
   const teamFilters = showsTeamFilters(user);
   const set = (k: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) =>
@@ -129,6 +175,7 @@ export function PipelineView() {
   return (
     <>
       <PageHeader
+        help={<PageHelp page="pipeline" stages grades />}
         title="Pipeline"
         subtitle={
           user.role === "director"
@@ -136,7 +183,15 @@ export function PipelineView() {
             : "Arraste os cards entre as etapas. Abertos em ordem de prioridade; a nota é recalculada na hora."
         }
       />
-      <PageHelp page="pipeline" stages grades />
+
+      <div className={p.kpis}>
+        <Kpi label="Em aberto" value={fmtInt(kpi.open)} hint={`${fmtUSDk(kpi.openList)} em tabela`} />
+        <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(kpi.expected)} hint="chance × valor dos abertos" />
+        <Kpi label="Prospecção" value={fmtInt(kpi.prosp)} hint={`${fmtUSDk(kpi.prospList)} em tabela · engajar`} />
+        <Kpi label="Em negociação" value={fmtInt(kpi.eng)} hint={`${fmtInt(kpi.overdue)} vencidos · ${fmtInt(kpi.window)} com janela fechando`} />
+        <Kpi label={`Ganhos ${periodLabel}`} value={fmtInt(kpi.won)} hint={`${fmtUSDk(kpi.wonValue)} fechados`} />
+        <Kpi label={`Perdidos ${periodLabel}`} value={fmtInt(kpi.lost)} hint={`win rate ${fmtPct(kpi.winRate)}`} />
+      </div>
 
       <div className={s.filters}>
         {teamFilters && user.role === "director" && (
@@ -167,8 +222,17 @@ export function PipelineView() {
         )}
       </div>
 
-      <div className={s.board}>
+      <div
+        className={s.board}
+        style={
+          {
+            "--cols": STAGES.map((st) => (collapsed.includes(st.id) ? "52px" : "minmax(260px, 1fr)")).join(" "),
+            "--cols-mobile": STAGES.map((st) => (collapsed.includes(st.id) ? "52px" : "85vw")).join(" "),
+          } as React.CSSProperties
+        }
+      >
         {STAGES.map((st) => {
+          const isMin = collapsed.includes(st.id);
           const list = columns.get(st.id)!;
           const n = limit[st.id] ?? PAGE;
           const total =
@@ -178,7 +242,7 @@ export function PipelineView() {
           return (
             <section
               key={st.id}
-              className={`${s.col} ${over === st.id && canDrop ? s.colOver : ""} ${dragDeal && !canDrop && dragDeal.stage !== st.id ? s.colNo : ""}`}
+              className={`${s.col} ${isMin ? s.colMin : ""} ${over === st.id && canDrop ? s.colOver : ""} ${dragDeal && !canDrop && dragDeal.stage !== st.id ? s.colNo : ""}`}
               onDragOver={(e) => {
                 if (!dragDeal) return;
                 e.preventDefault();
@@ -193,8 +257,21 @@ export function PipelineView() {
               }}
               aria-label={`Coluna ${st.label}`}
             >
+              {isMin ? (
+                <button type="button" className={s.minBar} onClick={() => toggleCol(st.id)} aria-label={`Expandir coluna ${st.label} (${list.length} deals)`} title="Expandir coluna">
+                  <Icon name="chevron" size={16} />
+                  <span className={s.minCount}>{fmtInt(list.length)}</span>
+                  <span className={s.minLabel}>{st.label}</span>
+                </button>
+              ) : (
+              <>
               <header className={s.colHead}>
-                <b>{st.label}</b>
+                <div className={s.colTitle}>
+                  <b>{st.label}</b>
+                  <button type="button" className={s.colToggle} onClick={() => toggleCol(st.id)} aria-label={`Minimizar coluna ${st.label}`} title="Minimizar coluna">
+                    <Icon name="collapse" size={16} />
+                  </button>
+                </div>
                 <span>
                   {fmtInt(list.length)} · {fmtUSD(total)}
                   {st.id === "Won" ? " fechados" : st.id === "Lost" ? " perdidos" : " esperados"}
@@ -222,24 +299,7 @@ export function PipelineView() {
                         setOver(null);
                       }}
                     >
-                      <DealCard
-                        deal={d}
-                        showOffice={user.role !== "seller"}
-                        actions={
-                          canEdit(user, d) ? (
-                            <>
-                              <button type="button" className={s.btn} onClick={() => setEditing(d.id)}>
-                                Editar
-                              </button>
-                              <MoveSelect deal={d} canReopenDeal={canReopen(user, d)} onMove={(to) => requestMove(d, to)} />
-                            </>
-                          ) : (
-                            <button type="button" className={s.btn} onClick={() => setEditing(d.id)}>
-                              Detalhes e histórico
-                            </button>
-                          )
-                        }
-                      />
+                      <PipelineCard deal={d} showOffice={user.role !== "seller"} onOpen={() => setEditing(d.id)} />
                     </div>
                   );
                 })}
@@ -249,13 +309,25 @@ export function PipelineView() {
                   </button>
                 )}
               </div>
+              </>
+              )}
             </section>
           );
         })}
       </div>
 
+      {editDeal && (
+        <DealModal
+          deal={editDeal}
+          targets={canEdit(user, editDeal) ? allowedTargets(editDeal, canReopen(user, editDeal)) : []}
+          onMove={(to) => requestMove(editDeal, to)}
+          onClose={() => setEditing(null)}
+          onSaved={(t) => flash(true, t)}
+          onError={(t) => flash(false, t)}
+        />
+      )}
+      {/* depois da miniatura: o modal de ganho/perda abre por cima dela */}
       {pending && <MoveDialog pending={pending} onCancel={() => setPending(null)} onConfirm={(input) => doMove(pending.deal, pending.to, input)} />}
-      {editDeal && <EditDrawer deal={editDeal} onClose={() => setEditing(null)} onSaved={(t) => flash(true, t)} onError={(t) => flash(false, t)} />}
       {toast && (
         <div role="status" className={`${s.toast} ${toast.ok ? "" : s.toastErr}`}>
           {toast.text}
@@ -292,21 +364,4 @@ function allowedTargets(deal: DealView, canReopenDeal: boolean) {
       ? STAGES.filter((x) => x.id === "Engaging" || (x.id === "Prospecting" && !deal.engageDate))
       : []
     : STAGES.filter((x) => x.id !== deal.stage && !(deal.stage === "Engaging" && x.id === "Prospecting") && !(deal.stage === "Prospecting" && x.id === "Won"));
-}
-
-/** Alternativa ao arrastar (teclado e celular). */
-function MoveSelect({ deal, canReopenDeal, onMove }: { deal: DealView; canReopenDeal: boolean; onMove: (to: Stage) => void }) {
-  const closed = deal.stage === "Won" || deal.stage === "Lost";
-  const targets = allowedTargets(deal, canReopenDeal);
-  if (targets.length === 0) return null;
-  return (
-    <select className={s.btn} value="" onChange={(e) => e.target.value && onMove(e.target.value as Stage)} aria-label="Mover para">
-      <option value="">{closed ? "Reabrir em…" : "Mover para…"}</option>
-      {targets.map((t) => (
-        <option key={t.id} value={t.id}>
-          {t.label}
-        </option>
-      ))}
-    </select>
-  );
 }

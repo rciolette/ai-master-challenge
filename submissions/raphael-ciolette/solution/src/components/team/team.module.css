@@ -10,3 +10,5 @@
 .seg { display: block; height: 100%; min-width: 2px; }
 .seg:last-child { border-radius: 0 4px 4px 0; }
 .stackText { text-align: right; font-variant-numeric: tabular-nums; }
+
+.filterBar { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; background: var(--ds-surface); padding: 10px 12px; border-radius: 8px; box-shadow: var(--ds-shadow); margin-bottom: 16px; }

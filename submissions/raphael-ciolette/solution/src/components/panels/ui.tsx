@@ -1,14 +1,20 @@
 // Blocos visuais simples: cabeçalho de página, KPI e barras horizontais (sem biblioteca de gráfico).
 import s from "./panels.module.css";
 
-export function PageHeader({ title, subtitle, children }: { title: string; subtitle?: React.ReactNode; children?: React.ReactNode }) {
+/** Cabeçalho da página. `help` (botão "Como usar") fica sempre no canto superior direito. */
+export function PageHeader({ title, subtitle, help, children }: { title: string; subtitle?: React.ReactNode; help?: React.ReactNode; children?: React.ReactNode }) {
   return (
     <header className={s.pageHead}>
-      <div>
+      <div className={s.headText}>
         <h1>{title}</h1>
         {subtitle && <p>{subtitle}</p>}
       </div>
-      {children}
+      {(children || help) && (
+        <div className={s.headActions}>
+          {children}
+          {help}
+        </div>
+      )}
     </header>
   );
 }

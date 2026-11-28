@@ -38,6 +38,7 @@ export function HomeView() {
   return (
     <>
       <PageHeader
+        help={<PageHelp page="inicio" grades />}
         title={`Olá, ${firstName}`}
         subtitle={
           user.role === "seller"
@@ -51,7 +52,6 @@ export function HomeView() {
           Abrir pipeline →
         </Link>
       </PageHeader>
-      <PageHelp page="inicio" grades />
 
       <div className={p.kpis}>
         <Kpi label="Deals abertos" value={fmtInt(sum.open)} hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`} />

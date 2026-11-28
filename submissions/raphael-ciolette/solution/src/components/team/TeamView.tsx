@@ -71,8 +71,18 @@ export function TeamView() {
             ? "Comparativo dos escritórios, managers e vendedores. Dados do dataset até 31/12/2017."
             : `Seu time: ${sellers.length} vendedores · escritório ${user.office}. Win rate e ciclo usam os deals fechados.`
         }
-      >
-        {isDirector && (
+        help={<PageHelp page="time" />}
+      />
+
+      <div className={p.kpis}>
+        <Kpi label="Carteira aberta" value={fmtInt(total.open)} hint={`${fmtUSDk(total.expected)} esperados em 90 dias`} />
+        <Kpi label="Ganhos" value={fmtInt(total.won)} hint={`${fmtUSDk(total.wonValue)} fechados`} />
+        <Kpi label="Win rate" value={fmtPct(total.winRate)} hint={`${fmtInt(total.won)} ganhos / ${fmtInt(total.won + total.lost)} fechados`} />
+        <Kpi label="Ciclo médio (ganhos)" value={fmtDays(total.cycleAvg)} hint="do engajamento ao fechamento" />
+        <Kpi label="Vencidos" value={fmtInt(total.vencidos)} hint={`${fmtPct(total.open ? total.vencidos / total.open : null)} da carteira aberta`} />
+      </div>
+      {isDirector && (
+        <div className={s.filterBar}>
           <label className={s.office}>
             <span>Região</span>
             <select value={office} onChange={(e) => setOffice(e.target.value)}>
@@ -82,17 +92,8 @@ export function TeamView() {
               ))}
             </select>
           </label>
-        )}
-      </PageHeader>
-      <PageHelp page="time" />
-
-      <div className={p.kpis}>
-        <Kpi label="Carteira aberta" value={fmtInt(total.open)} hint={`${fmtUSDk(total.expected)} esperados em 90 dias`} />
-        <Kpi label="Ganhos" value={fmtInt(total.won)} hint={`${fmtUSDk(total.wonValue)} fechados`} />
-        <Kpi label="Win rate" value={fmtPct(total.winRate)} hint={`${fmtInt(total.won)} ganhos / ${fmtInt(total.won + total.lost)} fechados`} />
-        <Kpi label="Ciclo médio (ganhos)" value={fmtDays(total.cycleAvg)} hint="do engajamento ao fechamento" />
-        <Kpi label="Vencidos" value={fmtInt(total.vencidos)} hint={`${fmtPct(total.open ? total.vencidos / total.open : null)} da carteira aberta`} />
-      </div>
+        </div>
+      )}
 
       <div className={p.grid}>
         <Panel title="Funil" note="Todos os deals do escopo. Engajados = saíram de prospecção.">

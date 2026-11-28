@@ -1,4 +1,6 @@
-.pageHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.pageHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.headText { min-width: 0; flex: 1 1 320px; }
+.headActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .pageHead h1 { font-size: 22px; }
 .pageHead p { color: var(--ds-text-muted); font-size: 13px; margin-top: 2px; max-width: 80ch; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 16px; }

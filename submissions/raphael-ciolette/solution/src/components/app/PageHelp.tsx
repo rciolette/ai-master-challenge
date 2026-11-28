@@ -1,5 +1,6 @@
 "use client";
-// Faixa de ajuda no topo de cada página: uma linha sempre visível + "Como usar" com o passo a passo e legendas.
+// Botão "Como usar" no canto superior direito de cada página. Abre um painel com o resumo, o passo a passo e as legendas.
+import { useEffect, useId, useRef, useState } from "react";
 import { GRADE_HELP, PAGE_HELP, type HelpPage } from "@/content/help";
 import { GRADE_META } from "@/components/design/meta";
 import { Icon } from "./icons";
@@ -14,47 +15,68 @@ const STAGE_LEGEND = [
 
 export function PageHelp({ page, grades = false, stages = false }: { page: HelpPage; grades?: boolean; stages?: boolean }) {
   const h = PAGE_HELP[page];
+  const [open, setOpen] = useState(false);
+  const wrap = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onClick = (e: MouseEvent) => wrap.current && !wrap.current.contains(e.target as Node) && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    window.addEventListener("mousedown", onClick);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("mousedown", onClick);
+    };
+  }, [open]);
+
   return (
-    <details className={s.help}>
-      <summary className={s.summary}>
-        <Icon name="info" size={16} className={s.icon} />
-        <span className={s.text}>{h.summary}</span>
-        <span className={s.more}>
-          Como usar
-          <Icon name="chevron" size={14} className={s.chev} />
-        </span>
-      </summary>
-      <div className={s.body}>
-        <ol className={s.steps}>
-          {h.steps.map((t) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ol>
-        {stages && (
-          <ul className={s.legend} aria-label="Etapas do pipeline">
-            {STAGE_LEGEND.map((st) => (
-              <li key={st.label}>
-                <b>{st.label}</b> {st.text}
-              </li>
+    <div className={s.wrap} ref={wrap}>
+      <button type="button" className={s.btn} aria-expanded={open} aria-controls={panelId} onClick={() => setOpen(!open)}>
+        <Icon name="help" size={16} />
+        Como usar
+      </button>
+      {open && (
+        <div id={panelId} role="dialog" aria-label="Como usar esta página" className={s.panel}>
+          <p className={s.summary}>{h.summary}</p>
+          <ol className={s.steps}>
+            {h.steps.map((t) => (
+              <li key={t}>{t}</li>
             ))}
-          </ul>
-        )}
-        {grades && (
-          <ul className={s.legend} aria-label="Legenda das notas">
-            {GRADE_HELP.map((g) => (
-              <li key={g.grade}>
-                <span className={s.dot} style={{ background: GRADE_META[g.grade].cssVar }} aria-hidden>
-                  {g.grade}
-                </span>
-                <span>
-                  <span className="sr-only">Nota {g.grade}: </span>
-                  {g.text}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </details>
+          </ol>
+          {stages && (
+            <>
+              <h3 className={s.title}>Etapas</h3>
+              <ul className={s.legend}>
+                {STAGE_LEGEND.map((st) => (
+                  <li key={st.label}>
+                    <b>{st.label}</b> {st.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {grades && (
+            <>
+              <h3 className={s.title}>Notas</h3>
+              <ul className={s.legend}>
+                {GRADE_HELP.map((g) => (
+                  <li key={g.grade}>
+                    <span className={s.dot} style={{ background: GRADE_META[g.grade].cssVar }} aria-hidden>
+                      {g.grade}
+                    </span>
+                    <span>
+                      <span className="sr-only">Nota {g.grade}: </span>
+                      {g.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+    </div>
   );
 }

@@ -39,10 +39,10 @@ export default function ComoFunciona() {
   return (
     <div className={s.page}>
       <PageHeader
+        help={<PageHelp page="como" />}
         title="Como o score funciona"
         subtitle="Regra fixa e explicável, sem IA generativa dentro do app. A mesma regra roda no Python (análise) e no app (TypeScript), com teste de paridade nos 2.089 deals abertos."
       />
-      <PageHelp page="como" />
 
       <ol className={s.steps}>
         <li>
