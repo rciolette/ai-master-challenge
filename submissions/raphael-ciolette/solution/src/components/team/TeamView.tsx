@@ -4,6 +4,7 @@ import { GRADE_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
 import { GRADE_LIST, OFFICES, fmtDays, fmtInt, fmtPct, fmtUSD, fmtUSDk, groupBy, summarize, type Summary } from "@/components/panels/metrics";
 import { Bars, Kpi, PageHeader, Panel } from "@/components/panels/ui";
+import { PageHelp } from "@/components/app/PageHelp";
 import p from "@/components/panels/panels.module.css";
 import { INSIGHTS } from "@/content/insights";
 import { seed } from "@/lib";
@@ -41,7 +42,7 @@ export function TeamView() {
     return (
       <>
         <PageHeader title="Painel do time" />
-        <p className={p.empty}>Disponível para managers e diretoria. Troque o perfil em “Ver como…”.</p>
+        <p className={p.empty}>Disponível para managers e diretoria. Use “Trocar perfil” na barra lateral e entre como manager ou diretoria.</p>
       </>
     );
 
@@ -83,6 +84,7 @@ export function TeamView() {
           </label>
         )}
       </PageHeader>
+      <PageHelp page="time" />
 
       <div className={p.kpis}>
         <Kpi label="Carteira aberta" value={fmtInt(total.open)} hint={`${fmtUSDk(total.expected)} esperados em 90 dias`} />

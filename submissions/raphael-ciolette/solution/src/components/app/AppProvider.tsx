@@ -1,5 +1,5 @@
 "use client";
-// Estado global do app: repositório (seed + edições no localStorage) e perfil do seletor "Ver como…".
+// Estado global do app: repositório (seed + edições no localStorage) e perfil escolhido na tela de acesso.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { LocalRepository, buildPersonas, findPersona, seed, type DealView, type User } from "@/lib";
 

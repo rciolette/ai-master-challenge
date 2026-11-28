@@ -36,18 +36,20 @@
   --ds-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --ds-bg: #0b1120;
-    --ds-surface: #111827;
-    --ds-surface-muted: #1f2937;
-    --ds-text: #f1f5f9;
-    --ds-text-2: #cbd5e1;
-    --ds-text-muted: #94a3b8;
-    --ds-border: #475569;
-    --ds-avatar-bg: #334155;
-    --ds-hygiene: #fcd34d;
-    --ds-focus: #93c5fd;
-    --ds-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
-  }
+/* Tema: o script do <head> (components/app/theme-script.ts) grava data-theme="light|dark" no <html>
+   a partir da escolha do usuário (claro, escuro ou sistema). */
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ds-bg: #0b1120;
+  --ds-surface: #111827;
+  --ds-surface-muted: #1f2937;
+  --ds-text: #f1f5f9;
+  --ds-text-2: #cbd5e1;
+  --ds-text-muted: #94a3b8;
+  --ds-border: #475569;
+  --ds-avatar-bg: #334155;
+  --ds-hygiene: #fcd34d;
+  --ds-focus: #93c5fd;
+  --ds-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
 }

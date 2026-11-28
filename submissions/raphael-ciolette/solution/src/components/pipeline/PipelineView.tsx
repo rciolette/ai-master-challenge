@@ -5,6 +5,7 @@ import { GRADE_META, TIME_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
 import { GRADE_LIST, OFFICES, daysBetween, fmtInt, fmtUSD } from "@/components/panels/metrics";
 import { PageHeader } from "@/components/panels/ui";
+import { PageHelp } from "@/components/app/PageHelp";
 import { TODAY, canEdit, canReopen, seed, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
 import { EditDrawer } from "./EditDrawer";
 import { MoveDialog, type PendingMove } from "./MoveDialog";
@@ -41,7 +42,7 @@ export function PipelineView() {
   const [editing, setEditing] = useState<string | null>(null);
   const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
 
-  // Trocar de perfil no "Ver como…" zera filtros (um vendedor do time anterior deixaria o board vazio).
+  // Trocar de perfil zera filtros (um vendedor do time anterior deixaria o board vazio).
   const userId = user?.id;
   useEffect(() => {
     setF(EMPTY);
@@ -135,6 +136,7 @@ export function PipelineView() {
             : "Arraste os cards entre as etapas. Abertos em ordem de prioridade; a nota é recalculada na hora."
         }
       />
+      <PageHelp page="pipeline" stages grades />
 
       <div className={s.filters}>
         {teamFilters && user.role === "director" && (

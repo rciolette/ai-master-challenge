@@ -4,23 +4,36 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { TODAY } from "@/lib";
 import { AppProvider, useApp } from "./AppProvider";
-import { PersonaPicker, PersonaSelect } from "./PersonaSelect";
+import { Icon, type IconName } from "./icons";
+import { LoginScreen } from "./LoginScreen";
+import { ThemeToggle } from "./ThemeToggle";
 import s from "./shell.module.css";
 
-const NAV = [
-  { href: "/", label: "Início", icon: "⌂" },
-  { href: "/pipeline", label: "Pipeline", icon: "▦" },
-  { href: "/time", label: "Painel do time", icon: "▤", teamOnly: true },
-  { href: "/como-funciona", label: "Como o score funciona", icon: "?" },
+const NAV: { href: string; label: string; icon: IconName; teamOnly?: boolean }[] = [
+  { href: "/", label: "Início", icon: "home" },
+  { href: "/pipeline", label: "Pipeline", icon: "kanban" },
+  { href: "/time", label: "Painel do time", icon: "users", teamOnly: true },
+  { href: "/como-funciona", label: "Como o score funciona", icon: "help" },
 ];
 
 const ROLE_PT = { seller: "Vendedor", manager: "Manager", director: "Diretoria" } as const;
 
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((w) => w[0])
+    .join("")
+    .toUpperCase();
+
 function Shell({ children }: { children: React.ReactNode }) {
-  const { user, repo } = useApp();
+  const { user, repo, setUserId } = useApp();
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const isPreview = path.startsWith("/preview");
+
+  // Sem perfil escolhido: tela de acesso em página cheia, sem sidebar (a /preview do design system segue aberta).
+  if (!user && !isPreview) return <LoginScreen />;
 
   return (
     <div className={s.app}>
@@ -34,44 +47,65 @@ function Shell({ children }: { children: React.ReactNode }) {
             <small>Hoje do app: {TODAY.split("-").reverse().join("/")}</small>
           </div>
         </div>
-        <nav className={s.nav} onClick={() => setMenu(false)}>
+        <nav className={s.nav} aria-label="Páginas" onClick={() => setMenu(false)}>
           {NAV.filter((n) => !n.teamOnly || (user && user.role !== "seller")).map((n) => {
             const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
             return (
-              <Link key={n.href} href={n.href} className={`${s.navItem} ${active ? s.active : ""}`}>
-                <span aria-hidden className={s.navIcon}>
-                  {n.icon}
-                </span>
+              <Link key={n.href} href={n.href} className={`${s.navItem} ${active ? s.active : ""}`} aria-current={active ? "page" : undefined}>
+                <Icon name={n.icon} size={18} className={s.navIcon} />
                 {n.label}
               </Link>
             );
           })}
         </nav>
         <div className={s.sideFoot}>
-          <PersonaSelect />
-          {user && <p className={s.role}>Perfil: {ROLE_PT[user.role]}{user.office ? ` · ${user.office}` : ""}{user.role === "director" ? " · só leitura" : ""}</p>}
-          <button
-            type="button"
-            className={s.reset}
-            onClick={() => {
-              if (confirm("Apagar todas as edições feitas neste navegador e voltar aos dados originais?")) repo.reset();
-            }}
-          >
-            Resetar demo
+          {user && (
+            <div className={s.me}>
+              <span className={s.avatar} aria-hidden>
+                {user.role === "director" ? "DI" : initials(user.name)}
+              </span>
+              <div className={s.meText}>
+                <b>{user.name}</b>
+                <small>
+                  {ROLE_PT[user.role]}
+                  {user.office ? ` · ${user.office}` : ""}
+                  {user.role === "director" ? " · só leitura" : ""}
+                </small>
+              </div>
+            </div>
+          )}
+          <button type="button" className={s.footBtn} onClick={() => setUserId(null)}>
+            <Icon name="logout" size={16} />
+            Trocar perfil
           </button>
+          <div className={s.footRow}>
+            <ThemeToggle />
+            <button
+              type="button"
+              className={s.iconBtn}
+              title="Resetar demo"
+              aria-label="Resetar demo: apagar as edições deste navegador"
+              onClick={() => {
+                if (confirm("Apagar todas as edições feitas neste navegador e voltar aos dados originais?")) repo.reset();
+              }}
+            >
+              <Icon name="reset" size={16} />
+            </button>
+          </div>
           <Link href="/preview" className={s.small}>
             Design system
           </Link>
         </div>
       </aside>
+      {menu && <button type="button" className={s.scrim} aria-label="Fechar menu" onClick={() => setMenu(false)} />}
       <div className={s.mainWrap}>
         <header className={s.topbar}>
-          <button type="button" className={s.burger} onClick={() => setMenu(!menu)} aria-label="Abrir menu">
-            ☰
+          <button type="button" className={s.burger} onClick={() => setMenu(!menu)} aria-label="Abrir menu" aria-expanded={menu}>
+            <Icon name="menu" size={20} />
           </button>
           <b>Lead Scorer</b>
         </header>
-        <main className={s.main}>{user || isPreview ? children : <PersonaPicker />}</main>
+        <main className={s.main}>{children}</main>
       </div>
     </div>
   );

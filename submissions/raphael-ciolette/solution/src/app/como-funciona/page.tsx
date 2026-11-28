@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ACTION_META, GRADES, GRADE_META } from "@/components/design/meta";
 import { GradeBadge } from "@/components/tags";
 import { Bars, PageHeader, Panel } from "@/components/panels/ui";
+import { PageHelp } from "@/components/app/PageHelp";
 import p from "@/components/panels/panels.module.css";
 import { buildViews, seed, type Grade, type Momento, type ValueTier } from "@/lib";
 import s from "./como.module.css";
@@ -41,6 +42,7 @@ export default function ComoFunciona() {
         title="Como o score funciona"
         subtitle="Regra fixa e explicável, sem IA generativa dentro do app. A mesma regra roda no Python (análise) e no app (TypeScript), com teste de paridade nos 2.089 deals abertos."
       />
+      <PageHelp page="como" />
 
       <ol className={s.steps}>
         <li>
@@ -147,7 +149,7 @@ export default function ComoFunciona() {
           <ul className={s.list}>
             <li>Dataset sintético, sem atividades, contatos ou e-mails, que seriam os sinais reais num CRM.</li>
             <li>Edições e movimentações ficam salvas só no navegador de quem editou (sem banco).</li>
-            <li>“Ver como…” simula perfis para a demo. Não é login nem segurança.</li>
+            <li>A tela de acesso simula perfis para a demo, sem senha. Não é login de verdade nem segurança.</li>
           </ul>
         </Panel>
       </div>

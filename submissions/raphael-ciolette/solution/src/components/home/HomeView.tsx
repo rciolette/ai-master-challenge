@@ -5,6 +5,7 @@ import { GRADE_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
 import { GRADE_LIST, fmtInt, fmtUSD, fmtUSDk, isOpenDeal, summarize } from "@/components/panels/metrics";
 import { Kpi, PageHeader } from "@/components/panels/ui";
+import { PageHelp } from "@/components/app/PageHelp";
 import p from "@/components/panels/panels.module.css";
 import { INSIGHTS } from "@/content/insights";
 import type { Grade } from "@/lib";
@@ -50,6 +51,7 @@ export function HomeView() {
           Abrir pipeline →
         </Link>
       </PageHeader>
+      <PageHelp page="inicio" grades />
 
       <div className={p.kpis}>
         <Kpi label="Deals abertos" value={fmtInt(sum.open)} hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`} />
