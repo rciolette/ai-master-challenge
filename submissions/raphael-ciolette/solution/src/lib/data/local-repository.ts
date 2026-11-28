@@ -85,6 +85,7 @@ export class LocalRepository implements DealRepository {
     if (!v || !canView(user, v)) return { ok: false, error: "Deal não encontrado." };
     if (!canEdit(user, v)) return { ok: false, error: "Seu perfil não pode mover este deal." };
     if (isReopen(v.stage) && !canReopen(user, v)) return { ok: false, error: "Só o manager pode reabrir um deal fechado." };
+    if (input?.product && !this.seed.products.some((p) => p.product === input.product)) return { ok: false, error: "Produto inválido." };
     const plan = planMove(this.rawDeal(id)!, to, this.today, input);
     if (!plan.ok) return plan;
     return this.commit(user, id, "move", plan.patch);
@@ -133,7 +134,7 @@ export class LocalRepository implements DealRepository {
       const i = idx.get(e.dealId);
       if (i === undefined) continue; // evento de um deal que não existe mais no seed
       const d = this.deals[i] as unknown as Record<string, unknown>;
-      if (e.to === null && (e.field === "lostReason" || e.field === "notes")) delete d[e.field];
+      if (e.to === null && (e.field === "lostReason" || e.field === "notes" || e.field === "difficulty" || e.field === "closeNotes")) delete d[e.field];
       else d[e.field] = e.to;
       d.updatedAt = e.at;
       d.updatedBy = e.by;

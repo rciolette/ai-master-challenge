@@ -47,7 +47,8 @@ describe("movimentação recalcula a nota", () => {
     const s = p(engaging.agent);
     expect(repo.get(s, engaging.id)!.rank).toBe(1);
     expect(repo.move(s, engaging.id, "Won").ok).toBe(false);
-    expect(repo.move(s, engaging.id, "Won", { closeValue: 26000 }).ok).toBe(true);
+    expect(repo.move(s, engaging.id, "Won", { closeValue: 26000 }).ok).toBe(false); // falta a dificuldade
+    expect(repo.move(s, engaging.id, "Won", { closeValue: 26000, difficulty: "media" }).ok).toBe(true);
     const v = repo.get(s, engaging.id)!;
     expect([v.stage, v.closeDate, v.closeValue, v.grade, v.rank]).toEqual(["Won", "2017-12-31", 26000, null, null]);
     const ranks = repo.list(director).map((d) => d.rank).filter((r) => r !== null) as number[];
@@ -106,5 +107,28 @@ describe("persistência (localStorage)", () => {
     off();
     repo.update(p(engaging.agent), engaging.id, { notes: "ok2" });
     expect(n).toBe(1);
+  });
+});
+
+describe("ficha de fechamento", () => {
+  const s = () => p(engaging.agent);
+  it("ganho grava data, produto comprado, dificuldade e observação", () => {
+    const r = repo.move(s(), engaging.id, "Won", { closeValue: 600, closeDate: "2017-12-20", product: "GTX Basic", difficulty: "dificil", closeNotes: " pediu desconto " });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.deal).toMatchObject({ stage: "Won", closeDate: "2017-12-20", product: "GTX Basic", difficulty: "dificil", closeNotes: "pediu desconto", closeValue: 600 });
+  });
+  it("data fora da janela e produto inválido são recusados", () => {
+    expect(repo.move(s(), engaging.id, "Won", { closeValue: 600, difficulty: "facil", closeDate: "2018-01-05" }).ok).toBe(false);
+    expect(repo.move(s(), engaging.id, "Won", { closeValue: 600, difficulty: "facil", closeDate: "2000-01-01" }).ok).toBe(false);
+    expect(repo.move(s(), engaging.id, "Won", { closeValue: 600, difficulty: "facil", product: "Produto X" }).ok).toBe(false);
+  });
+  it("perda grava a objeção e reabrir limpa os dados do fechamento", () => {
+    const r = repo.move(s(), engaging.id, "Lost", { lostReason: "Decisor não envolvido", difficulty: "dificil", closeNotes: "sem acesso ao diretor" });
+    expect(r.ok && r.deal.lostReason).toBe("Decisor não envolvido");
+    const m = p(seed.team.find((t) => t.agent === engaging.agent)!.manager);
+    const back = repo.move(m, engaging.id, "Engaging");
+    expect(back.ok).toBe(true);
+    if (back.ok) expect(back.deal.difficulty ?? back.deal.closeNotes ?? back.deal.lostReason).toBeUndefined();
   });
 });

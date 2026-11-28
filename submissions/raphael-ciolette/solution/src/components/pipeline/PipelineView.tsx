@@ -7,7 +7,7 @@ import { Kpi, PageHeader } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
 import { Icon } from "@/components/app/icons";
-import { TODAY, canEdit, canReopen, seed, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
+import { TODAY, canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
 import { DealModal } from "./DealModal";
 import { PipelineCard } from "./PipelineCard";
 import { EMPTY_FILTERS, filterDeals, toColumns, type Filters } from "./filters";
@@ -126,7 +126,7 @@ export function PipelineView() {
     }
     doMove(deal, to);
   };
-  const doMove = (deal: DealView, to: Stage, input?: { closeValue?: number; lostReason?: string }) => {
+  const doMove = (deal: DealView, to: Stage, input?: MoveInput) => {
     const r = repo.move(user, deal.id, to, input);
     if (!r.ok) return flash(false, r.error);
     const g = r.deal.grade ? ` Nova nota: ${r.deal.grade}.` : "";

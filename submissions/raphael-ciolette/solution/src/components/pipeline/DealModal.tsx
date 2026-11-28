@@ -6,13 +6,14 @@ import { useApp } from "@/components/app/AppProvider";
 import { Icon } from "@/components/app/icons";
 import { ACTION_META, GRADE_META } from "@/components/design/meta";
 import { ActionTag, GradeBadge, HygieneTag, TimeTag, ValueTag, formatUSD } from "@/components/tags";
-import { canEdit, canEditField, seed, type DealView, type EditPatch, type Stage } from "@/lib";
+import { DIFFICULTIES, canEdit, canEditField, seed, type DealView, type EditPatch, type Stage } from "@/lib";
 import { useEscape } from "./MoveDialog";
 import s from "./modal.module.css";
 
 const FIELD_PT: Record<string, string> = {
   stage: "Etapa", engageDate: "Data de engajamento", closeDate: "Data de fechamento", closeValue: "Valor de fechamento",
-  lostReason: "Motivo da perda", account: "Conta", product: "Produto", notes: "Observações", agent: "Vendedor",
+  lostReason: "Objeção da perda", account: "Conta", product: "Produto", notes: "Observações", agent: "Vendedor",
+  difficulty: "Dificuldade", closeNotes: "Observação do fechamento",
 };
 const STAGE_PT: Record<Stage, string> = { Prospecting: "Prospecção", Engaging: "Em negociação", Won: "Ganho", Lost: "Perdido" };
 const fmtDate = (d: string | null | undefined) => (d ? d.split("-").reverse().join("/") : "—");
@@ -188,6 +189,13 @@ export function DealModal({
           </div>
         )}
 
+        {closed && deal.closeNotes && (
+          <div className={s.notes}>
+            <h3>Observação do fechamento</h3>
+            <p>{deal.closeNotes}</p>
+          </div>
+        )}
+
         {deal.grade && (
           <div className={s.why}>
             <h3>
@@ -213,7 +221,8 @@ export function DealModal({
               {!closed && <Row k="Valor esperado" v={formatUSD(deal.expectedValue)} />}
               {closed && <Row k="Fechamento" v={fmtDate(deal.closeDate)} />}
               {deal.stage === "Won" && <Row k="Valor fechado" v={formatUSD(deal.closeValue ?? 0)} />}
-              {deal.stage === "Lost" && <Row k="Motivo da perda" v={deal.lostReason ?? "não registrado no dataset"} />}
+              {deal.stage === "Lost" && <Row k="Objeção" v={deal.lostReason ?? "não registrada no dataset"} />}
+              {closed && <Row k="Dificuldade" v={DIFFICULTIES.find((x) => x.id === deal.difficulty)?.label ?? "não registrada"} />}
             </dl>
           </section>
           <section>

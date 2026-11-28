@@ -17,6 +17,8 @@ export type ActionTag =
   | "engajar_lote";
 export type Office = "Central" | "East" | "West";
 export type Role = "seller" | "manager" | "director";
+/** Como o vendedor avaliou o fechamento (ganho ou perda). */
+export type Difficulty = "facil" | "media" | "dificil";
 
 /** Datas sempre em ISO `YYYY-MM-DD`. */
 export interface Deal {
@@ -28,8 +30,12 @@ export interface Deal {
   engageDate: string | null;
   closeDate: string | null;
   closeValue: number | null;
+  /** objeção principal da perda */
   lostReason?: string;
   notes?: string;
+  /** registrados pelo vendedor ao fechar (ganho ou perda) */
+  difficulty?: Difficulty;
+  closeNotes?: string;
   updatedAt?: string;
   updatedBy?: string;
 }
