@@ -1,0 +1,69 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Lead Scorer — 3 direções visuais</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui;background:#e9ebef;color:#111;padding:28px}
+h1{font-size:22px;margin-bottom:4px}.sub{color:#444;margin-bottom:24px;font-size:14px}
+.dir{background:#fff;border-radius:14px;padding:20px;margin-bottom:28px;box-shadow:0 2px 10px #0001}
+.dir>h2{font-size:20px}.meta{font-size:13px;color:#333;margin:6px 0 14px;line-height:1.55}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.app{display:grid;grid-template-columns:150px 1fr;border-radius:12px;overflow:hidden;font-family:var(--font);background:var(--glow),var(--bg);color:var(--text);border:1px solid var(--border);min-height:410px}
+.side{background:var(--side);border-right:1px solid var(--border);padding:14px 10px;display:flex;flex-direction:column;gap:4px;color:var(--side-text)}
+.logo{font-weight:800;font-size:14px;margin-bottom:12px;display:flex;gap:8px;align-items:center}.logo i{width:20px;height:20px;border-radius:6px;background:var(--pgrad);display:inline-block}
+.nav{font-size:13px;padding:8px 10px;border-radius:8px;color:var(--side-muted)}.nav.on{background:var(--nav-on);color:var(--side-text);font-weight:600}
+main{padding:16px 18px}.ttl{font-size:20px;font-weight:700;letter-spacing:var(--track);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.btn{font-size:12px;font-weight:600;padding:7px 12px;border-radius:var(--rbtn);background:var(--pgrad);color:var(--onp);border:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:var(--surf2);border:1px solid var(--border);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:var(--kbar)}.kpi:before{background:var(--pgrad)}
+.kl{font-size:11px;color:var(--muted);text-transform:var(--kcase);letter-spacing:.04em;font-weight:600}.kv{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:var(--track);margin-top:4px}.ks{font-size:11px;color:var(--text2);margin-top:2px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{background:var(--muted-bg);border:1px solid var(--border);border-radius:var(--r);padding:8px;display:flex;flex-direction:column;gap:6px}
+.ch{font-size:12px;font-weight:700;color:var(--text2);display:flex;justify-content:space-between;padding:2px 4px}
+.card{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--g);border-radius:calc(var(--r) - 2px);padding:8px 10px;display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;box-shadow:var(--shadow)}
+.g{width:24px;height:24px;border-radius:50%;background:var(--g);color:var(--og,#fff);font-size:12px;font-weight:800;display:grid;place-items:center}
+.cn{font-size:12.5px;font-weight:600}.cp{font-size:11px;color:var(--muted)}.cv{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.tag{font-size:10px;padding:1px 6px;border-radius:5px;font-weight:600;display:inline-block;margin-top:2px}
+.leg{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.cap{font-size:11px;font-weight:600;color:#555;margin-bottom:6px}
+.ga{--g:#dc2626}.gb{--g:#c2410c}.gc{--g:#fbbf24;--og:#78350f}.gd{--g:#2563eb}.ge{--g:#64748b}
+.t1{background:#dcfce7;color:#166534}.t2{background:#ffedd5;color:#9a3412}.t3{background:#fee2e2;color:#991b1b}
+/* ---- Direção 1: Grafite Preciso ---- */
+.d1{--font:'Inter',system-ui;--track:-0.02em;--r:10px;--rbtn:8px;--kcase:none;--kbar:auto auto 0 0;--kbar:0 auto 0 0}
+.d1 .kpi:before{width:0}
+.d1.l{--bg:#f7f8fa;--glow:none;--surface:#fff;--surf2:#fff;--muted-bg:#f1f3f6;--text:#0f1115;--text2:#3d4350;--muted:#5f6673;--border:#e4e7ec;--side:#fbfbfc;--side-text:#0f1115;--side-muted:#5f6673;--nav-on:#eceef2;--pgrad:#4f46e5;--onp:#fff;--shadow:0 1px 2px #0f11150a}
+.d1.d{--bg:#08090c;--glow:none;--surface:#111318;--surf2:#111318;--muted-bg:#0d0f13;--text:#eceef2;--text2:#b9bec9;--muted:#8b92a0;--border:#23262f;--side:#0b0c10;--side-text:#eceef2;--side-muted:#8b92a0;--nav-on:#1a1d24;--pgrad:#8b8cf8;--onp:#0b0c10;--shadow:none}
+/* ---- Direção 2: Navy Executivo ---- */
+.d2{--font:'IBM Plex Sans',system-ui;--track:-0.01em;--r:8px;--rbtn:6px;--kcase:uppercase}
+.d2 .kpi:before{inset:0 auto 0 0;width:4px}
+.d2.l{--bg:#f4f6f9;--glow:none;--surface:#fff;--surf2:#fff;--muted-bg:#eef2f6;--text:#0b1b2e;--text2:#33455c;--muted:#566679;--border:#dbe2ea;--side:#0b1b2e;--side-text:#fff;--side-muted:#b6c4d6;--nav-on:#1b3150;--pgrad:#0b5cad;--onp:#fff;--shadow:0 1px 3px #0b1b2e14}
+.d2.d{--bg:#0a1422;--glow:none;--surface:#0f1d30;--surf2:#0f1d30;--muted-bg:#0c1828;--text:#e8eef6;--text2:#b6c4d6;--muted:#8798ad;--border:#22354d;--side:#07101c;--side-text:#e8eef6;--side-muted:#8798ad;--nav-on:#15263c;--pgrad:#5aa9ff;--onp:#07101c;--shadow:0 1px 3px #0006}
+/* ---- Direção 3: Receita Viva ---- */
+.d3{--font:'Plus Jakarta Sans',system-ui;--track:-0.025em;--r:16px;--rbtn:999px;--kcase:none}
+.d3 .kpi:before{inset:0 0 auto 0;height:3px}
+.d3.l{--bg:#f6f8f7;--glow:radial-gradient(500px 260px at 100% 0,#14b8a61f,transparent 60%),radial-gradient(400px 240px at 0 100%,#6366f114,transparent 60%);--surface:#fff;--surf2:linear-gradient(180deg,#fff,#f7fbf9);--muted-bg:#eef3f1cc;--text:#0c1a14;--text2:#2f4239;--muted:#566860;--border:#dfe7e3;--side:#ffffffb3;--side-text:#0c1a14;--side-muted:#566860;--nav-on:#e3f1ec;--pgrad:linear-gradient(135deg,#0f766e,#0e7490);--onp:#fff;--shadow:0 1px 2px #0c1a140a,0 6px 18px #0c1a140f}
+.d3.d{--bg:#07110e;--glow:radial-gradient(500px 260px at 100% 0,#2dd4bf26,transparent 60%),radial-gradient(400px 240px at 0 100%,#818cf81a,transparent 60%);--surface:#0e1a16;--surf2:linear-gradient(180deg,#112019,#0e1a16);--muted-bg:#0b1612cc;--text:#e9f3ef;--text2:#b5c9c1;--muted:#85a096;--border:#1f332c;--side:#0b1612b3;--side-text:#e9f3ef;--side-muted:#85a096;--nav-on:#16302a;--pgrad:linear-gradient(135deg,#2dd4bf,#67e8f9);--onp:#06231d;--shadow:0 0 0 1px #2dd4bf0d,0 8px 24px #0007}
+</style></head><body>
+<h1>Lead Scorer — 3 direções de identidade visual</h1>
+<p class="sub">Mesma tela (Pipeline) nas três direções, claro e escuro. Notas A–E e tags de prazo ficam iguais nas três.</p>
+<div id="root"></div>
+<script>
+const dirs=[
+ ['d1','1 · Grafite Preciso','Referências: Linear, Attio, Vercel. Fonte: Inter (números tabulares). Neutros grafite, um acento índigo sólido, contornos finos, sem degradê, sombra quase nula. Foco em densidade e leitura rápida para o vendedor.'],
+ ['d2','2 · Navy Executivo','Referências: Stripe Dashboard, Salesforce Lightning, HubSpot. Fonte: IBM Plex Sans. Sidebar azul-marinho, acento azul corporativo, raio 8 px, rótulos de KPI em caixa alta com faixa lateral. Sóbrio, cara de ferramenta de diretoria.'],
+ ['d3','3 · Receita Viva','Referências: Ramp, Mercury, Pipedrive. Fonte: Plus Jakarta Sans. Acento verde-azulado com degradê, brilho suave no fundo, sidebar translúcida, raio 16 px e botões em pílula. Moderno e mais "produto".'],
+];
+const app=(c,mode)=>`<div><div class="cap">${mode}</div><div class="app ${c}"><aside class="side"><div class="logo"><i></i>Lead Scorer</div><div class="nav">Início</div><div class="nav on">Pipeline</div><div class="nav">Painel do time</div><div class="nav">Como funciona</div></aside><main>
+<div class="ttl">Pipeline <button class="btn">Novo filtro</button></div>
+<div class="kpis"><div class="kpi"><div class="kl">Abertos</div><div class="kv">2.089</div><div class="ks">142 notas A</div></div><div class="kpi"><div class="kl">Receita esperada</div><div class="kv">US$ 4,1 mi</div><div class="ks">+8% no trimestre</div></div><div class="kpi"><div class="kl">Win rate</div><div class="kv">63,2%</div><div class="ks">últimos 90 dias</div></div></div>
+<div class="cols"><div class="col"><div class="ch">Engaging <span>1.589</span></div>
+<div class="card ga"><span class="g">A</span><div><div class="cn">Kan-code</div><div class="cp">GTK 500 · <span class="tag t1">Em dia</span></div></div><div class="cv">US$ 26.768</div></div>
+<div class="card gc"><span class="g">C</span><div><div class="cn">Betasoloin</div><div class="cp">GTX Pro · <span class="tag t2">Janela</span></div></div><div class="cv">US$ 4.821</div></div>
+<div class="card gd"><span class="g">D</span><div><div class="cn">Konex</div><div class="cp">MG Advanced · <span class="tag t3">Vencido</span></div></div><div class="cv">US$ 3.393</div></div></div>
+<div class="col"><div class="ch">Prospecting <span>500</span></div>
+<div class="card gb"><span class="g">B</span><div><div class="cn">Isdom</div><div class="cp">GTX Plus Pro</div></div><div class="cv">US$ 5.482</div></div>
+<div class="card ge"><span class="g">E</span><div><div class="cn">Ontomedia</div><div class="cp">MG Special</div></div><div class="cv">US$ 55</div></div></div></div>
+<div class="leg">${['a','b','c','d','e'].map(x=>`<span class="g g${x}">${x.toUpperCase()}</span>`).join('')}</div>
+</main></div></div>`;
+document.getElementById('root').innerHTML=dirs.map(([c,n,m])=>`<section class="dir" id="${c}"><h2>${n}</h2><p class="meta">${m}</p><div class="pair">${app(c+' l','Claro')}${app(c+' d','Escuro')}</div></section>`).join('');
+</script></body></html>
