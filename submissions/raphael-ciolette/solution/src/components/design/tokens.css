@@ -1,0 +1,53 @@
+/* Design tokens do Lead Scorer (spec: docs/app-spec/04-tags-dos-cards.md).
+   Paleta das notas escurecida para texto branco passar WCAG AA (>= 4,5:1). */
+:root {
+  /* Notas A–E (círculo sólido + borda do card) */
+  --grade-a: #b91c1c;
+  --grade-b: #c2410c;
+  --grade-c: #a16207;
+  --grade-d: #1d4ed8;
+  --grade-e: #4b5563;
+  --on-grade: #ffffff;
+
+  /* Tags de prazo (pílula clara; cor diferente da nota) */
+  --time-em_dia-bg: #dcfce7;     --time-em_dia-fg: #166534;
+  --time-atencao-bg: #fef9c3;    --time-atencao-fg: #854d0e;
+  --time-janela-bg: #ffedd5;     --time-janela-fg: #9a3412;
+  --time-vencido-bg: #fee2e2;    --time-vencido-fg: #991b1b;
+  --time-prospeccao-bg: #f3f4f6; --time-prospeccao-fg: #374151;
+  --time-ganho-bg: #dcfce7;      --time-ganho-fg: #166534;
+  --time-perdido-bg: #e5e7eb;    --time-perdido-fg: #374151;
+
+  /* Superfícies e texto */
+  --ds-bg: #f8fafc;
+  --ds-surface: #ffffff;
+  --ds-surface-muted: #f1f5f9;
+  --ds-text: #0f172a;
+  --ds-text-2: #334155;
+  --ds-text-muted: #64748b;
+  --ds-border: #cbd5e1;
+  --ds-avatar-bg: #e2e8f0;
+  --ds-hygiene: #92400e;
+  --ds-focus: #1d4ed8;
+  --ds-shadow: 0 1px 3px rgb(15 23 42 / 0.14);
+
+  --ds-radius-card: 8px;
+  --ds-radius-tag: 4px;
+  --ds-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ds-bg: #0b1120;
+    --ds-surface: #111827;
+    --ds-surface-muted: #1f2937;
+    --ds-text: #f1f5f9;
+    --ds-text-2: #cbd5e1;
+    --ds-text-muted: #94a3b8;
+    --ds-border: #475569;
+    --ds-avatar-bg: #334155;
+    --ds-hygiene: #fcd34d;
+    --ds-focus: #93c5fd;
+    --ds-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+  }
+}
