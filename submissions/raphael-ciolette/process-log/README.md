@@ -8,5 +8,6 @@ Evidências de como a IA foi usada, por etapa.
 | 02 — Modelo de scoring | [02-modelo-scoring.md](02-modelo-scoring.md) |
 | 03 — Simulação de 3 modelos | [../docs/03-simulacao-3-modelos.md](../docs/03-simulacao-3-modelos.md) |
 | 04 — Setup do repositório e da branch | [04-setup-repo.md](04-setup-repo.md) |
+| 05 — Design system e cards | [05-design-system-cards.md](05-design-system-cards.md) |
 
 Pastas: `screenshots/` (prints das conversas), `chat-exports/` (exports).
