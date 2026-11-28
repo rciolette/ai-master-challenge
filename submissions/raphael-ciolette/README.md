@@ -168,12 +168,12 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - Na revisão final: filtrar por nota esvaziava as colunas Ganho e Perdido, e o modal de ganho/perda abria atrás da ficha; corrigidos com testes. Num commit, o `git add -f` levou junto arquivos gerados; desfeito em seguida sem reescrever o histórico.
 
 ### O que eu adicionei que a IA sozinha não faria
-_Rascunho; síntese completa para revisão em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
-- Analisar o desafio e os dados antes de abrir ferramenta, e registrar evidência de cada etapa.
-- Só deals abertos recebem nota; os vencidos (+138 dias) ficam visíveis e sinalizados, sem sumir.
-- O valor pesa forte, Prospecting também é ranqueado, e a premissa de 41% fica explícita.
-- Pedi 3 modelos com camadas por etapa e escolhi a matriz M1 (E só para Prospecting de baixo valor).
-- Sem IA generativa dentro do app; acessos por papel (vendedor só os próprios deals); trabalho dividido em agentes com papéis.
+_Texto final do Raphael antes da PR. Tabela completa, com o que a IA propôs e a prova de cada decisão, em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
+1. **Desconfiei do sinal fácil.** A IA quis usar os 47–81% de win rate entre vendedor e produto. Pedi teste: era ruído. Daí em diante, só entrava no score o que passasse no backtest; o resto virou contexto.
+2. **Um verbo, não um prazo.** Troquei as tags "Vencido +24d" por uma palavra de ação em cada card: Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Encerrar.
+3. **Deal morto não some.** A IA escondia os deals com +138 dias. Mantive visíveis com ação: são 1.291 deals que precisam de uma decisão, não de um filtro.
+4. **Cada perfil vê o que precisa.** Vendedor só os próprios deals, manager o time, diretoria tudo em leitura (a primeira versão mostrava o escritório inteiro ao vendedor).
+5. **Criei o dado que faltava.** Ao fechar, o vendedor registra a objeção ou a dificuldade. E deixei os 41% de Prospecting como premissa explícita e separada, porque não há histórico para medir.
 
 ---
 

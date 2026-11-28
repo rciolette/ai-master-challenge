@@ -1,44 +1,34 @@
 # O que eu adicionei que a IA sozinha não faria
 
-> Síntese das decisões do Raphael registradas em `docs/` e `process-log/` (2026-11-28). Rascunho para revisão final antes de publicar; reescrever na voz do Raphael.
+> Versão enxuta (28/11, 18:55): só decisões minhas, cada uma com o que a IA tinha proposto e a prova. Revisão final do texto: Raphael, antes da PR.
 
-## 1. Método: entender antes de executar
-- Regra do projeto desde o início: **analisar o desafio, o objetivo e os dados antes de abrir ferramenta**, e registrar evidência de cada etapa (prints, prompts, docs). Isso está nas regras do projeto e gerou o process log de 10 etapas.
-- Exigiu **seguir à risca** as regras do challenge e da submissão (só a pasta da submissão, uma branch, PR só no final). → `process-log/04`, `05`
-- **MVP simples primeiro e iterar**, com regra explicável no lugar de ML ("explicabilidade ganha"). → `process-log/07`
+## Decisões que mudaram o modelo
 
-## 2. Decisões que mudaram o modelo
-| Decisão do Raphael | O que a IA tinha proposto | Efeito | Fonte |
+| O que eu decidi | O que a IA tinha proposto | Efeito | Prova |
 |---|---|---|---|
-| Só deals **abertos** recebem nota; fechados e contas viram referência interna | Pontuar o dataset inteiro | Foco no que o vendedor ainda pode trabalhar | docs/02 v1 |
-| Deals "zumbis" (+138 dias) **ficam visíveis** para estratégia, não somem | Faixa "Zumbi" com 0% e fora da lista | Viraram alerta com ação "Reativar" ou "Revisar" | docs/02 v1, v2 |
-| **Prospecting é ranqueado** | Sem ordem para quem não tem data | 500 deals do Central entram na fila | docs/02 v1 |
-| **O valor tem que pesar forte** | Percentil de chance × valor | Testamos soma 60/40 contra multiplicação; a multiplicação venceu e já dá peso ao valor | process-log/02, iteração 6 |
-| Notas **A–E com cor** | Faixas quente/morno/frio/zumbi | Linguagem que o vendedor entende de relance | process-log/02, iteração 6 |
-| Separar **chance** de **prioridade de ação** | Um score só | Card mostra "quanto pode fechar" e "o que fazer" | docs/02 v2 |
-| Sugeriu testar **valor médio ganho** e **prazo médio** como variantes | Só preço de tabela | Testado: não melhora (correlação 1,00 com preço); virou contexto na tela | process-log/02, iteração 8 |
-| Pediu **3 modelos com camadas por etapa**, negociação primeiro, **E só para Prospecting de baixo valor** | Score contínuo | Nasceu a matriz Momento × Valor; Raphael escolheu o **M1** | docs/03, process-log/02 iterações 9–10 |
-| Premissa de **41% em Prospecting** fica explícita como premissa | Tratada como dado | Aparece em Limitações e separada nos painéis | docs/02, docs/07 |
+| Testar todo sinal antes de usar | Usar o spread de 47–81% de win rate entre vendedor e produto | Teste de permutação: era ruído. Só a idade do deal entrou no score; o resto virou contexto | process-log/02 |
+| Só deals abertos recebem nota | Pontuar o dataset inteiro | Foco no que o vendedor ainda pode trabalhar | docs/02 v1 |
+| Deals com +138 dias ficam visíveis, com ação | Faixa "Zumbi" com 0% e fora da lista | 1.291 deals que inflam o pipeline viram decisão: Reativar ou Encerrar | docs/02, docs/03 |
+| Prospecting também é ranqueado | Sem ordem para quem não tem data | Os 500 deals do Central entram na fila | docs/02 v1 |
+| Perguntei se valor médio ganho e prazo médio melhoravam | Só preço de tabela | Testado: não melhoram. Viraram contexto na tela | process-log/02, iteração 8 |
+| 3 modelos com camadas por etapa, negociação primeiro, E só para Prospecting de baixo valor | Score contínuo | Escolhi o M1: a única opção em que a letra é confiável (win rate cai de A 34% para D 1%) | docs/03 |
+| 41% de chance em Prospecting fica como premissa explícita, mostrada separada | Tratar como dado | Não há histórico de prospecção para medir; 70% do esperado depende disso | README, Limitações |
 
-## 3. Decisões de produto
-- **Sem IA generativa dentro do app.** IA só para construir e documentar; a explicação de cada nota é regra fixa e auditável.
-- **Acessos por papel:** vendedor vê **só os próprios deals** (correção do Raphael: a primeira versão dizia "o escritório"), manager vê só o seu time, diretoria vê tudo e só lê.
-- **Sem login e sem banco** na demo: seletor "Ver como…" e edições no navegador, para o avaliador abrir e usar sem configurar nada.
-- **Sem etapa de "promessa de pagamento"** no kanban: era só uma sugestão, ficou fora para manter as 4 etapas do dataset.
-- **Ir além das features óbvias:** pediu para estudar contas e performance de vendedor, manager e escritório. Resultado: win rate entre pessoas é ruído, e o achado útil é o cross-sell GTK (73 de 85 contas nunca compraram). → docs/07
-- **Stack:** Next.js + React, local primeiro e Vercel depois; dados versionados no repo (CC0).
+## Decisões de produto
 
-## 4. Organização do trabalho com IA
-- Dividiu o projeto em **threads com papéis** (orquestrador, Dados & Score, Design system & Cards, UI/UX, Páginas, Revisor), cada uma na sua área do repositório, para trabalhar em paralelo sem misturar assuntos.
-- **Uma branch só** e **sem PR durante os testes**, para não espalhar trabalho.
-- Fez o **deploy na Vercel** com a própria conta e resolveu a configuração do Root Directory. → process-log/10
+| O que eu decidi | Antes | Por quê | Prova |
+|---|---|---|---|
+| Cada card mostra uma palavra de ação (Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Encerrar) | Tags de prazo: "Vencido +24d", "Janela · faltam 0d" | O vendedor precisa saber o que fazer, não quantos dias passaram | process-log/11, ponto 7 |
+| Vendedor vê só os próprios deals; manager, o time; diretoria, tudo em leitura | Vendedor via o escritório inteiro | Uma regra de acesso por perfil; Vendas e Relatórios seguem a mesma regra | process-log/11, ponto 8 |
+| Ao fechar, o vendedor registra produto, data, dificuldade (ganho) ou objeção (perda) | Só valor e motivo | O dataset não diz por que se perde; criei o dado para os relatórios | process-log/11, ponto 6 |
+| Filtro por nota não esconde Ganho e Perdido | Filtrar por nota esvaziava as colunas fechadas | O vendedor planeja a semana sem perder de vista o que fechou | process-log/11, ponto 4 |
+| Rotina diária com data simulada no calendário do dataset e regras de encerramento desligadas por padrão | "Hoje" fixo em 31/12/2017 | Automação que move deal sozinha só com quem decide ligando | process-log/11, ponto 9 |
+| Sem IA generativa dentro do app | — | A explicação de cada nota é regra fixa e auditável | README |
+| Sem etapa "promessa de pagamento" | Sugestão de nova etapa | Manter as 4 etapas do dataset | linha do tempo, 16:17 |
 
-## 5. Onde o julgamento do Raphael corrigiu a IA
-- Acesso do vendedor: "só o escritório" → **só os próprios deals**.
-- Vencidos: a IA os escondia como "zumbis"; Raphael manteve visíveis com ação.
-- Pediu variantes de valor e prazo que a IA não tinha testado (e o teste confirmou o modelo).
+## Como organizei o trabalho com IA
 
-## Para revisar antes de publicar
-- [ ] Reescrever na primeira pessoa e cortar o que não for decisão sua.
-- [ ] Escolher 3 a 5 itens mais fortes para o README (hoje o README resume e linka este arquivo).
-- [ ] Conferir se faltou alguma decisão tomada fora do process log (por exemplo, em conversa).
+- Orquestrador + agentes com papéis, cada um numa área do repositório. Quando os agentes criaram branches e abriram PR por conta própria, travei: uma branch só, PR só no final.
+- Identidade visual numa sessão separada da revisão, com arquivos separados, para as duas trabalharem ao mesmo tempo sem colidir.
+- Diagnóstico do deploy: o import da Vercel só enxergava a `main`; resolvi com Branch Tracking + Root Directory digitado.
+- Mantive os prints originais e o histórico do git quando tirei a nota interna dos textos: evidência vale mais que estética.
