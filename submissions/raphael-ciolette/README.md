@@ -173,7 +173,7 @@ _Texto final do Raphael antes da PR. Tabela completa, com o que a IA propôs e a
 2. **Um verbo, não um prazo.** Troquei as tags "Vencido +24d" por uma palavra de ação em cada card: Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Encerrar.
 3. **Deal morto não some.** A IA escondia os deals com +138 dias. Mantive visíveis com ação: são 1.291 deals que precisam de uma decisão, não de um filtro.
 4. **Cada perfil vê o que precisa.** Vendedor só os próprios deals, manager o time, diretoria tudo em leitura (a primeira versão mostrava o escritório inteiro ao vendedor).
-5. **Criei o dado que faltava.** Ao fechar, o vendedor registra a objeção ou a dificuldade. E deixei os 41% de Prospecting como premissa explícita e separada, porque não há histórico para medir.
+5. **Pensei no médio e longo prazo.** O dataset não diz por que se ganha ou perde. Ao fechar, o vendedor registra a dificuldade ou a objeção: com o tempo, isso melhora a revisão do pipeline, as métricas e a própria calibração do score. E deixei os 41% de Prospecting como premissa explícita e separada, porque não há histórico para medir.
 
 ---
 

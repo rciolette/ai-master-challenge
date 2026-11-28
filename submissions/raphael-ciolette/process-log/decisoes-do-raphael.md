@@ -20,7 +20,7 @@
 |---|---|---|---|
 | Cada card mostra uma palavra de ação (Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Encerrar) | Tags de prazo: "Vencido +24d", "Janela · faltam 0d" | O vendedor precisa saber o que fazer, não quantos dias passaram | process-log/11, ponto 7 |
 | Vendedor vê só os próprios deals; manager, o time; diretoria, tudo em leitura | Vendedor via o escritório inteiro | Uma regra de acesso por perfil; Vendas e Relatórios seguem a mesma regra | process-log/11, ponto 8 |
-| Ao fechar, o vendedor registra produto, data, dificuldade (ganho) ou objeção (perda) | Só valor e motivo | O dataset não diz por que se perde; criei o dado para os relatórios | process-log/11, ponto 6 |
+| Ao fechar, o vendedor registra produto, data, dificuldade (ganho) ou objeção (perda) | Só valor e motivo | Melhoria de processo pensando no médio e longo prazo: o dataset não diz por que se ganha ou perde. Com esse registro, a revisão do pipeline e as métricas passam a mostrar onde o time ganha com esforço e por que perde, e o score pode ser recalibrado com dado real | process-log/11, ponto 6; Recomendação 7 do README |
 | Filtro por nota não esconde Ganho e Perdido | Filtrar por nota esvaziava as colunas fechadas | O vendedor planeja a semana sem perder de vista o que fechou | process-log/11, ponto 4 |
 | Rotina diária com data simulada no calendário do dataset e regras de encerramento desligadas por padrão | "Hoje" fixo em 31/12/2017 | Automação que move deal sozinha só com quem decide ligando | process-log/11, ponto 9 |
 | Sem IA generativa dentro do app | — | A explicação de cada nota é regra fixa e auditável | README |
