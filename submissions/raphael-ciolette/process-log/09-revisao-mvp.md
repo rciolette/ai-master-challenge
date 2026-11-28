@@ -35,3 +35,8 @@
 
 ## Prints
 `screenshots/09-revisao/` (01 a 15).
+
+## Rodada 2 (a pedido do orquestrador)
+- **Formato US$ 5.482** nos motivos da nota: corrigido no `score.py` e no `tags.ts`, `leads.json` regerado; paridade continua 2.089/2.089 (commit `a164045`).
+- **README** preenchido como rascunho a partir de `docs/` e `process-log/`: resumo, lógica M1, resultados, recomendações, limitações (premissas marcadas: 41% de Prospecting e "hoje" = 31/12/2017) e process log. Falta o LinkedIn e o Raphael revisar a seção "O que eu adicionei".
+- **CLAUDE.md** atualizado (estado atual, acessos, papéis dos agentes).
