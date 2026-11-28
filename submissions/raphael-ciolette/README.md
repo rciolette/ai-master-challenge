@@ -199,4 +199,4 @@ _Tabela completa, com o que a IA propôs e a prova de cada decisão, em [process
 
 ---
 
-_Submissão enviada em: [data]_
+_Submissão enviada em: 28/11/2026_
