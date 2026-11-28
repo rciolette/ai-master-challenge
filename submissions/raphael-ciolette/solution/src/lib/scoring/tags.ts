@@ -61,7 +61,8 @@ export function buildContext(deals: Pick<Deal, "agent" | "product" | "stage">[])
 
 // half-even como o format `:.0%` do Python (10/16 = 62,5% -> "62%")
 const pct = (x: number) => `${roundHalfEven(x * 100)}%`;
-const usd = (x: number) => x.toLocaleString("en-US", { maximumFractionDigits: 0 });
+// milhar com ponto (pt-BR), igual ao score.py; sem depender do ICU do runtime
+const usd = (x: number) => x.toLocaleString("en-US", { maximumFractionDigits: 0 }).replace(/,/g, ".");
 
 export function reasons(
   d: Pick<Deal, "stage" | "agent" | "product" | "account">,

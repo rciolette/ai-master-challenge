@@ -114,7 +114,7 @@ def reasons(r):
         out.append(f'Aberto há {int(r.age)} dias. Nenhum deal foi ganho depois de {MAX_CYCLE} dias.')
     else:
         out.append(f'Aberto há {int(r.age)} dias: deals com essa idade fecharam ganhos em 90 dias {r.chance:.0%} das vezes.')
-    out.append(f'Valor esperado US$ {r.sales_price:,.0f} ({r["product"]}, preço de tabela).')
+    out.append(f'Valor esperado US$ {r.sales_price:,.0f}'.replace(',', '.') + f' ({r["product"]}, preço de tabela).')
     k = (r.sales_agent, r['product'])
     if ctx_n.get(k, 0) >= 10:
         out.append(f'Contexto: {r.sales_agent.split()[0]} ganhou {ctx[k]:.0%} dos {ctx_n[k]} deals de {r["product"]} (não pesa no score).')
