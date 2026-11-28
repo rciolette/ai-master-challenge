@@ -18,3 +18,10 @@ Data: 2026-11-28. Projeto pessoal (não ROI Ventures).
 ## Evidências
 - `screenshots/10-deploy/01-vercel-root-directory-so-main.png`
 - `screenshots/10-deploy/02-vercel-branch-tracking.png`
+
+## Resultado
+- URL de produção: https://ai-master-challenge-ten.vercel.app (build do commit 9879496 na `submission/raphael-ciolette`).
+- Checagem por fetch (2026-11-28): as 5 rotas respondem HTTP 200 com o título certo: `/` "Lead Scorer", `/pipeline` "Pipeline · Lead Scorer", `/time` "Painel do time · Lead Scorer", `/como-funciona` "Como o score funciona · Lead Scorer", `/preview` "Design system · Lead Scorer".
+- O conteúdo é renderizado no cliente (estado "Carregando pipeline…" no HTML estático), então a conferência visual é feita no navegador.
+- Limitação: o proxy da sessão de nuvem bloqueia `*.vercel.app` para navegador headless, por isso os prints do app no ar vêm do navegador do Raphael.
+- `screenshots/10-deploy/03-vercel-build-submission.png`
