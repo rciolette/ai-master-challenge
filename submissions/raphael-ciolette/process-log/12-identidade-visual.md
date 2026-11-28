@@ -43,8 +43,7 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 - Não testado: celular.
 
 ## Pendências
-1. Sidebar azul-marinho: `components/app/shell.module.css` usar `--ds-side-*`.
-2. KPI com faixa lateral e sem brilho; grade de KPIs sem quebra 5 + 1: `components/panels/panels.module.css`.
+1. ~~Sidebar azul-marinho~~ e 2. ~~KPIs~~: resolvidas às 19:45 (ver seção abaixo).
 
 ## Evidência (regra do Raphael, 18:28)
 
@@ -55,6 +54,18 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 | 18:39 | Enviou duas imagens no chat como "os arquivos" pedidos (imagem original dos KPIs e registro da conversa) | Salvas na pasta da etapa: **09** é o print da tela com as três sessões lado a lado; na coluna da direita (esta sessão) aparece a imagem original dos KPIs em 5 + 1 que ele mandou às 18:16, com o pedido "redimencionar os cards…". **10** mostra a regra de evidência sendo passada às sessões de Revisão e de Identidade visual e a resposta "Vou salvar" | O print 09 passa a ser a evidência original do pedido dos KPIs; o 08 fica como reprodução no build. O print 20 de `chat-exports/` é da sessão de revisão (regra 5), por isso não mexi nessa pasta | [`09-enviada-raphael-kpis-5mais1-no-chat-e-sessoes-paralelas.webp`](screenshots/12-identidade/09-enviada-raphael-kpis-5mais1-no-chat-e-sessoes-paralelas.webp) · [`10-enviada-raphael-regra-evidencia-e-sessoes-paralelas.png`](screenshots/12-identidade/10-enviada-raphael-regra-evidencia-e-sessoes-paralelas.png) |
 
 **Nota sobre o `git pull --rebase`:** a outra sessão trabalha na mesma pasta e deixa alterações não commitadas, e o git recusa o rebase com a árvore suja. No push anterior (`f5770c9`) o remoto não tinha commits novos, então o push entrou sem rebase. Daqui em diante: `git fetch` antes de cada push e, se o remoto estiver à frente, `git pull --rebase --autostash` (guarda e devolve as alterações da outra sessão sem commitá-las).
+
+## Pendências resolvidas: sidebar navy, KPIs e celular (19:10–19:45)
+
+| Hora | Pedido do Raphael | O que foi feito | Decisão e motivo | Print |
+|---|---|---|---|---|
+| 19:10 | "Pendências para depois da outra sessão: sidebar azul-marinho (shell.module.css), KPIs sem a quebra 5 + 1 e sem valor encostando na borda (panels.module.css), e teste no celular. Comece a fazer essa revisão e ajustar para mobile também" | Prints de antes (desktop 1280/1440 e celular 390 px, claro e escuro) tirados no dev | Árvore limpa ao começar, ou seja, a outra sessão não tinha mudanças pendentes nesses arquivos | `11-antes-*.png` (6 prints) |
+| 19:20 | (mesmo pedido) Sidebar | `shell.module.css`: a `.side` redefine os tokens só dentro dela (`--ds-surface`, `--ds-text`, `--ds-border`, `--ds-primary`… apontando para `--ds-side-*`). Assim botões, seletor de tema, avatar e links da sidebar viram navy sem editar outros componentes. Item ativo com texto branco e faixa azul-clara; sombra índigo antiga do logo trocada por sombra neutra. `tokens.css` ganhou `--ds-side-border` e `--ds-side-accent` (`#7cb8ff` claro / `#5aa9ff` escuro, 6,3:1 e 6,2:1 sobre o item ativo) | Redefinir tokens no escopo da sidebar evita mexer em `theme.module.css`, `AppShell.tsx` e nos botões, que são de outras áreas | `12-depois-pipeline-1280-claro.png` · `12-depois-celular-menu-aberto-claro.png` |
+| 19:25 | (mesmo pedido) KPIs | `panels.module.css`: grade conta os KPIs com `:has()` e distribui por igual: 6 numa linha a partir de 1460 px, 3 × 2 abaixo disso, 2 por linha no celular (≤ 600 px); 4 KPIs ficam 4 ou 2 × 2. **Personalizável:** a página pode definir `--kpi-cols`. Faixa lateral de 4 px na cor do KPI (tons sóbrios), sem o brilho do canto e sem o "pulo" no hover. Valor com `container-type` no card e `font-size: clamp(18px, 12.5cqi, 28px)`: o número diminui com a largura do card e não encosta na borda | Atende ao pedido das 18:07 ("distribuídos igualmente ou de forma personalizada") sem mexer nas páginas | `12-depois-pipeline-1280-escuro.png` (3 × 2) · `12-depois-pipeline-1536-claro.png` (6 numa linha) · `12-depois-relatorios-1280-escuro.png` |
+| 19:30 | (mesmo pedido) Celular | `panels.module.css` (≤ 600 px): KPI e painel mais compactos, título de 22 px, botão "Como usar" alinhado à esquerda, grade de painéis em 1 coluna. `shell.module.css`: padding menor no conteúdo e gaveta com até 86 % da tela. `pipeline.module.css` (≤ 600 px): filtros em 2 colunas de largura igual (antes ficavam com larguras soltas) | Achado no print de antes: filtros desalinhados e espaço sobrando no celular. O kanban continua com rolagem lateral por coluna (já existia) | `12-depois-celular-pipeline-escuro.png` · `12-depois-celular-inicio-claro.png` · `12-depois-celular-relatorios-claro.png` |
+| 19:40 | — | Lint ok e `npm test` 44/44 no dev. O primeiro build da cópia **falhou** porque levei junto arquivos que a outra sessão estava editando naquele momento (`HomeView.tsx`, `TeamView.tsx`, `help.ts`, e ela tem arquivos novos ainda não commitados). Refiz a cópia com HEAD + só os meus 4 arquivos: build ok (9 rotas). Prints finais tirados desse build | Commit só com os meus 4 arquivos e os prints desta etapa; não toquei no trabalho em andamento da outra sessão | — |
+
+Não testado: aparelho real (só emulação de 390 × 844 no Chrome headless).
 
 ## Commit
 Ver `git log` desta etapa: "style: identidade visual Navy Executivo (tokens, fonte IBM Plex Sans)".

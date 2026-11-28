@@ -39,11 +39,13 @@
   --ds-shadow: 0 1px 2px rgb(11 27 46 / 0.05), 0 1px 3px rgb(11 27 46 / 0.06);
   --ds-shadow-lg: 0 4px 12px rgb(11 27 46 / 0.10);
 
-  /* Sidebar azul-marinho (ainda não aplicada: depende de components/app/shell.module.css) */
+  /* Sidebar azul-marinho (aplicada em components/app/shell.module.css) */
   --ds-side-bg: #0b1b2e;
   --ds-side-text: #ffffff;
-  --ds-side-muted: #b6c4d6;
+  --ds-side-muted: #b6c4d6;   /* 7,4:1 sobre o item ativo */
   --ds-side-active: #1b3150;
+  --ds-side-border: #22385a;
+  --ds-side-accent: #7cb8ff;  /* 6,3:1 sobre o item ativo */
 
   --ds-radius-card: 8px;
   --ds-radius-lg: 10px;
@@ -80,4 +82,6 @@
   --ds-side-text: #e8eef6;
   --ds-side-muted: #8798ad;
   --ds-side-active: #15263c;
+  --ds-side-border: #1a2a40;
+  --ds-side-accent: #5aa9ff;
 }

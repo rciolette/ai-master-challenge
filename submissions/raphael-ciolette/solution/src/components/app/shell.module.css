@@ -1,18 +1,26 @@
 .app { min-height: 100vh; color: var(--ds-text); font-family: var(--ds-font); }
 /* Sidebar fixa: não rola com a página. */
+/* Sidebar azul-marinho (docs/identidade-visual.md): os tokens são redefinidos só aqui dentro,
+   então botões, tema e avatar da sidebar se adaptam sem mexer nos outros componentes. */
 .side {
-  width: 248px; background: var(--ds-surface); border-right: 1px solid var(--ds-border);
+  --ds-surface: var(--ds-side-bg); --ds-surface-2: var(--ds-side-bg); --ds-surface-muted: var(--ds-side-active);
+  --ds-text: var(--ds-side-text); --ds-text-2: var(--ds-side-muted); --ds-text-muted: var(--ds-side-muted);
+  --ds-border: var(--ds-side-border); --ds-border-strong: var(--ds-side-border);
+  --ds-primary: var(--ds-side-accent); --ds-focus: var(--ds-side-accent); --ds-avatar-bg: var(--ds-side-border);
+  --ds-shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  color-scheme: dark; color: var(--ds-text);
+  width: 248px; background: var(--ds-side-bg); border-right: 1px solid var(--ds-side-border);
   display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 30; overflow-y: auto;
   padding: 20px 14px; gap: 18px;
 }
 .brand { display: flex; gap: 10px; align-items: center; }
 .brand b { display: block; font-size: 15px; }
 .brand small { color: var(--ds-text-muted); font-size: 11px; }
-.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--ds-primary-grad); color: var(--ds-on-primary); box-shadow: 0 6px 14px rgb(99 102 241 / 0.3); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--ds-primary-grad); color: var(--ds-on-primary); box-shadow: 0 2px 6px rgb(0 0 0 / 0.3); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
 .nav { display: grid; gap: 2px; }
 .navItem { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border-radius: 10px; transition: background-color 150ms ease; color: var(--ds-text-2); text-decoration: none; font-size: 14px; }
 .navItem:hover { background: var(--ds-surface-muted); }
-.active { background: var(--ds-surface-muted); color: var(--ds-primary); font-weight: 600; box-shadow: inset 3px 0 0 var(--ds-primary); }
+.active { background: var(--ds-surface-muted); color: var(--ds-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--ds-primary); }
 .navItem:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; }
 .navIcon { flex-shrink: 0; color: var(--ds-text-muted); }
 .active .navIcon { color: var(--ds-primary); }
@@ -38,6 +46,7 @@
 .mini .footRow { flex-direction: column; }
 .mini .footRow > div { flex-direction: column; }
 .small { font-size: 11px; color: var(--ds-text-muted); text-align: center; }
+.small:hover { color: var(--ds-text); }
 .mainWrap { margin-left: 248px; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
 .topbar { display: none; }
 .burger { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 8px; }
@@ -66,6 +75,11 @@
   .scrim { display: block; position: fixed; inset: 0; z-index: 25; border: 0; background: rgb(0 0 0 / 0.4); }
   .topbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--ds-border); background: var(--ds-surface); position: sticky; top: 0; z-index: 20; }
   .main { padding: 18px 16px 40px; }
+  .topbar { min-height: 56px; }
+}
+@media (max-width: 480px) {
+  .main { padding: 14px 12px 32px; }
+  .side, .mini .side { width: min(300px, 86vw); }
 }
 
 @media (prefers-reduced-motion: reduce) { .side, .mainWrap, .footBtn, .miniBtn { transition: none; } }
