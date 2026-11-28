@@ -21,6 +21,7 @@ Evidências de como a IA foi usada, por etapa.
 | 11 — Revisão final do app publicado (ponto a ponto) | [11-revisao-final.md](11-revisao-final.md) |
 | 12 — Identidade visual e tema | [12-identidade-visual.md](12-identidade-visual.md) |
 | 13 — Conferência geral antes da submissão | [13-conferencia-geral.md](13-conferencia-geral.md) |
+| 13b — Pré-PR: comparação com as PRs aprovadas do Challenge 003 | [13-pre-pr.md](13-pre-pr.md) |
 | Conversas com a IA (prints, linha do tempo, narrativa e transcrições do chat e das threads) | [chat-exports/](chat-exports/) · [chat do projeto](chat-exports/02-export-chat-projeto.md) · [threads](chat-exports/threads/) |
 | Sessões locais do Claude Code (resumo de cada sessão: pedidos literais, decisões, commits e prints) | [revisão final](chat-exports/sessoes-locais/revisao.md) · [identidade visual](chat-exports/sessoes-locais/identidade-visual.md) · [resumo da v1](chat-exports/sessoes-locais/v1-resumo.md) |
 | Síntese — O que eu adicionei (decisões do Raphael) | [decisoes-do-raphael.md](decisoes-do-raphael.md) |
