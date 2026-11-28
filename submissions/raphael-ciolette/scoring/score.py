@@ -141,6 +141,23 @@ meta = {'today': str(TODAY.date()), 'horizon_days': HORIZON, 'max_cycle_days': M
         'grades': GRADE_INFO, 'counts': o.grade.value_counts().sort_index().to_dict()}
 json.dump({'meta': meta, 'leads': leads}, open(OUT, 'w'), ensure_ascii=False, indent=1)
 print(json.dumps(meta, indent=1, ensure_ascii=False))
+
+# Config do app (porte da M1 em TypeScript lê daqui). Floats em precisão total para a paridade ser exata.
+MOMENTO_KEY = {'No ciclo': 'no_ciclo', 'Janela fechando': 'janela', 'Vencido': 'vencido', 'Prospecting': 'prospecting'}
+TIER_KEY = {'Alto': 'alto', 'Medio': 'medio', 'Baixo': 'baixo'}
+config = {
+    'today': str(TODAY.date()), 'horizonDays': HORIZON, 'maxCycle': MAX_CYCLE, 'janelaFrom': 106,
+    'curve': [{'maxAge': int(k.right), 'chance': float(v)} for k, v in curve.items()],
+    'prospectChance': prospect_chance, 'valueTiers': {'alto': 3000, 'medio': 500},
+    'evMin': EV_MIN, 'evMax': EV_MAX,
+    'matrix': {f'{MOMENTO_KEY[m]}|{TIER_KEY[v]}': g for (m, v), g in MATRIZ.items()},
+    'momentoOrder': {MOMENTO_KEY[m]: i for m, i in ORDEM_MOMENTO.items()},
+    # paleta escurecida para contraste AA (app-spec/04-tags-dos-cards.md)
+    'palette': {'A': '#B91C1C', 'B': '#C2410C', 'C': '#A16207', 'D': '#1D4ED8', 'E': '#4B5563'},
+    'gradeLabels': {g: i['label'] for g, i in GRADE_INFO.items()},
+    'contextMinDeals': 10,
+}
+json.dump(config, open(OUT.replace('leads.json', 'scoring-config.json'), 'w'), ensure_ascii=False, indent=1)
 print(o.groupby('grade').agg(n=('score', 'size'), chance=('chance', 'mean'), ev=('expected_value', 'sum')).round(2))
 print(pd.crosstab(o.grade, [o.deal_stage, o['product']]).T)
 
