@@ -177,7 +177,9 @@
 - Na hora do ponto 10 o print 20 ainda não existia na pasta. Agora existe e está referenciado abaixo.
 
 **Commit:** `dbcfb0e`.
-**Prints:** `15-inicio-sidebar-apoio-acima-do-usuario.jpg`, `16-ficha-aberta-no-inicio.jpg`, `17-sidebar-minimizada.jpg`.
+**Prints:** `15-inicio-sidebar-apoio-acima-do-usuario.jpg`, `16-ficha-aberta-no-inicio.jpg`, `17-sidebar-minimizada.jpg`, `18-no-ar-diretoria-inicio-antes.jpg`, `19-no-ar-diretoria-painel-antes.jpg`, `20-no-ar-manager-inicio-antes.jpg`, `21-no-ar-manager-painel-antes.jpg`, `22-diretoria-inicio-executivo-regionais.jpg`, `23-diretoria-lead-score-e-produtos.jpg`, `24-manager-inicio-performance-por-vendedor.jpg`, `25-manager-painel-faturamento-e-produtos.jpg`, `26-esperado-separado-inicio-manager.jpg`, `27-esperado-separado-pipeline-manager.jpg`, `28-esperado-separado-painel-diretoria.jpg`, `29-esperado-separado-relatorios-diretoria.jpg`, `30-celular-390-inicio-vendedora.jpg`, `31-celular-390-pipeline-vendedora.jpg`.
+
+Saída de teste salva em `process-log/outputs/`: `11-teste-escopo-vendas-relatorios.txt`.
 
 ## 15. Fechamento
 
@@ -189,6 +191,70 @@
 > 4. Commit só desse arquivo e push na mesma branch. Sem PR.
 
 **O que fiz:** `git pull --rebase` (já estava atualizado) e este arquivo, commitado sozinho.
+
+## 16. Ponto 11: Início executivo para diretoria e manager
+
+**Pedido (literal):** "Confira o app no ar como diretoria e Menagers. Diretoria precisa de KPI's específicas de performance das regionais, vendas e dados mais generalizados de toda a operaçao total geral de oportunidades, faturamento, media de oportunidades por leadscore, produtos mais vendidos e afins. Menagers precisam de visao do seu time, KPI's de performance por vendedor, total geral de oportunidades, faturamento, media de oportunidades por leadscore, produtos mais vendidos e afins"
+
+**O que fiz:** abri o app no ar como diretoria e como manager (Dustin Brinkmann). Nos dois perfis, o Início era a fila do vendedor só com KPIs de carteira. O Painel não tinha faturamento por regional ou vendedor, produtos nem carteira por lead score. Apresentei o plano e perguntei onde colocar as KPIs.
+
+**Resposta (literal):** "Início executivo"
+
+**O que fiz em seguida:**
+- `panels/exec.ts`, um módulo puro de métricas, com 5 testes.
+- `home/ExecOverview.tsx` com:
+  - 6 KPIs da operação;
+  - cards das 3 regionais (diretoria);
+  - tabela por manager (diretoria) ou por vendedor (manager);
+  - carteira por lead score A–E;
+  - produtos mais vendidos e faturamento por mês;
+  - fila resumida abaixo.
+- No Painel do time: faturamento por grupo e produtos mais vendidos.
+- Win rate sempre com a quantidade de fechados, sem ranking.
+- O vendedor não mudou.
+
+**Commit:** `1e6adf7`.
+**Prints:** `18` a `21` (antes, no ar) e `22` a `25` (depois).
+
+## 17. Finalização antes da submissão
+
+**Pedido (literal):**
+> Finalização antes da submissão. Antes de começar: git pull --rebase --autostash (a nuvem fez commits: a0b2991..7eabbf0, docs, CLAUDE.md e decisoes-do-raphael.md). Leia o CLAUDE.md atualizado (seções "Estado atual", "Antes da PR" e a regra da hierarquia de acesso).
+>
+> Faça, nesta ordem, com print, registro no 11-revisao-final.md e um commit por item:
+> 1. Premissa de Prospecting (decisão minha, 18:47): manter 41% e mostrar SEPARADO. Hoje o KPI "receita esperada" soma negociação + prospecção. Separe em "Esperado em negociação" e "Esperado em prospecção (premissa 41%)" no Início, Pipeline, Painel do time e Relatórios. Não mexa no score nem em src/lib/scoring (paridade 2.089/2.089 tem que continuar).
+> 2. Teste automatizado de escopo para Vendas e Relatórios: vendedor só vê os próprios deals, manager só o time, diretoria tudo; filtros só estreitam o escopo.
+> 3. Print no celular (390 px) do Início e do Pipeline depois das mudanças, em screenshots/11-revisao/.
+> 4. Rodar lint, npm test e build. Atualizar no README só os números que mudarem (testes, KPIs). NÃO mexa no "O que eu adicionei", na tabela de ferramentas nem nas marcas de rascunho: isso é meu e da nuvem.
+> Não edite components/app/shell.module.css, components/panels/panels.module.css nem components/design/: são da sessão de Identidade.
+> No fim, me diga os commits e as ferramentas/skills que você usou nesta sessão.
+
+**O que fiz:** rodei o pull (já estava atualizado) e li as três seções do CLAUDE.md.
+
+- **Item 1, esperado separado (ponto 12):** o esperado agora aparece em dois números no Início (vendedor e executivo), no Pipeline, no Painel do time e no Relatórios.
+  - Na operação inteira: US$ 189,5 mil em negociação e US$ 440,7 mil em prospecção (70%). No time do Dustin: US$ 43 contra US$ 124,3 mil.
+  - Valores abaixo de mil passaram a aparecer inteiros.
+  - O score não mudou: paridade 2.089/2.089.
+  - Commit `d6c8af3`. Prints `26` a `29`.
+- **Item 2, teste de escopo (ponto 13):** criei o módulo puro `reports/scope.ts` e o `tests/reports-scope.test.ts`, com 11 testes.
+  - Cobrem os 35 vendedores, os 6 managers (que somam 8.800 deals) e a diretoria, mais 7 combinações de filtro × 6 períodos sempre dentro do escopo.
+  - 55/55 testes passando.
+  - Commit `a1d700e`. Saída em `outputs/11-teste-escopo-vendas-relatorios.txt`.
+- **Item 3, celular (ponto 14):** prints em 390 px no navegador embutido do app, sem rolagem horizontal da página.
+  - Commit `7f99738`. Prints `30` e `31`.
+- **Item 4, conferência e README (ponto 15):** lint limpo, 55/55 testes e build com 9 rotas.
+  - No README, só 39 → 55 testes e o nome do KPI no Início executivo.
+  - Commit `b8ac3c4`.
+- **Decisão:** não editei `shell.module.css`, `panels.module.css` nem `design/`, que são da sessão de Identidade e ficaram fora de todos os commits.
+
+## 18. Atualização deste resumo
+
+**Pedido (literal):** "Sim, atualize" e, em seguida, "salve no projeto e na documentaçao corretamente".
+
+**O que fiz:**
+- Acrescentei aqui os pontos 11 a 15, os commits e os prints novos.
+- Conferi que o índice do process log aponta para este arquivo.
+- Atualizei no `CLAUDE.md` o estado atual, que ainda dizia 39 testes e não citava o esperado separado nem o Início executivo.
 
 ## Commits desta sessão
 
@@ -208,15 +274,35 @@
 | `d80ac75` | Configurações: data simulada, rotina e alertas (ponto 9) |
 | `5c85e45` | README e índice do process log |
 | `dbcfb0e` | Início com ficha, sidebar minimizável e links de apoio (ponto 10) |
+| `c86b7b5` | primeira versão deste resumo |
+| `1e6adf7` | Início executivo para diretoria e manager (ponto 11) |
+| `d6c8af3` | esperado em negociação separado do esperado em prospecção (ponto 12) |
+| `a1d700e` | teste de escopo de Vendas e Relatórios (ponto 13) |
+| `7f99738` | prints no celular, 390 px (ponto 14) |
+| `b8ac3c4` | README com 55 testes; lint, testes e build conferidos (ponto 15) |
 
-Commits de outras sessões na mesma branch, durante esta sessão (não feitos por mim): `93913a3`, `f5770c9`, `3833d06`, `28a52f7`, `a0b2991`, `4fd1bc3`, `d448fc2`, `8375ca7`, `7eabbf0`, `e32e60b`.
+Commits de outras sessões na mesma branch, durante esta sessão (não feitos por mim): `93913a3`, `f5770c9`, `3833d06`, `28a52f7`, `a0b2991`, `4fd1bc3`, `d448fc2`, `8375ca7`, `7eabbf0`, `e32e60b`, `c52d35e`, `4039f4d`, `dcaccd8`, `675ebe0`, `b00130a`, `8e37532`, `52aeb97`, `61b4a0b`, `6066211`, `0099339`, `f3e741f`.
 
 ## Prints salvos nesta sessão
 
-Em `process-log/screenshots/11-revisao/`: `01-acesso-antes.jpg`, `02-acesso-novo-escuro.jpg`, `03-acesso-novo-claro-grupo-aberto.jpg`, `04-pipeline-sidebar-e-ajuda.jpg`, `05-pipeline-kpis-cards-coluna-minimizada.jpg`, `06-ficha-do-deal.jpg`, `07-ficha-observacao-salva.jpg`, `08-botao-como-usar.jpg`, `09-inicio-visual-base.jpg`, `10-registrar-ganho.jpg`, `11-pipeline-palavras-de-acao.jpg`, `12-vendas.jpg`, `13-relatorios.jpg`, `14-configuracoes-rotina.jpg`, `15-inicio-sidebar-apoio-acima-do-usuario.jpg`, `16-ficha-aberta-no-inicio.jpg`, `17-sidebar-minimizada.jpg`.
+Em `process-log/screenshots/11-revisao/`: `01-acesso-antes.jpg`, `02-acesso-novo-escuro.jpg`, `03-acesso-novo-claro-grupo-aberto.jpg`, `04-pipeline-sidebar-e-ajuda.jpg`, `05-pipeline-kpis-cards-coluna-minimizada.jpg`, `06-ficha-do-deal.jpg`, `07-ficha-observacao-salva.jpg`, `08-botao-como-usar.jpg`, `09-inicio-visual-base.jpg`, `10-registrar-ganho.jpg`, `11-pipeline-palavras-de-acao.jpg`, `12-vendas.jpg`, `13-relatorios.jpg`, `14-configuracoes-rotina.jpg`, `15-inicio-sidebar-apoio-acima-do-usuario.jpg`, `16-ficha-aberta-no-inicio.jpg`, `17-sidebar-minimizada.jpg`, `18-no-ar-diretoria-inicio-antes.jpg`, `19-no-ar-diretoria-painel-antes.jpg`, `20-no-ar-manager-inicio-antes.jpg`, `21-no-ar-manager-painel-antes.jpg`, `22-diretoria-inicio-executivo-regionais.jpg`, `23-diretoria-lead-score-e-produtos.jpg`, `24-manager-inicio-performance-por-vendedor.jpg`, `25-manager-painel-faturamento-e-produtos.jpg`, `26-esperado-separado-inicio-manager.jpg`, `27-esperado-separado-pipeline-manager.jpg`, `28-esperado-separado-painel-diretoria.jpg`, `29-esperado-separado-relatorios-diretoria.jpg`, `30-celular-390-inicio-vendedora.jpg`, `31-celular-390-pipeline-vendedora.jpg`.
+
+Saída de teste salva em `process-log/outputs/`: `11-teste-escopo-vendas-relatorios.txt`.
 
 Prints desta sessão salvos pelo Raphael em `chat-exports/`: `12_2006_claude-code-nova-sessao-revisao.png`, `13_2009_revisao-etapa1-conformidade.png`, `19_1715_claude-code-revisao-local-etapa2.png`, `20_1809_sessoes-paralelas-revisao-e-identidade-visual.png` (o "print 20" pedido na regra de evidência), `21_1836_sessoes-revisao-ponto10-e-identidade-etapa12.png`.
 
 ## Imagens enviadas pelo Raphael e não salvas no repositório
 
-Nenhuma. Nesta sessão de revisão não recebi nenhuma imagem; todos os pedidos vieram em texto. As imagens da sessão de identidade visual foram salvas por ela (commit `28a52f7`).
+Nenhuma. Nesta sessão de revisão não recebi nenhuma imagem, nem nos pontos 11 a 15; todos os pedidos vieram em texto. As imagens da sessão de identidade visual foram salvas por ela (commit `28a52f7`).
+
+## Ferramentas e skills usadas nesta sessão
+
+- **Claude Code** (Opus 5.5, app desktop): leitura, escrita e edição de arquivos e o terminal, para git, npm e scripts Python curtos de edição e de conferência dos dados.
+- **Skill UI/UX Pro Max**: busca de design system, tipografia e estilo, e regras de acessibilidade e interação.
+- **Skill `using-superpowers`**, carregada no início da sessão.
+- **Claude in Chrome**: testes no app local e no publicado, prints, console e troca de perfil.
+- **Navegador embutido do app**: prints em 390 px.
+- **Painel de terminal do app**: `npm run dev`.
+- **Vitest, ESLint e build do Next.js** em cada commit. O build rodou numa cópia da pasta, para não corromper o `.next` do dev.
+- **Perguntas com opções**: as decisões de rotina, movimento automático, páginas novas e onde ficam as KPIs executivas.
+- Não usei subagentes.

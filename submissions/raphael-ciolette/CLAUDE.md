@@ -22,7 +22,9 @@ Responder em **português**, de forma objetiva e curta.
 - App no ar em https://ai-master-challenge-ten.vercel.app (push na branch = deploy). Páginas: acesso por perfil (sem senha), Início, Pipeline (kanban + ficha do deal + registrar ganho/perda), Vendas, Relatórios, Configurações (data simulada, rotina e alertas), Painel do time, Como funciona e `/preview`. `solution/src/lib/types.ts` é o contrato oficial.
 - Cards mostram a **palavra de ação** (Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Engajar em lote, Encerrar), não a tag de prazo. A regra M1 não mudou.
 - Identidade visual: Navy Executivo, IBM Plex Sans, temas claro/escuro/sistema (`docs/identidade-visual.md`).
-- Process log com as etapas 01 a 12 e `chat-exports/`. Testes: 39 (`npm test`).
+- Início executivo para diretoria e manager (regionais ou vendedores, carteira por lead score, produtos, faturamento); vendedor mantém a fila de trabalho.
+- Esperado sempre em dois números: "Esperado em negociação" e "Esperado em prospecção (premissa 41%)", em todas as páginas.
+- Process log com as etapas 01 a 12 e `chat-exports/` (resumos das sessões locais em `chat-exports/sessoes-locais/`). Testes: 55 (`npm test`), com paridade 2.089/2.089 e escopo de Vendas e Relatórios por perfil.
 - Decisão (Raphael, 18:47): Prospecting mantém **41% como premissa** e é mostrado separado do esperado em negociação.
 
 ## A v1 (primeira tentativa, descartada)
