@@ -1,6 +1,6 @@
 # Submissão — Raphael Ciolette — Challenge 003 (Lead Scorer)
 
-> 🚧 Em construção. Este README segue o [template de submissão](../../templates/submission-template.md) e será completado ao longo das etapas.
+> Segue o [template de submissão](../../templates/submission-template.md). Rascunho preenchido pela IA a partir de `docs/` e `process-log/`; Raphael revisa o texto final.
 
 ## Sobre mim
 
@@ -12,7 +12,7 @@
 
 ## Executive Summary
 
-_A preencher._ Achado central até agora: vendedor, produto, conta e setor **não preveem** o fechamento (AUC ≈ 0,50 em validação cruzada e split temporal). O único sinal real é a **idade do deal** (nenhum deal foi ganho depois de 138 dias). O scorer prioriza por **momento × valor**. Detalhes em [docs/02-modelo-scoring.md](docs/02-modelo-scoring.md).
+Construí um app web (Next.js) que o vendedor abre e vê o pipeline em ordem de atendimento, com nota A–E e o **porquê** de cada nota. O achado que guiou tudo: vendedor, produto, conta, setor e região **não preveem** o fechamento (AUC 0,48–0,52 em validação cruzada e em split temporal); o único sinal real é a **idade do deal**, e nenhum deal foi ganho depois de 138 dias. Por isso a nota cruza **momento** (idade) × **valor** (preço do produto), numa regra fixa e explicável, sem IA generativa dentro do app. No backtest, o top 20% ordenado pelo modelo capturou ~62% da receita dos 90 dias seguintes, contra ~48% ordenando só por valor. Principal recomendação: limpar os 1.291 deals vencidos (+138 dias) e completar a conta nos 68% de deals sem conta, antes de qualquer modelo mais sofisticado.
 
 ---
 
@@ -62,19 +62,51 @@ Deploy na Vercel (preview):
 1. Leitura das regras e dos dados → [docs/01-analise-regras-e-dados.md](docs/01-analise-regras-e-dados.md)
 2. Modelo de scoring e backtests → [docs/02-modelo-scoring.md](docs/02-modelo-scoring.md)
 3. Simulação de 3 modelos de classificação e escolha da matriz M1 → [docs/03-simulacao-3-modelos.md](docs/03-simulacao-3-modelos.md)
-4. App (kanban por etapa, notas A–E, acessos vendedor / manager / diretoria) → _em construção_
+4. Camada de dados e score em TypeScript, com teste de paridade contra o Python (2.089/2.089) → [process-log/06](process-log/06-dados-e-score-ts.md)
+5. Perfil de contas, time e sinais novos (nenhum entrou no score) → [docs/07-perfil-clientes-e-time.md](docs/07-perfil-clientes-e-time.md)
+6. App: Início, Pipeline kanban, Painel do time e Como funciona, com acessos vendedor / manager / diretoria → [process-log/08](process-log/08-mvp-app.md)
+7. Revisão (QA) com Playwright e axe → [process-log/09](process-log/09-revisao-mvp.md)
 
 ### Lógica de scoring
-_Resumo final a preencher._ Ver docs/02 e docs/03.
+A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py`) e no app (`solution/src/lib/scoring`), e é explicada na própria página "Como o score funciona".
+
+| Momento \ Valor | Alto (≥ US$ 3.000) | Médio (US$ 500–2.999) | Baixo (< US$ 500) |
+|---|---|---|---|
+| No ciclo (até 105 dias) | A | B | C |
+| Janela fechando (106–138 dias) | B | C | D |
+| Prospecção (sem data de engajamento) | C | D | E |
+| Vencido (+138 dias) | C (ação "Reativar") | D | D |
+
+- **Momento** vem da idade em Engaging. Chance de ganhar em 90 dias medida em snapshots mensais do pipeline: 37–46% até 105 dias, 19% em 106–120, 6% em 121–138, **0%** depois de 138.
+- **Valor** = preço de tabela do produto (close_value/preço tem mediana 1,00).
+- **Ordem de atendimento** (`priority_rank` 1..2.089): nota → momento → valor → receita esperada (chance × preço).
+- **Explicação no card:** idade e chance, valor, contexto do vendedor no produto (mostrado, sem peso) e alerta de conta faltando. São textos de regra fixa, não IA.
+- Atributos (vendedor, produto, conta, setor) **não** entram no score, porque não preveem nada; aparecem como contexto.
 
 ### Resultados / Findings
-_A preencher._
+- **App funcionando** (`solution/`): Início com KPIs e lista por nota, Pipeline kanban com arrastar, modais de ganho/perda, edição com histórico, filtros e nota recalculada na hora; Painel do time para manager e diretoria; página "Como o score funciona". "Ver como…" simula vendedor (só os próprios deals), manager (só o time) e diretoria (tudo, só leitura). Prints em `process-log/screenshots/08-mvp/` e `09-revisao/`.
+- **Backtest** (top 20% do pipeline em cada snapshot, prevendo ganhos em 90 dias): o modelo captura 61–64% da receita, contra 47–49% ordenando só por valor e 48–61% numa soma ponderada 60/40. Win rate do top 20%: 35–50% contra 23–32%.
+- **Pipeline em 31/12/2017:** 2.089 abertos; A 67 · B 112 · C 865 · D 925 · E 120. 1.291 deals estão vencidos (+138 dias).
+- **Win rate de vendedor, manager, escritório e setor é ruído** (teste de permutação). A única diferença real entre pessoas é o ciclo de venda (18 a 78 dias).
+- **Contas:** as 85 já compraram e têm deal aberto; 73 nunca compraram a série GTK (o produto mais caro), o maior espaço de cross-sell.
+- **Qualidade:** 20 testes automatizados (paridade, acessos, persistência), lint e build limpos, 0 violações WCAG A/AA no axe.
 
 ### Recomendações
-_A preencher._
+1. **Toda segunda, trabalhar a nota A e depois a B**, na ordem do app. São 179 deals (A 67 + B 112), os vivos de maior valor.
+2. **Fazer um mutirão nos vencidos:** reativar os de valor alto (nota C, "Reativar") e encerrar o resto. Hoje eles inflam o pipeline sem chance de fechar.
+3. **Completar a conta** nos 68% de deals sem conta: sem ela não há histórico nem cross-sell no card.
+4. **Separar Prospecting no forecast:** 70% da receita esperada está em Prospecting do escritório Central e depende de uma premissa (veja Limitações).
+5. **Campanha de cross-sell GTK** para as 73 contas que nunca compraram a série.
+6. **Registrar atividades no CRM** (ligações, e-mails, reuniões): é o sinal que falta para um modelo melhor que a idade.
 
 ### Limitações
-_A preencher._
+- **Premissa: Prospecting recebe 41% de chance**, a mesma de um deal novo em Engaging, porque nenhum deal fechado tem histórico de prospecção. Pode estar otimista, e pesa muito: 70% da receita esperada está em Prospecting do Central.
+- **Premissa: "hoje" é 31/12/2017** (fim do dataset), e o horizonte da chance é de 90 dias.
+- **Dataset sintético e sem atividades:** não há ligações, e-mails nem contatos, que seriam os sinais reais num CRM. Com isso, dentro do ciclo (até 105 dias) a chance é quase plana, e a ordem entre deals vivos vem do valor.
+- **Corte de 138 dias** vem do histórico deste dataset; num CRM real precisa ser recalibrado.
+- **Sem banco e sem login:** edições e movimentações ficam só no navegador de quem editou (localStorage). "Ver como…" simula perfis para a demo e não é segurança.
+- **Sinais testados e descartados** (recência, histórico de compras, sobrecarga do vendedor, sazonalidade) não melhoraram a ordem fora do tempo; aparecem só como contexto.
+- **Para escalar:** banco e API (ex.: Postgres), login com papéis reais, integração com o CRM para dados ao vivo e atividades, e recalibrar a curva de idade com os dados da empresa.
 
 ---
 
@@ -87,19 +119,33 @@ _A preencher._
 | Claude (projeto com threads paralelas + Claude Code) | Análise dos dados, backtests, modelo de scoring, construção do app e documentação |
 
 ### Workflow
-_A preencher por etapa._
+1. Li as regras do challenge e os 4 CSVs antes de abrir qualquer ferramenta (`docs/01`).
+2. Pedi à IA hipóteses de score e backtests; derrubei a hipótese de vendedor × produto com teste de permutação (`process-log/02`).
+3. Simulei 3 modelos de classificação e escolhi a matriz M1 (`docs/03`).
+4. Separei o trabalho em threads com papéis (orquestrador, Dados & Score, Design system & Cards, UI, Revisor), cada uma na sua área do repo.
+5. Portei o score para TypeScript com teste de paridade contra o Python; construí o app; revisei com Playwright e axe (`process-log/04` a `09`).
 
 ### Onde a IA errou e como corrigi
-_A preencher._
+- Tratou o spread de 47–81% de win rate em vendedor × produto como sinal; o teste de permutação mostrou que era ruído.
+- Mediu a idade com a duração dos deals fechados, que é vazamento; corrigido para snapshots mensais do pipeline.
+- "Sobrecarga do vendedor" e "fim de trimestre" pareciam sinais; eram efeito do período e sazonalidade.
+- No porte para TypeScript, 5 deals divergiram por arredondamento (o Python arredonda half-even); corrigido.
+- No app, arrastar de Prospecção para Ganho abria o modal antes de bloquear; achado e corrigido na revisão.
 
 ### O que eu adicionei que a IA sozinha não faria
-_A preencher._
+_Rascunho com as decisões do Raphael registradas no process log; ele ajusta o texto._
+- Só deals abertos recebem nota; os vencidos ficam visíveis e sinalizados, sem sumir.
+- O valor pesa forte; Prospecting também é ranqueado.
+- Sem IA generativa dentro do app: a explicação é regra fixa, auditável.
+- Escolha da matriz M1 entre 3 modelos simulados.
+- Acessos por papel (vendedor, manager, diretoria) e a organização do trabalho em vários agentes.
 
 ---
 
 ## Evidências
 
-- [ ] Screenshots das conversas com IA (`process-log/screenshots/`)
+- [x] Screenshots do app por etapa (`process-log/screenshots/`)
+- [ ] Screenshots das conversas com IA
 - [ ] Chat exports (`process-log/chat-exports/`)
 - [x] Git history
 - [x] Narrativa escrita por etapa (`process-log/`, `docs/`)
