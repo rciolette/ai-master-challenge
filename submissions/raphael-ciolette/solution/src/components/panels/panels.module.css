@@ -3,7 +3,10 @@
 .headActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .pageHead h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .pageHead p { color: var(--ds-text-muted); font-size: 14px; margin-top: 4px; max-width: 80ch; line-height: 1.5; }
-/* Grade dos KPIs: distribui por igual conforme a quantidade (até 6 numa linha em tela larga).
+/* Grade dos KPIs: distribui por igual conforme a quantidade (testado com 4 a 7 cards).
+   Tela larga: até 6 numa linha; 7 ficam 7 numa linha a partir de 1700 px, senão 4 + 3.
+   Média: 5 e 6 viram 3 colunas; 7 vira 4 + 3; abaixo de 1100 px, 7 vira 2 colunas.
+   Celular (<= 600 px): 2 colunas; com quantidade ímpar o último ocupa a linha inteira (nunca sobra 1 sozinho pela metade).
    Personalizável: a página pode definir --kpi-cols no elemento .kpis. */
 .kpis { --kpi-n: 4; display: grid; grid-template-columns: repeat(var(--kpi-cols, var(--kpi-n)), minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
 .kpis:has(> :last-child:nth-child(1)) { --kpi-n: 1; }
@@ -12,18 +15,23 @@
 .kpis:has(> :last-child:nth-child(5)) { --kpi-n: 5; }
 .kpis:has(> :last-child:nth-child(6)) { --kpi-n: 6; }
 .kpis:has(> :nth-child(7)) { --kpi-n: 4; }
+@media (min-width: 1700px) {
+  .kpis:has(> :last-child:nth-child(7)) { --kpi-n: 7; }
+}
 @media (max-width: 1459px) {
   .kpis:has(> :last-child:nth-child(5)), .kpis:has(> :last-child:nth-child(6)) { --kpi-n: 3; }
 }
 @media (max-width: 1099px) {
   .kpis:has(> :last-child:nth-child(4)), .kpis:has(> :nth-child(7)) { --kpi-n: 2; }
+  .kpis:has(> :nth-child(7)) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .kpis { --kpi-cols: 2; gap: 10px; margin-bottom: 18px; }
   .kpis:has(> :last-child:nth-child(1)) { --kpi-cols: 1; }
+  .kpis > :last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 /* cada KPI ganha um tom (ciclo de 6) na faixa lateral, para o olho separar os números */
-.kpis > :nth-child(6n + 1) { --kpi-a: #0b5cad; }
+.kpis > :nth-child(6n + 1) { --kpi-a: var(--ds-primary); } /* #0b5cad claro, #5aa9ff escuro: faixa com 3:1+ nos dois temas */
 .kpis > :nth-child(6n + 2) { --kpi-a: #0891b2; }
 .kpis > :nth-child(6n + 3) { --kpi-a: #059669; }
 .kpis > :nth-child(6n + 4) { --kpi-a: #d97706; }

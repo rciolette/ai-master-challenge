@@ -67,5 +67,16 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 
 Não testado: aparelho real (só emulação de 390 × 844 no Chrome headless).
 
+## Finalização antes da submissão (~19:46–19:55)
+
+| Hora | Pedido do Raphael | O que foi feito | Decisão e motivo | Print |
+|---|---|---|---|---|
+| ~19:46 | "Finalização antes da submissão. Antes de começar: git pull --rebase --autostash […] Feche as pendências da etapa 12, com print claro e escuro […] 1. Sidebar azul-marinho […] 2. KPIs sem quebra 5 + 1 e com faixa lateral, sem brilho […] a grade precisa funcionar com 5, 6 e 7 cards. 3. Print no celular (390 px) do acesso e do Pipeline nos dois temas. 4. Conferir contraste AA nos dois temas e atualizar docs/identidade-visual.md se algo mudar." | `git pull --rebase --autostash`: branch já em dia (o `7eabbf0` da nuvem já estava no histórico). Itens 1 e 2 já tinham entrado no commit `6066211`; conferidos de novo | — | — |
+| ~19:47 | (item 2) 7 cards | Grade revista em `panels.module.css`: 7 cards ficam 7 numa linha a partir de 1700 px, 4 + 3 até 1100 px e 2 colunas abaixo disso; no celular, com quantidade ímpar (5 ou 7), o último card ocupa a linha inteira em vez de ficar sozinho pela metade | A sessão de Revisão vai pôr um 7.º KPI ("Esperado em prospecção"). Testei sem mexer na página: nos prints, um 7.º card foi clonado no navegador (rótulo "Esperado em prospecção", valor fictício "US$ 9,8 mil"); o card não existe no código | `13-pipeline-1280-claro-7kpis.png` (4 + 3) · `13-pipeline-1536-escuro-7kpis.png` (4 + 3) · `13-pipeline-1760-claro-7kpis.png` (7 numa linha) · `13-pipeline-1024-escuro-7kpis.png` (2 colunas) · `13-celular-pipeline-escuro-7kpis.png` |
+| ~19:49 | (item 1 e 2) claro e escuro com 6 cards | Prints da sidebar navy e dos KPIs nos dois temas | — | `13-pipeline-1280-claro-6kpis.png` · `13-pipeline-1280-escuro-6kpis.png` · `13-pipeline-1536-escuro-6kpis.png` |
+| ~19:49 | (item 3) celular 390 px | Acesso e Pipeline nos dois temas | — | `13-celular-acesso-claro.png` · `13-celular-acesso-escuro.png` · `13-celular-pipeline-claro.png` · `13-celular-pipeline-escuro.png` |
+| ~19:51 | (item 4) contraste | Recalculado com a fórmula do `meta.ts`: todo texto passa no AA nos dois temas (pior caso 4,8:1, notas A e E com branco). **Achado:** a faixa do 1.º KPI (`#0b5cad`) dava 2,5:1 sobre o card escuro, abaixo do 3:1 de elemento gráfico. Corrigido para `var(--ds-primary)` (`#0b5cad` claro, `#5aa9ff` escuro) | `docs/identidade-visual.md` atualizado: tokens `--ds-side-border` e `--ds-side-accent`, tabela de contraste ampliada (foco, higiene, sidebar, tags, faixas), regra da grade e onde cada parte está aplicada | — |
+| ~19:53 | — | `npm run lint` ok, `npm test` 44/44, `npm run build` ok numa cópia (HEAD + `panels.module.css`), antes do commit e de novo depois da correção da faixa. Prints tirados do build | Não editei páginas nem README. Observação: os filtros do Pipeline em 2 colunas no celular (`pipeline.module.css`) entraram no commit `6066211`, antes desta restrição | — |
+
 ## Commit
 Ver `git log` desta etapa: "style: identidade visual Navy Executivo (tokens, fonte IBM Plex Sans)".
