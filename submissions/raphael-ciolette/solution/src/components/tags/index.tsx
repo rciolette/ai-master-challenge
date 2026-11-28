@@ -10,7 +10,7 @@ export const formatUSD = (v: number) => usd.format(v);
 export function GradeBadge({ grade, size = "md" }: { grade: Grade; size?: "sm" | "md" | "lg" }) {
   const m = GRADE_META[grade];
   return (
-    <span className={`${s.grade} ${s[size]}`} style={{ background: m.cssVar }} title={`Nota ${grade}: ${m.label}`} aria-label={`Nota ${grade}, ${m.label}`}>
+    <span className={`${s.grade} ${s[size]}`} style={{ background: m.cssVar, color: m.onVar }} title={`Nota ${grade}: ${m.label}`} aria-label={`Nota ${grade}, ${m.label}`}>
       {grade}
     </span>
   );

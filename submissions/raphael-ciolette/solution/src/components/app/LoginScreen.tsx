@@ -220,7 +220,7 @@ export function LoginScreen() {
             <ul className={s.grades}>
               {GRADE_HELP.map((g) => (
                 <li key={g.grade}>
-                  <span className={s.gradeDot} style={{ background: GRADE_META[g.grade].cssVar }} aria-hidden>
+                  <span className={s.gradeDot} style={{ background: GRADE_META[g.grade].cssVar, color: GRADE_META[g.grade].onVar }} aria-hidden>
                     {g.grade}
                   </span>
                   <span>

@@ -1,22 +1,24 @@
-.app { display: flex; min-height: 100vh; background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-font); }
+.app { min-height: 100vh; color: var(--ds-text); font-family: var(--ds-font); }
+/* Sidebar fixa: não rola com a página. */
 .side {
-  width: 236px; flex-shrink: 0; background: var(--ds-surface); border-right: 1px solid var(--ds-border);
-  display: flex; flex-direction: column; position: sticky; top: 0; height: 100vh; padding: 16px 12px; gap: 16px;
+  width: 248px; background: var(--ds-surface); border-right: 1px solid var(--ds-border);
+  display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 30; overflow-y: auto;
+  padding: 20px 14px; gap: 18px;
 }
 .brand { display: flex; gap: 10px; align-items: center; }
 .brand b { display: block; font-size: 15px; }
 .brand small { color: var(--ds-text-muted); font-size: 11px; }
-.logo { width: 34px; height: 34px; border-radius: 8px; background: var(--grade-a); color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+.logo { width: 36px; height: 36px; border-radius: 10px; background: var(--ds-primary-grad); color: var(--ds-on-primary); box-shadow: 0 6px 14px rgb(99 102 241 / 0.3); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
 .nav { display: grid; gap: 2px; }
-.navItem { display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 8px 10px; border-radius: 6px; color: var(--ds-text-2); text-decoration: none; font-size: 14px; }
+.navItem { display: flex; align-items: center; gap: 10px; min-height: 42px; padding: 8px 12px; border-radius: 10px; transition: background-color 150ms ease; color: var(--ds-text-2); text-decoration: none; font-size: 14px; }
 .navItem:hover { background: var(--ds-surface-muted); }
-.active { background: var(--ds-surface-muted); color: var(--ds-text); font-weight: 600; }
+.active { background: var(--ds-surface-muted); color: var(--ds-primary); font-weight: 600; box-shadow: inset 3px 0 0 var(--ds-primary); }
 .navItem:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 1px; }
 .navIcon { flex-shrink: 0; color: var(--ds-text-muted); }
-.active .navIcon { color: var(--ds-text); }
+.active .navIcon { color: var(--ds-primary); }
 .sideFoot { margin-top: auto; display: grid; gap: 8px; }
 .small { font-size: 11px; color: var(--ds-text-muted); text-align: center; }
-.mainWrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mainWrap { margin-left: 248px; min-width: 0; display: flex; flex-direction: column; min-height: 100vh; }
 .topbar { display: none; }
 .burger { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 8px; }
 .me { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; background: var(--ds-surface-muted); }
@@ -31,15 +33,16 @@
 .iconBtn { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ds-border); background: var(--ds-surface); color: var(--ds-text-muted); border-radius: 8px; cursor: pointer; }
 .iconBtn:hover { color: var(--ds-text); border-color: var(--ds-focus); }
 .scrim { display: none; }
-.main { padding: 20px 24px 48px; min-width: 0; }
+.main { padding: 28px 32px 56px; min-width: 0; max-width: 1600px; width: 100%; }
 
 
 @media (max-width: 820px) {
-  .side { position: fixed; z-index: 30; left: 0; transform: translateX(-100%); transition: transform 0.2s; box-shadow: var(--ds-shadow); }
+  .side { transform: translateX(-100%); transition: transform 0.2s; box-shadow: var(--ds-shadow-lg); }
+  .mainWrap { margin-left: 0; }
   .sideOpen { transform: none; }
   .scrim { display: block; position: fixed; inset: 0; z-index: 25; border: 0; background: rgb(0 0 0 / 0.4); }
   .topbar { display: flex; gap: 10px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--ds-border); background: var(--ds-surface); position: sticky; top: 0; z-index: 20; }
-  .main { padding: 16px; }
+  .main { padding: 18px 16px 40px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .side, .footBtn { transition: none; } }

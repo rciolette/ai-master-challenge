@@ -63,7 +63,7 @@ export function PageHelp({ page, grades = false, stages = false }: { page: HelpP
               <ul className={s.legend}>
                 {GRADE_HELP.map((g) => (
                   <li key={g.grade}>
-                    <span className={s.dot} style={{ background: GRADE_META[g.grade].cssVar }} aria-hidden>
+                    <span className={s.dot} style={{ background: GRADE_META[g.grade].cssVar, color: GRADE_META[g.grade].onVar }} aria-hidden>
                       {g.grade}
                     </span>
                     <span>

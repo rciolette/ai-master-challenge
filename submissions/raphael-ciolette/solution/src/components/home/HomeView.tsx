@@ -71,7 +71,7 @@ export function HomeView() {
                 key={g}
                 type="button"
                 className={`${s.stripItem} ${only === g ? s.stripOn : ""} ${only && only !== g ? s.stripOff : ""}`}
-                style={{ "--c": GRADE_META[g].cssVar, flexGrow: Math.max(sum.byGrade[g], 1) } as React.CSSProperties}
+                style={{ "--c": GRADE_META[g].cssVar, "--on-c": GRADE_META[g].onVar, flexGrow: Math.max(sum.byGrade[g], 1) } as React.CSSProperties}
                 onClick={() => setOnly(only === g ? null : g)}
                 aria-pressed={only === g}
                 title={`Nota ${g}: ${GRADE_META[g].label}`}
@@ -101,7 +101,7 @@ export function HomeView() {
             const ev = list.reduce((a, d) => a + d.expectedValue, 0);
             return (
               <section key={g} className={s.group}>
-                <button type="button" className={s.groupHead} onClick={() => toggle(g)} aria-expanded={!isCol} style={{ "--c": GRADE_META[g].cssVar } as React.CSSProperties}>
+                <button type="button" className={s.groupHead} onClick={() => toggle(g)} aria-expanded={!isCol} style={{ "--c": GRADE_META[g].cssVar, "--on-c": GRADE_META[g].onVar } as React.CSSProperties}>
                   <span className={s.groupBadge}>{g}</span>
                   <b>{GRADE_META[g].label}</b>
                   <span className={s.groupMeta}>

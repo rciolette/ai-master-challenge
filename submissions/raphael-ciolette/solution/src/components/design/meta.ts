@@ -5,12 +5,12 @@ import type { ActionTag, Grade, TimeTag, ValueTier } from "./types";
 
 export const GRADES: Grade[] = ["A", "B", "C", "D", "E"];
 
-export const GRADE_META: Record<Grade, { label: string; hex: string; cssVar: string }> = {
-  A: { label: "Quente: fechar agora", hex: "#B91C1C", cssVar: "var(--grade-a)" },
-  B: { label: "Aquecendo", hex: "#C2410C", cssVar: "var(--grade-b)" },
-  C: { label: "Morno", hex: "#A16207", cssVar: "var(--grade-c)" },
-  D: { label: "Frio", hex: "#1D4ED8", cssVar: "var(--grade-d)" },
-  E: { label: "Prospecção de baixo valor", hex: "#4B5563", cssVar: "var(--grade-e)" },
+export const GRADE_META: Record<Grade, { label: string; hex: string; cssVar: string; onVar: string }> = {
+  A: { label: "Quente: fechar agora", hex: "#DC2626", cssVar: "var(--grade-a)", onVar: "var(--on-grade)" },
+  B: { label: "Aquecendo", hex: "#C2410C", cssVar: "var(--grade-b)", onVar: "var(--on-grade)" },
+  C: { label: "Morno", hex: "#FBBF24", cssVar: "var(--grade-c)", onVar: "var(--on-grade-c)" },
+  D: { label: "Frio", hex: "#2563EB", cssVar: "var(--grade-d)", onVar: "var(--on-grade)" },
+  E: { label: "Prospecção de baixo valor", hex: "#64748B", cssVar: "var(--grade-e)", onVar: "var(--on-grade)" },
 };
 
 export const TIME_META: Record<TimeTag, { icon: string; label: string; bg: string; fg: string }> = {

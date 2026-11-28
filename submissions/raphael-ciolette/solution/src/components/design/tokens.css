@@ -2,12 +2,13 @@
    Paleta das notas escurecida para texto branco passar WCAG AA (>= 4,5:1). */
 :root {
   /* Notas A–E (círculo sólido + borda do card) */
-  --grade-a: #b91c1c;
+  --grade-a: #dc2626;
   --grade-b: #c2410c;
-  --grade-c: #a16207;
-  --grade-d: #1d4ed8;
-  --grade-e: #4b5563;
+  --grade-c: #fbbf24; /* âmbar claro: texto escuro (contraste 8,6:1) */
+  --grade-d: #2563eb;
+  --grade-e: #64748b;
   --on-grade: #ffffff;
+  --on-grade-c: #78350f;
 
   /* Tags de prazo (pílula clara; cor diferente da nota) */
   --time-em_dia-bg: #dcfce7;     --time-em_dia-fg: #166534;
@@ -18,21 +19,30 @@
   --time-ganho-bg: #dcfce7;      --time-ganho-fg: #166534;
   --time-perdido-bg: #e5e7eb;    --time-perdido-fg: #374151;
 
-  /* Superfícies e texto */
-  --ds-bg: #f8fafc;
+  /* Superfícies e texto (tema clean) */
+  --ds-bg: #f5f7fb;
+  --ds-bg-glow: radial-gradient(1200px 600px at 100% -10%, rgb(99 102 241 / 0.08), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(14 165 233 / 0.06), transparent 60%);
   --ds-surface: #ffffff;
-  --ds-surface-muted: #f1f5f9;
+  --ds-surface-muted: #f1f4f9;
+  --ds-surface-2: linear-gradient(180deg, #ffffff 0%, #fafbfe 100%);
   --ds-text: #0f172a;
   --ds-text-2: #334155;
   --ds-text-muted: #64748b;
-  --ds-border: #cbd5e1;
-  --ds-avatar-bg: #e2e8f0;
+  --ds-border: #e2e8f0;
+  --ds-border-strong: #cbd5e1;
+  --ds-avatar-bg: #e0e7ff;
   --ds-hygiene: #92400e;
-  --ds-focus: #1d4ed8;
-  --ds-shadow: 0 1px 3px rgb(15 23 42 / 0.14);
+  --ds-primary: #4f46e5;
+  --ds-primary-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --ds-on-primary: #ffffff;
+  --ds-focus: #4f46e5;
+  --ds-shadow: 0 1px 2px rgb(15 23 42 / 0.04), 0 2px 8px rgb(15 23 42 / 0.05);
+  --ds-shadow-lg: 0 2px 4px rgb(15 23 42 / 0.04), 0 12px 28px rgb(15 23 42 / 0.10);
 
-  --ds-radius-card: 8px;
-  --ds-radius-tag: 4px;
+  --ds-radius-card: 12px;
+  --ds-radius-lg: 16px;
+  --ds-radius-tag: 6px;
   --ds-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
@@ -41,15 +51,23 @@
 :root { color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ds-bg: #0b1120;
+  --ds-bg: #0a0f1c;
+  --ds-bg-glow: radial-gradient(1200px 600px at 100% -10%, rgb(99 102 241 / 0.14), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgb(14 165 233 / 0.08), transparent 60%);
   --ds-surface: #111827;
-  --ds-surface-muted: #1f2937;
+  --ds-surface-muted: #1a2233;
+  --ds-surface-2: linear-gradient(180deg, #131c2e 0%, #111827 100%);
   --ds-text: #f1f5f9;
   --ds-text-2: #cbd5e1;
   --ds-text-muted: #94a3b8;
-  --ds-border: #475569;
-  --ds-avatar-bg: #334155;
+  --ds-border: #263247;
+  --ds-border-strong: #3a4862;
+  --ds-avatar-bg: #312e81;
   --ds-hygiene: #fcd34d;
-  --ds-focus: #93c5fd;
-  --ds-shadow: 0 1px 3px rgb(0 0 0 / 0.5);
+  --ds-primary: #818cf8;
+  --ds-primary-grad: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  --ds-on-primary: #ffffff;
+  --ds-focus: #a5b4fc;
+  --ds-shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 2px 8px rgb(0 0 0 / 0.25);
+  --ds-shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 12px 28px rgb(0 0 0 / 0.45);
 }
