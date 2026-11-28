@@ -113,6 +113,17 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
   - Prints em `process-log/screenshots/08-mvp/`, `09-revisao/`, `11-revisao/` e `12-identidade/`.
 - **Backtest** (top 20% do pipeline em cada snapshot, prevendo ganhos em 90 dias): o modelo captura 61–64% da receita, contra 47–49% ordenando só por valor e 48–61% numa soma ponderada 60/40. Win rate do top 20%: 35–50% contra 23–32%.
 - **Pipeline em 31/12/2017:** 2.089 abertos; A 67 · B 112 · C 865 · D 925 · E 120. 1.291 deals estão vencidos (+138 dias).
+- **Um deal de exemplo por nota** (o primeiro da fila em cada uma, de `data/processed/leads.json`):
+
+  | Nota | Deal (posição na fila) | Momento × valor | Por que essa nota | Ação |
+  |---|---|---|---|---|
+  | A | 1LY8CAXD (nº 1) · GTK 500 · Betasoloin | 95 dias, no ciclo · US$ 26.768 (alto) | Ainda no ciclo (37% de chance em 90 dias) e o produto mais caro | Fechar |
+  | B | XSEG5T4H (nº 68) · GTX Plus Basic · Zoomit | 58 dias, no ciclo · US$ 1.096 (médio) | Mesma chance de um deal vivo (46%), valor menor que o da A | Avançar |
+  | C | 854QZNWK (nº 180) · MG Special · sem conta | 60 dias, no ciclo · US$ 55 (baixo) | Vivo (46%), mas de valor baixo; o card pede completar a conta | Nutrir |
+  | D | JKAYQ4HQ (nº 1.045) · MG Special · sem conta | 119 dias, janela fechando · US$ 55 (baixo) | Chance cai para 19% e o valor é baixo | Decidir agora |
+  | E | 5C59O9GU (nº 1.970) · MG Special · Conecom | Prospecção, sem engajamento · US$ 55 (baixo) | Sem histórico (premissa de 41%) e valor baixo | Engajar em lote |
+
+  O contexto do vendedor aparece no card sem pesar na nota (ex.: no deal E, Anna Snelling ganhou 71% dos 144 deals de MG Special).
 - **Win rate de vendedor, manager, escritório e setor é ruído** (teste de permutação). A única diferença real entre pessoas é o ciclo de venda (18 a 78 dias).
 - **Contas:** as 85 já compraram e têm deal aberto; 73 nunca compraram a série GTK (o produto mais caro), o maior espaço de cross-sell.
 - **Qualidade:** 55 testes automatizados (paridade TS × Python 2.089/2.089, acessos, persistência, etapas e filtros, ficha de fechamento, data simulada e rotina, métricas executivas, escopo de Vendas e Relatórios por perfil), lint e build limpos. Na revisão do MVP, 0 violações WCAG A/AA no axe.
