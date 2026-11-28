@@ -19,7 +19,7 @@ Responder em **português**, de forma objetiva e curta.
 
 ## Estado atual (2026-11-28)
 - MVP do app pronto em `solution/` (Início, Pipeline, Painel do time, Como funciona, `/preview`). Schema dos cards e tags definido: `solution/src/lib/types.ts` é o contrato oficial.
-- Process log até a etapa 09 (revisão). README preenchido como rascunho; falta o LinkedIn e os chat exports.
+- Process log até a etapa 09 (revisão). README preenchido como rascunho; falta revisar `process-log/decisoes-do-raphael.md` e os chat exports.
 - Deploy: Vercel, Root Directory `submissions/raphael-ciolette/solution`, Production Branch `submission/raphael-ciolette`.
 
 ## Organização multiagente

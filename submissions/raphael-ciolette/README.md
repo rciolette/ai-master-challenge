@@ -5,7 +5,7 @@
 ## Sobre mim
 
 - **Nome:** Raphael Ciolette
-- **LinkedIn:** _a preencher_
+- **LinkedIn:** [raphael-ciolette](https://www.linkedin.com/in/raphael-ciolette-3507a8260/)
 - **Challenge escolhido:** 003 — Lead Scorer (Vendas / RevOps)
 
 ---
@@ -133,12 +133,12 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - No app, arrastar de Prospecção para Ganho abria o modal antes de bloquear; achado e corrigido na revisão.
 
 ### O que eu adicionei que a IA sozinha não faria
-_Rascunho com as decisões do Raphael registradas no process log; ele ajusta o texto._
-- Só deals abertos recebem nota; os vencidos ficam visíveis e sinalizados, sem sumir.
-- O valor pesa forte; Prospecting também é ranqueado.
-- Sem IA generativa dentro do app: a explicação é regra fixa, auditável.
-- Escolha da matriz M1 entre 3 modelos simulados.
-- Acessos por papel (vendedor, manager, diretoria) e a organização do trabalho em vários agentes.
+_Rascunho; síntese completa para revisão em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
+- Analisar o desafio e os dados antes de abrir ferramenta, e registrar evidência de cada etapa.
+- Só deals abertos recebem nota; os vencidos (+138 dias) ficam visíveis e sinalizados, sem sumir.
+- O valor pesa forte, Prospecting também é ranqueado, e a premissa de 41% fica explícita.
+- Pedi 3 modelos com camadas por etapa e escolhi a matriz M1 (E só para Prospecting de baixo valor).
+- Sem IA generativa dentro do app; acessos por papel (vendedor só os próprios deals); trabalho dividido em agentes com papéis.
 
 ---
 
