@@ -1,0 +1,59 @@
+snapshots: 14285 linhas, 8 cortes; janela viva 11905 (base 0.405)
+                                       sinal  auc_todos  auc_janela_viva      ic95 cobertura
+                          idade (referência)      0.606            0.493 0.48–0.50      100%
+                          preço (referência)      0.503            0.507 0.50–0.52      100%
+             conta: nº de compras anteriores      0.453            0.473 0.46–0.49       76%
+                   conta: win rate histórico      0.498            0.490 0.48–0.50       68%
+           conta: dias desde a última compra      0.525            0.521 0.51–0.53       68%
+              conta: já comprou este produto      0.475            0.485 0.48–0.49       76%
+                conta: já comprou esta série      0.483            0.491 0.48–0.50       76%
+                 conta: outros deals abertos      0.498            0.499 0.49–0.51       76%
+        vendedor: carteira aberta (nº deals)      0.619            0.584 0.57–0.59      100%
+          vendedor: % carteira vencida >138d      0.634            0.561 0.55–0.57      100%
+              vendedor: win rate últimos 90d      0.531            0.508 0.50–0.52       90%
+                vendedor: vendas últimos 90d      0.449            0.459 0.45–0.47      100%
+vendedor: capacidade (vendas 90d / carteira)      0.540            0.518 0.51–0.53      100%
+                     vendedor: ciclo mediano      0.490            0.493 0.48–0.51       90%
+           engage no mês de fim de trimestre      0.554            0.567 0.56–0.58      100%
+
+fechados com histórico: 6406 (win rate 0.623)
+                                       sinal  auc_won_vs_lost      ic95
+                          preço (referência)            0.496 0.48–0.51
+             conta: nº de compras anteriores            0.479 0.46–0.49
+                   conta: win rate histórico            0.474 0.46–0.49
+           conta: dias desde a última compra            0.490 0.47–0.51
+              conta: já comprou este produto            0.482 0.47–0.49
+                conta: já comprou esta série            0.477 0.47–0.49
+                 conta: outros deals abertos            0.519 0.50–0.53
+        vendedor: carteira aberta (nº deals)            0.524 0.51–0.54
+          vendedor: % carteira vencida >138d            0.499 0.49–0.51
+              vendedor: win rate últimos 90d            0.488 0.47–0.50
+                vendedor: vendas últimos 90d            0.476 0.46–0.49
+vendedor: capacidade (vendas 90d / carteira)            0.482 0.47–0.49
+                     vendedor: ciclo mediano            0.533 0.52–0.55
+           engage no mês de fim de trimestre            0.527 0.52–0.54
+
+Lift janela viva — conta já comprou este produto
+                  mean  size
+acc_bought_prod             
+0.0              0.567  1872
+1.0              0.521  7223
+Lift — carteira do vendedor
+          mean  size
+ag_load             
+≤40      0.543  2260
+41–60    0.442  2493
+61–80    0.351  3174
+>80      0.347  3978
+Lift — recência da conta
+              mean  size
+acc_recency             
+≤15d         0.529  7239
+16–30d       0.500   724
+31–60d       0.522   113
+Lift — % carteira vencida
+                  mean  size
+ag_zombie_share             
+≤20%             0.421  9625
+21–40%           0.338  2259
+41–60%           0.381    21
