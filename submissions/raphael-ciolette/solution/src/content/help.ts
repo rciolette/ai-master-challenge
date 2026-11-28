@@ -29,7 +29,7 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
       "Clique no cartão para abrir a ficha completa: dados do deal, do cliente e do responsável, motivos da nota e histórico.",
       "Na ficha, “Mover para…” muda a etapa sem arrastar (teclado e celular) e “Editar” troca conta, produto e observações. Só o manager reabre um deal fechado.",
       "Use « no topo de uma coluna para minimizá-la e deixar o quadro mais limpo; clique na barra para abrir de novo.",
-      "Os filtros do topo encontram deals por nota, prazo, produto, período ou nome.",
+      "Os filtros ficam abaixo dos KPIs e mudam os números. Nota e prazo valem para os abertos; “Fechados” define o período de Ganho e Perdido; a busca acha conta, produto, vendedor ou id.",
     ],
   },
   time: {

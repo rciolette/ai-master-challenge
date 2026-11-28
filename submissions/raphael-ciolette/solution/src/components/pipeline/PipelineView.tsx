@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { GRADE_META, TIME_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
-import { GRADE_LIST, OFFICES, daysBetween, fmtInt, fmtPct, fmtUSD, fmtUSDk } from "@/components/panels/metrics";
+import { GRADE_LIST, OFFICES, fmtInt, fmtPct, fmtUSD, fmtUSDk } from "@/components/panels/metrics";
 import { Kpi, PageHeader } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
@@ -10,6 +10,7 @@ import { Icon } from "@/components/app/icons";
 import { TODAY, canEdit, canReopen, seed, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
 import { DealModal } from "./DealModal";
 import { PipelineCard } from "./PipelineCard";
+import { EMPTY_FILTERS, filterDeals, toColumns, type Filters } from "./filters";
 import { MoveDialog, type PendingMove } from "./MoveDialog";
 import s from "./pipeline.module.css";
 
@@ -23,21 +24,9 @@ const TIME_OPEN: TimeTag[] = ["em_dia", "atencao", "janela", "vencido", "prospec
 const PAGE = 40;
 const COLLAPSE_KEY = "lead-scorer:pipeline-collapsed:v1";
 
-interface Filters {
-  office: string;
-  manager: string;
-  agent: string;
-  grade: string;
-  product: string;
-  time: string;
-  q: string;
-  closedDays: number; // 0 = todos
-}
-const EMPTY: Filters = { office: "", manager: "", agent: "", grade: "", product: "", time: "", q: "", closedDays: 90 };
-
 export function PipelineView() {
   const { user, deals, repo } = useApp();
-  const [f, setF] = useState<Filters>(EMPTY);
+  const [f, setF] = useState<Filters>(EMPTY_FILTERS);
   const [limit, setLimit] = useState<Record<string, number>>({});
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<Stage | null>(null);
@@ -68,7 +57,7 @@ export function PipelineView() {
   // Trocar de perfil zera filtros (um vendedor do time anterior deixaria o board vazio).
   const userId = user?.id;
   useEffect(() => {
-    setF(EMPTY);
+    setF(EMPTY_FILTERS);
     setLimit({});
     setEditing(null);
     setPending(null);
@@ -88,32 +77,8 @@ export function PipelineView() {
   const managers = [...new Set(team.filter((t) => !f.office || t.office === f.office).map((t) => t.manager))].sort();
   const agents = team.filter((t) => (!f.office || t.office === f.office) && (!f.manager || t.manager === f.manager)).map((t) => t.agent).sort();
 
-  const filtered = useMemo(() => {
-    const q = f.q.trim().toLowerCase();
-    return deals.filter(
-      (d) =>
-        (!f.office || d.office === f.office) &&
-        (!f.manager || d.manager === f.manager) &&
-        (!f.agent || d.agent === f.agent) &&
-        (!f.grade || d.grade === f.grade) &&
-        (!f.product || d.product === f.product) &&
-        (!f.time || d.timeTag === f.time) &&
-        (!q || d.id.toLowerCase().includes(q) || (d.account ?? "").toLowerCase().includes(q)),
-    );
-  }, [deals, f]);
-
-  const columns = useMemo(() => {
-    const out = new Map<Stage, DealView[]>(STAGES.map((st) => [st.id, []]));
-    for (const d of filtered) {
-      if ((d.stage === "Won" || d.stage === "Lost") && f.closedDays && d.closeDate && daysBetween(d.closeDate, TODAY) > f.closedDays) continue;
-      out.get(d.stage)!.push(d);
-    }
-    for (const [st, list] of out) {
-      if (st === "Won" || st === "Lost") list.sort((a, b) => (b.closeDate ?? "").localeCompare(a.closeDate ?? ""));
-      else list.sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
-    }
-    return out;
-  }, [filtered, f.closedDays]);
+  const filtered = useMemo(() => filterDeals(deals, f), [deals, f]);
+  const columns = useMemo(() => toColumns(filtered, f.closedDays, TODAY), [filtered, f.closedDays]);
 
   const kpi = useMemo(() => {
     const open = [...columns.get("Prospecting")!, ...columns.get("Engaging")!];
@@ -142,7 +107,7 @@ export function PipelineView() {
   const teamFilters = showsTeamFilters(user);
   const set = (k: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) =>
     setF({ ...f, [k]: k === "closedDays" ? Number(e.target.value) : e.target.value, ...(k === "office" ? { manager: "", agent: "" } : k === "manager" ? { agent: "" } : {}) });
-  const activeFilters = (Object.keys(EMPTY) as (keyof Filters)[]).filter((k) => k !== "closedDays" && f[k]).length;
+  const activeFilters = (Object.keys(EMPTY_FILTERS) as (keyof Filters)[]).filter((k) => k !== "closedDays" && f[k]).length;
 
   const flash = (ok: boolean, text: string) => {
     setToast({ ok, text });
@@ -213,10 +178,10 @@ export function PipelineView() {
         </label>
         <label className={`${s.field} ${s.search}`}>
           <span>Busca</span>
-          <input value={f.q} onChange={set("q")} placeholder="Empresa ou id" />
+          <input value={f.q} onChange={set("q")} placeholder="Conta, produto, vendedor ou id" />
         </label>
         {activeFilters > 0 && (
-          <button type="button" className={s.clear} onClick={() => setF({ ...EMPTY, closedDays: f.closedDays })}>
+          <button type="button" className={s.clear} onClick={() => setF({ ...EMPTY_FILTERS, closedDays: f.closedDays })}>
             Limpar filtros ({activeFilters})
           </button>
         )}
