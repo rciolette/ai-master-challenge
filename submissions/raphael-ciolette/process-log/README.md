@@ -13,6 +13,7 @@ Evidências de como a IA foi usada, por etapa.
 | 07 — Perfil de clientes, time e sinais | [07-perfil-clientes-time-e-sinais.md](07-perfil-clientes-time-e-sinais.md) |
 | 08 — MVP do app e preparo da Vercel | [08-mvp-app.md](08-mvp-app.md) |
 | 09 — Revisão do MVP (agente Revisor) | [09-revisao-mvp.md](09-revisao-mvp.md) |
+| 10 — Deploy na Vercel | [10-deploy-vercel.md](10-deploy-vercel.md) |
 | Síntese — O que eu adicionei (decisões do Raphael) | [decisoes-do-raphael.md](decisoes-do-raphael.md) |
 
-Pastas: `screenshots/` (prints das conversas), `chat-exports/` (exports).
+Pastas: `screenshots/` (prints do app e das saídas de análise, por etapa), `outputs/` (saídas completas dos scripts), `chat-exports/` (exports das conversas com a IA).

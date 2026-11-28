@@ -35,7 +35,9 @@ submissions/raphael-ciolette/
 
 ## Setup
 
-Pré-requisitos: Python 3.10+ com `pandas` e `numpy`; Node.js 20+.
+**App no ar (sem instalar nada):** https://ai-master-challenge-ten.vercel.app
+
+Pré-requisitos para rodar local: Node.js 20+; Python 3.10+ com `pandas` e `numpy` só se for regerar o scoring.
 
 ```bash
 # 1. Gerar os dados de scoring (opcional: os JSON já estão versionados)
@@ -44,8 +46,13 @@ python3 score.py            # lê ../data/raw, grava ../data/processed/leads.jso
 
 # 2. Rodar o app
 cd ../solution
-npm install
+npm ci                      # instala exatamente as versões do package-lock.json
 npm run dev                 # copia os JSON para src/data e abre http://localhost:3000
+
+# 3. Conferir (opcional)
+npm run lint
+npm test                    # vitest: inclui a paridade TS × Python (2.089/2.089)
+npm run build               # build de produção, igual ao da Vercel
 ```
 
 Deploy na Vercel (preview):
