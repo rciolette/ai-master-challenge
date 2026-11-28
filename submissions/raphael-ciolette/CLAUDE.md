@@ -34,3 +34,11 @@ Cada papel trabalha na sua thread e só mexe na sua área:
 - Commits pequenos e descritivos em português. Não reescrever histórico.
 - Antes de commitar código do app: `npm run lint` e `npm run build` em `solution/`.
 - Mudou o scoring? Rode `python3 scoring/score.py` (de dentro de `scoring/`) e versione o JSON gerado.
+
+## Camada de dados (agente Dados & Score) — caminhos combinados
+- Seed: `scoring/build_seed.py` → `data/processed/{deals,team,products,accounts}.json`; `score.py` também gera `data/processed/scoring-config.json`. `npm run data` copia para `solution/src/data/`.
+- Contrato de tipos: `solution/src/lib/types.ts` (oficial, não é mais placeholder). Mudança de tipo passa pelo orquestrador.
+- UI importa só de `@/lib` (`solution/src/lib/index.ts`): `seed`, `TODAY`, `buildViews`, `buildPersonas`, permissões (`scopeDeals`, `canEdit`, `canEditField`, `canReopen`…), `LocalRepository`, `LOST_REASONS`.
+- Áreas: `src/lib/scoring`, `src/lib/data`, `src/lib/auth` = Dados & Score. `src/components`, `src/app` = UI.
+- Testes: `npm test` em `solution/` (vitest, `solution/tests/`). Paridade TS × `leads.json` tem que ficar 2.089/2.089.
+- Acessos (substitui a linha antiga em "Decisões"): vendedor vê só os próprios deals; manager só o seu time; diretoria tudo, só leitura.
