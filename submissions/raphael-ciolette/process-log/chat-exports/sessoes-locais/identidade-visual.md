@@ -115,10 +115,67 @@
 
 **O que fiz:** `git pull --rebase` sem conflito (a branch já estava em dia). Escrevi este arquivo. O commit tem só ele.
 
-## Pendências deixadas para depois da outra sessão
-1. Sidebar azul-marinho: `components/app/shell.module.css` usar `--ds-side-*`.
-2. KPI com faixa lateral e sem brilho, grade sem quebra 5 + 1 e valor longo ("US$ 23,6 mil") sem encostar na borda: `components/panels/panels.module.css`.
-3. Não testado no celular.
+## 9. Pendências e celular (~19:10)
+**Literal:**
+> Pendências para depois da outra sessão: sidebar azul-marinho (shell.module.css), KPIs sem a quebra 5 + 1 e sem valor encostando na borda (panels.module.css), e teste no celular.
+>
+> Comere a fazer essa revisao e ajustar para mobile tambem
+
+**O que fiz:**
+- **Antes:** prints de antes no desktop e no celular.
+- **Sidebar navy:** tokens redefinidos só dentro da `.side`, mais `--ds-side-border` e `--ds-side-accent`.
+- **KPIs:** grade por quantidade de cards (6, 3 × 2, 2 no celular, personalizável por `--kpi-cols`), com faixa lateral, sem brilho, e valor por container query.
+- **Celular:** ajustes no `panels.module.css` e no `shell.module.css`, e filtros do Pipeline em 2 colunas (`pipeline.module.css`).
+- **Build:** o primeiro build da cópia falhou porque levei junto arquivos que a outra sessão estava editando naquele momento. Refiz só com os meus arquivos e passou.
+
+**Decisão e motivo:** redefinir os tokens no escopo da sidebar evita editar o seletor de tema, os botões e o `AppShell.tsx`, que são de outras áreas.
+
+**Commit:** `6066211`.
+
+**Prints:** `11-antes-*` (6) e `12-depois-*` (9).
+
+## 10. Finalização antes da submissão (~19:46)
+**Literal:**
+> Finalização antes da submissão. Antes de começar: git pull --rebase --autostash (a nuvem fez commits de docs até 7eabbf0, e a sessão de Revisão vai mexer em páginas e KPIs de conteúdo).
+>
+> Feche as pendências da etapa 12, com print claro e escuro, registro no 12-identidade-visual.md e commit:
+> 1. Sidebar azul-marinho: components/app/shell.module.css usando os tokens --ds-side-*.
+> 2. KPIs sem quebra 5 + 1 e com faixa lateral, sem brilho: components/panels/panels.module.css (.kpis). Valor não pode encostar na borda. Cuidado: a sessão de Revisão vai adicionar 1 KPI ("Esperado em prospecção"), então a grade precisa funcionar com 5, 6 e 7 cards.
+> 3. Print no celular (390 px) do acesso e do Pipeline nos dois temas.
+> 4. Conferir contraste AA nos dois temas e atualizar docs/identidade-visual.md se algo mudar.
+> Rodar lint, npm test e build antes de cada commit. Não edite páginas (components/home, pipeline, reports, team) nem README.
+> No fim, me diga os commits e as ferramentas/skills que você usou nesta sessão.
+
+**O que fiz:**
+- **Pull:** a branch já estava em dia.
+- **7 cards:** 7 numa linha a partir de 1700 px, 4 + 3 abaixo disso e 2 colunas abaixo de 1100 px. No celular, com 5 ou 7 cards, o último ocupa a linha inteira. Testei com um 7.º card clonado no navegador; ele não existe no código.
+- **Contraste:** todo texto passa no AA. A faixa do 1.º KPI dava 2,5:1 no escuro e passou a usar `var(--ds-primary)`.
+- **Doc de identidade:** atualizado com os tokens da sidebar, a tabela de contraste ampliada e a regra da grade.
+
+**Decisão e motivo:** os filtros do Pipeline no celular tinham entrado antes da restrição de não editar páginas, e ficaram como estavam.
+
+**Commit:** `0099339`.
+
+**Prints:** `13-*` (12: claro, escuro, 6 e 7 KPIs, celular).
+
+## 11. Salvar no projeto e na documentação (19:56)
+**Literal:**
+> salve no projeto e na documentaçao corretamente
+
+**O que fiz:**
+- No log da etapa 12: lista de arquivos completa, tabela de commits com hora, seção de ferramentas e skills, e pendências zeradas.
+- No doc de identidade: o commit `0099339` na seção "Onde está aplicado".
+- Neste resumo: os itens 9 a 11 e as ferramentas.
+- Os índices (`process-log/README.md` e `docs/00-INDICE.md`) e o README da raiz já citavam a etapa 12 e a identidade visual, então não mexi neles.
+
+## Commits da sessão
+`f5770c9` · `3833d06` · `28a52f7` · `c52d35e` · `6066211` · `0099339` · e o commit deste registro final.
+
+## Ferramentas e skills
+Skill UI/UX Pro Max (`search.py`); Claude Code (terminal, arquivos, navegador embutido, envio de arquivos); Chrome headless por script Node (prints); script Node de contraste WCAG; `next/font`, ESLint, Vitest e `next build` numa cópia limpa; Git com `pull --rebase --autostash`. Detalhes em [`../../12-identidade-visual.md`](../../12-identidade-visual.md).
+
+## Pendências
+Nenhuma da etapa 12. Não testado: aparelho celular real (só emulação 390 × 844) e o 7.º KPI real da sessão de Revisão (`d6c8af3`).
 
 ## Imagens enviadas pelo Raphael que não estão salvas no repositório
 - **Imagem dos KPIs em 5 + 1 (item 2, ~18:07):** não existe como arquivo próprio no repositório. Ela chegou só pelo chat, sem arquivo em disco. Aparece reduzida dentro do print `09-enviada-raphael-kpis-5mais1-no-chat-e-sessoes-paralelas.webp`, e o caso foi reproduzido no print `08-…`. Se quiser a imagem em tamanho original, ela precisa ser salva manualmente em `process-log/screenshots/12-identidade/`.

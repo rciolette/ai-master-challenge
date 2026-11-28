@@ -74,4 +74,4 @@ Correção embutida: no tema escuro anterior o texto branco ficava sobre `#818cf
 
 ## Onde está aplicado
 - `components/design/tokens.css` (paleta e tokens), `app/globals.css`, `app/layout.tsx` (IBM Plex Sans) — commit `f5770c9`.
-- `components/app/shell.module.css` (sidebar navy) e `components/panels/panels.module.css` (KPIs) — commits `6066211` e o da finalização da etapa 12.
+- `components/app/shell.module.css` (sidebar navy) e `components/panels/panels.module.css` (KPIs) — commits `6066211` e `0099339`.

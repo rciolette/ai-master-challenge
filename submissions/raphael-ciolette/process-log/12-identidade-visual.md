@@ -32,9 +32,12 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 - **18:20** — implementar **sem risco**: só os 3 arquivos. A sidebar azul-marinho (`shell.module.css`) e o KPI com faixa lateral e a grade de KPIs (`panels.module.css`) ficam para depois que a outra sessão terminar (ela tem mudanças não commitadas justamente em `panels.module.css` e `AppShell.tsx`).
 
 ## Arquivos
-- `solution/src/components/design/tokens.css` — paleta Navy (claro e escuro), sem brilho de fundo nem degradê, raios de 8/10/4 px, sombras curtas, `--ds-on-primary` escuro no tema escuro, tokens novos `--ds-side-*` (ainda não usados), `--ds-font` com `var(--font-plex)`.
+- `solution/src/components/design/tokens.css` — paleta Navy (claro e escuro), sem brilho de fundo nem degradê, raios de 8/10/4 px, sombras curtas, `--ds-on-primary` escuro no tema escuro, tokens `--ds-side-*` (usados pela sidebar desde `6066211`), `--ds-font` com `var(--font-plex)`.
 - `solution/src/app/globals.css` — suavização da fonte e cor de seleção.
 - `solution/src/app/layout.tsx` — IBM Plex Sans via `next/font/google` (400–700, `display: swap`, variável `--font-plex` no `<html>`).
+- `solution/src/components/app/shell.module.css` — sidebar azul-marinho (tokens redefinidos dentro de `.side`), gaveta do celular (liberado pelo Raphael às 19:10).
+- `solution/src/components/panels/panels.module.css` — grade de KPIs por quantidade (4 a 7 cards, `--kpi-cols` para personalizar), faixa lateral, valor que encolhe com o card, ajustes de celular (liberado às 19:10).
+- `solution/src/components/pipeline/pipeline.module.css` — só o bloco de celular dos filtros (2 colunas), commit `6066211`.
 - `docs/identidade-visual.md` (novo) e este log.
 
 ## Verificação
@@ -43,7 +46,7 @@ Definir a identidade visual (fonte, paleta clara e escura, cards/KPIs, efeitos) 
 - Não testado: celular.
 
 ## Pendências
-1. ~~Sidebar azul-marinho~~ e 2. ~~KPIs~~: resolvidas às 19:45 (ver seção abaixo).
+Nenhuma. Sidebar navy, KPIs, celular e contraste foram fechados às 19:45 e na finalização (~19:55), nas seções abaixo. Não testado: aparelho celular real (só emulação 390 × 844).
 
 ## Evidência (regra do Raphael, 18:28)
 
@@ -78,5 +81,21 @@ Não testado: aparelho real (só emulação de 390 × 844 no Chrome headless).
 | ~19:51 | (item 4) contraste | Recalculado com a fórmula do `meta.ts`: todo texto passa no AA nos dois temas (pior caso 4,8:1, notas A e E com branco). **Achado:** a faixa do 1.º KPI (`#0b5cad`) dava 2,5:1 sobre o card escuro, abaixo do 3:1 de elemento gráfico. Corrigido para `var(--ds-primary)` (`#0b5cad` claro, `#5aa9ff` escuro) | `docs/identidade-visual.md` atualizado: tokens `--ds-side-border` e `--ds-side-accent`, tabela de contraste ampliada (foco, higiene, sidebar, tags, faixas), regra da grade e onde cada parte está aplicada | — |
 | ~19:53 | — | `npm run lint` ok, `npm test` 44/44, `npm run build` ok numa cópia (HEAD + `panels.module.css`), antes do commit e de novo depois da correção da faixa. Prints tirados do build | Não editei páginas nem README. Observação: os filtros do Pipeline em 2 colunas no celular (`pipeline.module.css`) entraram no commit `6066211`, antes desta restrição | — |
 
-## Commit
-Ver `git log` desta etapa: "style: identidade visual Navy Executivo (tokens, fonte IBM Plex Sans)".
+## Commits
+| Commit | Hora | O quê |
+|---|---|---|
+| `f5770c9` | 18:23 | Identidade Navy Executivo: `tokens.css`, `globals.css`, `layout.tsx` (IBM Plex Sans), `docs/identidade-visual.md`, este log e prints 00–07 |
+| `3833d06` | 18:28 | Evidência: KPIs 5 + 1 reproduzido (print 08) e regra de evidência |
+| `28a52f7` | 18:40 | Imagens enviadas pelo Raphael (prints 09 e 10) |
+| `c52d35e` | 19:08 | Resumo da sessão em `chat-exports/sessoes-locais/identidade-visual.md` |
+| `6066211` | 19:45 | Sidebar azul-marinho, KPIs distribuídos por igual, ajustes de celular; prints `11-antes-*` e `12-depois-*` |
+| `0099339` | 19:54 | Grade para 5, 6 e 7 KPIs, faixa do 1.º KPI com contraste no escuro, doc de identidade revisado; prints `13-*` |
+| (este) | 19:56 | Registro final: commits, ferramentas e resumo da sessão atualizados |
+
+## Ferramentas e skills usadas nesta etapa
+- **Skill UI/UX Pro Max** (`ui-ux-pro-max`, no Claude Code): `search.py --design-system --density 8` e buscas por domínio (`style`, `color`, `typography`, `google-fonts`). Base das 3 direções; parte das sugestões foi descartada (ver "O que a IA fez").
+- **Claude Code** (app desktop, Opus 5.5): terminal, leitura e escrita de arquivos, lista de tarefas, envio de arquivos ao Raphael e o navegador embutido para ver o preview das direções.
+- **Chrome headless controlado por script Node (CDP)**: todos os prints do app, com perfil, tema e largura definidos por `localStorage` e emulação de tela (desktop e celular 390 × 844). O 7.º KPI dos prints `13-*-7kpis` foi clonado no navegador só para testar a grade.
+- **Script Node de contraste**: mesma fórmula WCAG 2.1 do `meta.ts`.
+- **Next.js / npm**: `next/font/google`; `npm run lint` (ESLint), `npm test` (Vitest) e `next build` + `next start` numa cópia limpa fora da pasta do dev (para não corromper o `.next` do `npm run dev`).
+- **Git**: `pull --rebase --autostash` (a outra sessão deixava alterações não commitadas na mesma pasta), `add -f` só dos arquivos desta etapa, `push` na branch, sem PR.
