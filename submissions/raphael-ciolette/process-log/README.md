@@ -28,12 +28,12 @@ Como cheguei ao resultado com IA, etapa por etapa.
 | 11 | Revisão final ponto a ponto (Claude Code) | [11](11-revisao-final.md) | [11-revisao](screenshots/11-revisao/) | [11-revisao](outputs/11-revisao/) | [sessão de revisão](conversas/sessoes-locais/revisao.md) |
 | 12 | Identidade visual e tema (Claude Code) | [12](12-identidade-visual.md) | [12-identidade](screenshots/12-identidade/) | — | [sessão de identidade](conversas/sessoes-locais/identidade-visual.md) |
 | 13 | Conferência geral antes da submissão | [13](13-conferencia-geral.md) | — | — | [thread 11](conversas/threads/11-conferir-projeto-antes-da-submissao.md) |
-| 13b | Pré-PR: comparação com as PRs aprovadas | [13-pre-pr](13-pre-pr.md) | [13-pre-pr](screenshots/13-pre-pr/) | — | — |
+| 13b | Pré-PR: comparação com as PRs aprovadas | [13-pre-pr](13-pre-pr.md) | [13-pre-pr](screenshots/13-pre-pr/) e [print 24](conversas/orquestrador/prints/24_2040_pre-pr-veredito-enviar.png) | — | — |
 
 ## Como navegar
 - **O número é a etapa.** O mesmo número aparece no registro (`NN-*.md`), em `screenshots/NN-*/` e em `outputs/NN-*/`.
 - **`conversas/`** guarda as conversas com a IA:
-  - [`orquestrador/`](conversas/orquestrador/): a [linha do tempo](conversas/orquestrador/00-linha-do-tempo-orquestracao.md), a narrativa, o [export do chat do projeto](conversas/orquestrador/02-export-chat-projeto.md) e os [prints das conversas](conversas/orquestrador/prints/) (01 a 23, nome `NN_HHMM_descricao`).
+  - [`orquestrador/`](conversas/orquestrador/): a [linha do tempo](conversas/orquestrador/00-linha-do-tempo-orquestracao.md), a narrativa, o [export do chat do projeto](conversas/orquestrador/02-export-chat-projeto.md) e os [prints das conversas](conversas/orquestrador/prints/) (01 a 24, nome `NN_HHMM_descricao`).
   - [`threads/`](conversas/threads/): uma transcrição por thread de agente no projeto em nuvem.
   - [`sessoes-locais/`](conversas/sessoes-locais/): um resumo por sessão do Claude Code no meu computador.
 - Nas transcrições e nos logs, as minhas mensagens são literais e as respostas da IA estão resumidas.

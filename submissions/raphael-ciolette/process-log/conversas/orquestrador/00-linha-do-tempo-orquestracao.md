@@ -58,3 +58,4 @@ Registro do chat do orquestrador (Claude, no projeto "Ai Master - 003"), que coo
 ## Prints dos prompts do Raphael (22+)
 - 22 (19:09): os prompts iniciais que abriram as sessões locais de Revisão (etapa 11) e Identidade visual (etapa 12), lado a lado
 - 23 (19:19): quatro painéis: o orquestrador, a thread de conferência, as sessões de Revisão e Identidade visual fechando a evidência (resumos em `sessoes-locais/`) e uma sessão nova, "Lead Scorer v1 resumo", lendo os históricos da v1 de quinta-feira
+- 24 (20:40): a sessão local de pré-PR com o veredito ENVIAR, depois dos exemplos por nota e do ajuste "dataset fictício" nas Limitações (commit `3fb0352`)
