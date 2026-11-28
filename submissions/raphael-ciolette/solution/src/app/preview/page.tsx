@@ -1,9 +1,9 @@
 // Página de preview do design system: tokens, tags e o card do deal
-// com dados reais de src/data/leads.json (gerado por scoring/score.py).
+// com dados reais: seed do app → regra M1 em TS (src/lib) → DealView.
 import type { Metadata } from "next";
-import leadsFile from "@/data/leads.json";
 import { DealCard } from "@/components/card/DealCard";
-import { fromLead, type LeadJson } from "@/components/card/from-lead";
+import { seed } from "@/lib/data/seed";
+import { buildViews } from "@/lib/scoring/view";
 import { ACTION_META, GRADES, GRADE_META, TIME_META, contrast } from "@/components/design/meta";
 import type { ActionTag as ActionKey, CardDeal, TimeTag as TimeKey } from "@/components/design/types";
 import { ActionTag, GradeBadge, HygieneTag, TimeTag } from "@/components/tags";
@@ -11,7 +11,18 @@ import s from "./preview.module.css";
 
 export const metadata: Metadata = { title: "Design system · Lead Scorer" };
 
-const deals: CardDeal[] = (leadsFile.leads as LeadJson[]).map(fromLead).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0));
+// Só os abertos (rank != null), em ordem de prioridade. Serializa para o cliente só os campos do card.
+const toCard = (v: CardDeal): CardDeal => ({
+  id: v.id, cardName: v.cardName, account: v.account, agent: v.agent, manager: v.manager, office: v.office,
+  product: v.product, sector: v.sector, stage: v.stage, listPrice: v.listPrice, ageDays: v.ageDays,
+  chance: v.chance, expectedValue: v.expectedValue, momento: v.momento, valueTier: v.valueTier,
+  grade: v.grade, rank: v.rank, timeTag: v.timeTag, timeText: v.timeText, actionTag: v.actionTag,
+  hygiene: v.hygiene, reasons: v.reasons,
+});
+const all = buildViews(seed.deals, seed);
+const deals: CardDeal[] = all.filter((d) => d.rank !== null).sort((a, b) => a.rank! - b.rank!).map(toCard);
+const wonSample = all.find((d) => d.stage === "Won");
+const lostSample = all.find((d) => d.stage === "Lost");
 
 // 1 deal real (o de melhor prioridade) para cada combinação prazo × ação.
 const samples: CardDeal[] = [];
@@ -37,15 +48,9 @@ const byAction = count((d) => d.actionTag);
 const semConta = deals.filter((d) => d.hygiene.semConta).length;
 const nf = new Intl.NumberFormat("pt-BR");
 
-const TIME_EXAMPLE: Record<TimeKey, string> = {
-  em_dia: "Em dia · 57d",
-  atencao: "Atenção · janela em 11d",
-  janela: "Janela · faltam 18d",
-  vencido: "Vencido · +239d",
-  prospeccao: "Prospecção · sem data",
-  ganho: "Ganho em 12/out · ciclo 48d",
-  perdido: "Perdido em 03/set",
-};
+// Texto real do primeiro deal de cada tag (inclui fechados).
+const TIME_EXAMPLE = {} as Record<TimeKey, string>;
+for (const d of all) if (!TIME_EXAMPLE[d.timeTag]) TIME_EXAMPLE[d.timeTag] = d.timeText;
 
 export default function PreviewPage() {
   const expandedSamples = [samples[0], samples.find((d) => d.timeTag === "vencido")!, samples.find((d) => d.grade === "E")!];
@@ -54,7 +59,7 @@ export default function PreviewPage() {
       <header className={s.header}>
         <h1>Design system · cards do Lead Scorer</h1>
         <p>
-          {nf.format(deals.length)} deals abertos reais (leads.json). Clique em um card para expandir. Hoje do app = 2017-12-31.
+          {nf.format(deals.length)} deals abertos reais, nota calculada no app pela regra M1 (src/lib). Clique em um card para expandir. Hoje do app = 2017-12-31.
         </p>
       </header>
 
@@ -119,6 +124,17 @@ export default function PreviewPage() {
           ))}
         </div>
       </section>
+
+      {wonSample && lostSample && (
+        <section className={s.section}>
+          <h2>Card de deal fechado</h2>
+          <p className={s.note}>Ganho e perdido não têm nota nem ação: só a tag de prazo com a data de fechamento.</p>
+          <div className={s.grid}>
+            <DealCard deal={toCard(wonSample)} showOffice />
+            <DealCard deal={toCard(lostSample)} showOffice />
+          </div>
+        </section>
+      )}
 
       <section className={s.section}>
         <h2>Card expandido</h2>

@@ -13,11 +13,10 @@ Spec seguida: `docs/app-spec/04-tags-dos-cards.md` (paleta, tags, nome do deal) 
 |---|---|
 | `solution/src/components/design/tokens.css` | Variáveis CSS: notas A–E, 7 tags de prazo, superfícies/texto, modo escuro |
 | `solution/src/components/design/meta.ts` | Rótulos, ícones, regras das ações, faixas de valor e função de contraste WCAG (mesma fórmula do `tags.py`) |
-| `solution/src/components/design/types.ts` | **Tipo provisório** `CardDeal` (subconjunto do `DealView` da spec) |
+| `solution/src/components/design/types.ts` | `CardDeal` = `Pick<DealView>` dos tipos oficiais de `src/lib/types.ts` |
 | `solution/src/components/tags/` | `GradeBadge`, `TimeTag`, `ActionTag`, `ValueTag`, `HygieneTag`, `AgentChip` |
 | `solution/src/components/card/DealCard.tsx` | Card compacto ↔ expandido (botão com `aria-expanded`, controlado ou não) |
-| `solution/src/components/card/from-lead.ts` | **Adaptador provisório** leads.json → `CardDeal` (replica as regras do `tags.py`) |
-| `solution/src/app/preview/` | Página `/preview`: paleta com contraste, tags com contagens, 11 cards reais (1 por combinação prazo × ação) e 3 expandidos |
+| `solution/src/app/preview/` | Página `/preview`: seed → `buildViews` (regra M1 em TS) → paleta com contraste, tags com contagens, 11 cards reais (1 por combinação prazo × ação), 2 fechados e 3 expandidos |
 
 Prints: [`screenshots/05-preview-cards.png`](screenshots/05-preview-cards.png) (claro) e [`05-preview-cards-dark.png`](screenshots/05-preview-cards-dark.png) (escuro).
 
@@ -34,10 +33,13 @@ Prints: [`screenshots/05-preview-cards.png`](screenshots/05-preview-cards.png) (
 
 ## Testes executados
 - `npm run lint` e `npm run build`: OK (rota `/preview` estática).
-- Playwright: 14 cards renderizados (11 + 3), clique abre/fecha (`aria-expanded`), sem rolagem horizontal em 390px, modo claro e escuro.
+- Playwright: 16 cards renderizados (11 + 2 fechados + 3), clique abre/fecha (`aria-expanded`), sem rolagem horizontal em 390px, modo claro e escuro.
 - Contagens da página batem com a spec: A 67 · B 112 · C 865 · D 925 · E 120; vencido 1.291; sem conta 1.425; 11 combinações prazo × ação.
 - Contraste: todas as notas ≥ 4,9 com texto branco; todas as tags de prazo ≥ 6,4.
 
-## Pendente para outros agentes
-- Trocar `design/types.ts` e `card/from-lead.ts` pelos tipos e pelo `DealView` de `src/lib` quando a lib de dados sair.
-- Kanban e perfis de acesso usam `<DealCard deal showOffice />` direto.
+## Integração com o agente de dados
+- Comecei com um tipo provisório e um adaptador local (`from-lead.ts`, lendo o `leads.json`), porque a lib ainda não existia.
+- No `pull --rebase` antes do push chegou o porte da M1 (`src/lib`). Troquei para os tipos oficiais e para `buildViews(seed)`, apaguei o adaptador. Lint, build e os 6 testes de paridade passam; a página mostra as mesmas contagens.
+
+## Para os próximos agentes
+- Kanban e perfis de acesso usam `<DealCard deal={view} showOffice />` direto com o `DealView`.
