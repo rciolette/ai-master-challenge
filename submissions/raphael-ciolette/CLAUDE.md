@@ -25,6 +25,11 @@ Responder em **português**, de forma objetiva e curta.
 - Process log com as etapas 01 a 12 e `chat-exports/`. Testes: 39 (`npm test`).
 - Decisão (Raphael, 18:47): Prospecting mantém **41% como premissa** e é mostrado separado do esperado em negociação.
 
+## A v1 (primeira tentativa, descartada)
+- Os fatos estão em `process-log/chat-exports/sessoes-locais/v1-resumo.md`. Use os números de lá e não refaça as contas.
+- Em uma frase: a v1 (26 e 27/11) tinha mais estrutura (6 agentes, banco, demo) e o score dela perdeu para a IA sozinha (AUC 0,622 contra 0,672). Por isso refiz mais simples.
+- Ao citar a v1 no `README.md` ou no `process-log/00-contexto-v1-e-ferramentas.md`, seja curto e honesto e coloque o link para o resumo. As marcas `[RAPHAEL: ...]` são dele.
+
 ## Antes da PR (regra do Raphael)
 - O Raphael reescreve, com as palavras dele e por último, o "O que eu adicionei" do README e o `process-log/decisoes-do-raphael.md`. Agentes não finalizam esse texto, só sugerem.
 - A PR só abre com pedido explícito, depois de: data da submissão preenchida, ferramentas das sessões finais conferidas na tabela e chat-exports trazidos.
