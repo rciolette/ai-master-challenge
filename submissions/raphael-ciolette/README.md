@@ -165,6 +165,8 @@ Na quinta-feira (26/11) fiz uma v1 bem mais complexa em 7 sessões locais do Cla
 
 Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md) e no [resumo da v1](process-log/chat-exports/sessoes-locais/v1-resumo.md).
 
+Cada agente, a função dele e a sessão em que trabalhou estão em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md), seção 5.
+
 ### Workflow
 1. Li as regras do challenge e os 4 CSVs antes de abrir qualquer ferramenta (`docs/01`).
 2. Pedi à IA hipóteses de score e backtests; derrubei a hipótese de vendedor × produto com teste de permutação (`process-log/02`).
