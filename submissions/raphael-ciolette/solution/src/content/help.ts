@@ -1,7 +1,7 @@
 // Textos de ajuda do app: o que cada página e cada etapa faz. Mudou uma funcionalidade? Ajuste aqui.
 import type { Role } from "@/lib";
 
-export type HelpPage = "inicio" | "pipeline" | "vendas" | "relatorios" | "time" | "como";
+export type HelpPage = "inicio" | "pipeline" | "vendas" | "relatorios" | "time" | "como" | "config";
 
 export interface PageHelpText {
   /** uma linha, sempre visível */
@@ -61,6 +61,16 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
       "Na tabela, clique no cabeçalho de uma coluna para ordenar. A diretoria filtra por região no topo.",
     ],
   },
+  config: {
+    summary: "Data do app, rotina diária e seus alertas personalizados.",
+    steps: [
+      "Data do app: o dataset para em 31/12/2017. “Avançar 1 dia” ou “7 dias” anda no calendário a partir daí; a idade dos deals aumenta e nota, ação e ordem são recalculadas. As datas seguem a lógica do dataset, não são reais.",
+      "Rotina diária: roda ao avançar o dia (ou em “Rodar rotina de hoje”). Atualiza as palavras de ação e aplica as regras ligadas, só nos deals que você pode editar.",
+      "Regras de movimento começam desligadas. Ligue e ajuste o prazo; cada deal movido fica no histórico como “Rotina diária”.",
+      "Alertas: escolha ação, nota, valor mínimo, produto (e vendedor, para manager e diretoria). Os ativos aparecem no Início com os deals encontrados.",
+      "A diretoria vê a data, o log e os próprios alertas, mas a rotina não move deals por ela (só leitura).",
+    ],
+  },
   como: {
     summary: "A regra da nota em uma frase: momento do deal (idade) × valor (preço do produto), sem IA dentro do app.",
     steps: [
@@ -96,4 +106,5 @@ export const PAGES_HELP: { page: string; text: string; teamOnly?: boolean }[] = 
   { page: "Relatórios", text: "KPIs, gráficos, indicadores e exportação" },
   { page: "Painel do time", text: "comparativo do time ou dos escritórios", teamOnly: true },
   { page: "Como o score funciona", text: "a regra da nota, explicada" },
+  { page: "Configurações", text: "data do app, rotina diária e alertas" },
 ];

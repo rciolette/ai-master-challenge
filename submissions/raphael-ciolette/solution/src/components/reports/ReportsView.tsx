@@ -8,7 +8,8 @@ import { ACTION_META, GRADE_META } from "@/components/design/meta";
 import { Bars, Kpi, PageHeader, Panel } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { GRADE_LIST, daysBetween, fmtDays, fmtInt, fmtPct, fmtUSDk, groupBy, isOpenDeal } from "@/components/panels/metrics";
-import { DIFFICULTIES, TODAY, type ActionTag, type DealView } from "@/lib";
+import { DIFFICULTIES, type ActionTag, type DealView } from "@/lib";
+import { useApp } from "@/components/app/AppProvider";
 import { ExportButton, ScopeFilterBar, cycleDays, downloadCsv, inPeriod, monthLabel, useScopeFilters } from "./shared";
 import s from "./reports.module.css";
 
@@ -18,13 +19,14 @@ const STAGE_PT = { Prospecting: "Prospecção", Engaging: "Em negociação", Won
 
 export function ReportsView() {
   const { user, f, set, reset, scoped, period, managers, agents } = useScopeFilters();
+  const { today } = useApp();
 
   const r = useMemo(() => {
     const open = scoped.filter(isOpenDeal);
     const closed = scoped.filter((d) => (d.stage === "Won" || d.stage === "Lost") && inPeriod(d.closeDate, period));
     const won = closed.filter((d) => d.stage === "Won");
     const lost = closed.filter((d) => d.stage === "Lost");
-    const last90 = scoped.filter((d) => d.stage === "Won" && d.closeDate && daysBetween(d.closeDate, TODAY) <= 90);
+    const last90 = scoped.filter((d) => d.stage === "Won" && d.closeDate && daysBetween(d.closeDate, today) <= 90);
     const overdue = open.filter((d) => d.momento === "vencido");
     const byProduct = [...groupBy(closed, (d) => d.product)]
       .map(([prod, ds]) => {
@@ -82,7 +84,7 @@ export function ReportsView() {
         { label: "Ganhos", value: scoped.filter((d) => d.stage === "Won").length },
       ],
     };
-  }, [scoped, period, user, f.office]);
+  }, [scoped, period, user, f.office, today]);
 
   if (!user) return null;
   const groupLabel = user.role === "director" ? (f.office ? "Manager" : "Escritório") : "Vendedor";

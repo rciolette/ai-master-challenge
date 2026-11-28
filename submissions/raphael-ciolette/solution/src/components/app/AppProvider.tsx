@@ -12,6 +12,8 @@ interface AppState {
   setUserId: (id: string | null) => void;
   /** deals visíveis para o perfil atual (já filtrados pela regra de acesso) */
   deals: DealView[];
+  /** "hoje" do app (data simulada em Configurações; padrão 2017-12-31) */
+  today: string;
 }
 
 const Ctx = createContext<AppState | null>(null);
@@ -66,7 +68,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   if (!repo) return <div style={{ padding: 32, fontFamily: "system-ui" }}>Carregando pipeline…</div>;
-  return <Ctx.Provider value={{ repo, personas, user, setUserId, deals }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ repo, personas, user, setUserId, deals, today: repo.today }}>{children}</Ctx.Provider>;
 }
 
 // contador de versão por repositório (incrementa a cada emit)

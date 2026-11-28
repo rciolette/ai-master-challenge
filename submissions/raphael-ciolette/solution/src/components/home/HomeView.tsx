@@ -6,6 +6,7 @@ import { useApp } from "@/components/app/AppProvider";
 import { GRADE_LIST, fmtInt, fmtUSD, fmtUSDk, isOpenDeal, summarize } from "@/components/panels/metrics";
 import { Kpi, PageHeader } from "@/components/panels/ui";
 import { PageHelp } from "@/components/app/PageHelp";
+import { AlertsPanel } from "@/components/settings/AlertsPanel";
 import p from "@/components/panels/panels.module.css";
 import { INSIGHTS } from "@/content/insights";
 import type { Grade } from "@/lib";
@@ -60,6 +61,7 @@ export function HomeView() {
         <Kpi label="Reativar ou encerrar" value={fmtInt(sum.vencidos)} hint={`${fmtInt(sum.vencidosAlto)} para reativar · ${fmtInt(sum.vencidos - sum.vencidosAlto)} para encerrar`} />
         <Kpi label="Sem conta" value={fmtInt(sum.semConta)} hint="completar o cadastro" />
       </div>
+      <AlertsPanel />
 
       {open.length === 0 ? (
         <p className={p.empty}>Sem deals abertos atribuídos a este perfil.</p>

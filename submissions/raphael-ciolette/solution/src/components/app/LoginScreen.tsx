@@ -2,7 +2,7 @@
 // Tela de acesso (sem sidebar): escolhe o perfil como num login, sem senha.
 // Hierarquia: escritório → manager → vendedor. A regra de acesso continua em src/lib/auth.
 import { useMemo, useState } from "react";
-import { TODAY, type Office, type Role, type User } from "@/lib";
+import { type Office, type Role, type User } from "@/lib";
 import { GRADE_HELP, PAGES_HELP, ROLE_HELP } from "@/content/help";
 import { GRADE_META } from "@/components/design/meta";
 import { useApp } from "./AppProvider";
@@ -26,7 +26,7 @@ const norm = (t: string) =>
 const plural = (n: number, one: string, many: string) => `${n.toLocaleString("pt-BR")} ${n === 1 ? one : many}`;
 
 export function LoginScreen() {
-  const { personas, repo, setUserId } = useApp();
+  const { personas, repo, setUserId, today } = useApp();
   const [tab, setTab] = useState<Role>("seller");
   const [office, setOffice] = useState<Office | "">("");
   const [query, setQuery] = useState("");
@@ -93,7 +93,7 @@ export function LoginScreen() {
           </span>
           <div className={s.brand}>
             <b>Lead Scorer</b>
-            <small>Hoje do app: {TODAY.split("-").reverse().join("/")}</small>
+            <small>Hoje do app: {today.split("-").reverse().join("/")}</small>
           </div>
           <ThemeToggle />
         </header>

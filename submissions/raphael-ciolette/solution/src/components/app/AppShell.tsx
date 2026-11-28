@@ -2,7 +2,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { TODAY } from "@/lib";
 import { AppProvider, useApp } from "./AppProvider";
 import { Icon, type IconName } from "./icons";
 import { LoginScreen } from "./LoginScreen";
@@ -16,6 +15,7 @@ const NAV: { href: string; label: string; icon: IconName; teamOnly?: boolean }[]
   { href: "/relatorios", label: "Relatórios", icon: "chart" },
   { href: "/time", label: "Painel do time", icon: "users", teamOnly: true },
   { href: "/como-funciona", label: "Como o score funciona", icon: "help" },
+  { href: "/configuracoes", label: "Configurações", icon: "settings" },
 ];
 
 const ROLE_PT = { seller: "Vendedor", manager: "Manager", director: "Diretoria" } as const;
@@ -29,7 +29,7 @@ const initials = (name: string) =>
     .toUpperCase();
 
 function Shell({ children }: { children: React.ReactNode }) {
-  const { user, repo, setUserId } = useApp();
+  const { user, repo, setUserId, today } = useApp();
   const path = usePathname();
   const [menu, setMenu] = useState(false);
   const isPreview = path.startsWith("/preview");
@@ -46,7 +46,7 @@ function Shell({ children }: { children: React.ReactNode }) {
           </span>
           <div>
             <b>Lead Scorer</b>
-            <small>Hoje do app: {TODAY.split("-").reverse().join("/")}</small>
+            <small>Hoje do app: {today.split("-").reverse().join("/")}</small>
           </div>
         </div>
         <nav className={s.nav} aria-label="Páginas" onClick={() => setMenu(false)}>

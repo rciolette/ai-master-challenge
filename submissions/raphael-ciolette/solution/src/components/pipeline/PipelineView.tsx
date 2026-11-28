@@ -7,7 +7,7 @@ import { Kpi, PageHeader } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
 import { Icon } from "@/components/app/icons";
-import { TODAY, canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type ActionTag, type DealView, type Stage } from "@/lib";
+import { canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type ActionTag, type DealView, type Stage } from "@/lib";
 import { DealModal } from "./DealModal";
 import { PipelineCard } from "./PipelineCard";
 import { EMPTY_FILTERS, filterDeals, toColumns, type Filters } from "./filters";
@@ -25,7 +25,7 @@ const PAGE = 40;
 const COLLAPSE_KEY = "lead-scorer:pipeline-collapsed:v1";
 
 export function PipelineView() {
-  const { user, deals, repo } = useApp();
+  const { user, deals, repo, today } = useApp();
   const [f, setF] = useState<Filters>(EMPTY_FILTERS);
   const [limit, setLimit] = useState<Record<string, number>>({});
   const [dragId, setDragId] = useState<string | null>(null);
@@ -78,7 +78,7 @@ export function PipelineView() {
   const agents = team.filter((t) => (!f.office || t.office === f.office) && (!f.manager || t.manager === f.manager)).map((t) => t.agent).sort();
 
   const filtered = useMemo(() => filterDeals(deals, f), [deals, f]);
-  const columns = useMemo(() => toColumns(filtered, f.closedDays, TODAY), [filtered, f.closedDays]);
+  const columns = useMemo(() => toColumns(filtered, f.closedDays, today), [filtered, f.closedDays, today]);
 
   const kpi = useMemo(() => {
     const open = [...columns.get("Prospecting")!, ...columns.get("Engaging")!];

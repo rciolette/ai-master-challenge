@@ -3,10 +3,15 @@
 import type { Deal, DealEvent, DealView, Seed, Stage, User } from "../types";
 import { buildViews } from "../scoring/view";
 import { canAssignTo, canEditField, canReopen, canView, canEdit, scopeDeals, type EditableField } from "../auth/permissions";
+import { ROUTINE_REASON, addDays, countActions, planRoutine, type RoutineLogEntry, type RoutineSettings } from "./routine";
 import { isReopen, planMove, type MoveInput } from "./rules";
 import type { DealRepository, EditPatch, RepoResult } from "./repository";
 
 export const STORAGE_KEY = "lead-scorer:events:v1";
+export const TODAY_KEY = "lead-scorer:today:v1";
+export const ROUTINE_LOG_KEY = "lead-scorer:routine-log:v1";
+/** autor dos movimentos automáticos no histórico */
+export const ROUTINE_USER = "rotina";
 
 type KV = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
@@ -37,16 +42,89 @@ export class LocalRepository implements DealRepository {
   private listeners = new Set<() => void>();
   private storage: KV | null;
   private now: () => string;
+  /** "hoje" simulado (Configurações). null = data do dataset (seed.config.today). */
+  private simToday: string | null = null;
+  private log: RoutineLogEntry[] = [];
 
   constructor(private seed: Seed, opts: LocalRepositoryOptions = {}) {
     this.storage = opts.storage === undefined ? defaultStorage() : opts.storage;
     this.now = opts.now ?? (() => new Date().toISOString());
     this.events = this.load();
+    this.simToday = this.loadToday();
+    this.log = this.loadLog();
     this.rebuild();
   }
 
+  /** "Hoje" do app: a data simulada, ou o fim do dataset (2017-12-31). */
   get today() {
+    return this.simToday ?? this.seed.config.today;
+  }
+
+  /** Fim do dataset: a data simulada nunca fica antes dela. */
+  get baseToday() {
     return this.seed.config.today;
+  }
+
+  get routineLog(): RoutineLogEntry[] {
+    return this.log;
+  }
+
+  /** Muda o "hoje" simulado (só para frente). Idade, chance, nota, ação e ordem são recalculadas. */
+  setToday(date: string): RepoResult | { ok: true } {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || date < this.seed.config.today) return { ok: false, error: "A data do app não pode ser antes de 31/12/2017." };
+    this.simToday = date === this.seed.config.today ? null : date;
+    try {
+      if (this.simToday) this.storage?.setItem(TODAY_KEY, this.simToday);
+      else this.storage?.removeItem(TODAY_KEY);
+    } catch {
+      /* sem storage */
+    }
+    this.rebuild();
+    this.emit();
+    return { ok: true };
+  }
+
+  /**
+   * Rotina diária: aplica as regras ligadas nos deals que o perfil pode editar e registra no log.
+   * `changed` = deals que mudaram de palavra de ação (calculado por quem avançou o dia).
+   */
+  runRoutine(user: User, settings: RoutineSettings, changed = 0): RoutineLogEntry {
+    const editable = scopeDeals(user, this.views).filter((v) => canEdit(user, v));
+    const moves = planRoutine(editable, settings);
+    let moved = 0;
+    for (const m of moves) {
+      const plan = planMove(this.rawDeal(m.id)!, "Lost", this.today, { lostReason: ROUTINE_REASON, closeNotes: m.closeNotes });
+      if (plan.ok && this.commit({ ...user, id: ROUTINE_USER }, m.id, "move", plan.patch, false).ok) moved++;
+    }
+    if (moved) {
+      this.save();
+      this.rebuild();
+    }
+    const entry: RoutineLogEntry = {
+      id: `${this.now()}-${this.log.length}`,
+      today: this.today,
+      at: this.now(),
+      by: user.id,
+      moved,
+      changed,
+      actions: countActions(scopeDeals(user, this.views).filter((v) => v.actionTag)),
+    };
+    this.log = [entry, ...this.log].slice(0, 60);
+    this.saveLog();
+    this.emit();
+    return entry;
+  }
+
+  /** Avança o "hoje" simulado e roda a rotina (um registro por dia avançado). */
+  advance(user: User, days: number, settings: RoutineSettings): RoutineLogEntry[] {
+    const out: RoutineLogEntry[] = [];
+    for (let i = 0; i < days; i++) {
+      const before = new Map(scopeDeals(user, this.views).map((v) => [v.id, v.actionTag]));
+      this.setToday(addDays(this.today, 1));
+      const changed = scopeDeals(user, this.views).filter((v) => before.has(v.id) && before.get(v.id) !== v.actionTag).length;
+      out.push(this.runRoutine(user, settings, changed));
+    }
+    return out;
   }
 
   list(user: User): DealView[] {
@@ -93,8 +171,12 @@ export class LocalRepository implements DealRepository {
 
   reset(): void {
     this.events = [];
+    this.simToday = null;
+    this.log = [];
     try {
       this.storage?.removeItem(STORAGE_KEY);
+      this.storage?.removeItem(TODAY_KEY);
+      this.storage?.removeItem(ROUTINE_LOG_KEY);
     } catch {
       /* storage indisponível: segue em memória */
     }
@@ -113,7 +195,7 @@ export class LocalRepository implements DealRepository {
     return this.deals.find((d) => d.id === id);
   }
 
-  private commit(user: User, id: string, type: DealEvent["type"], patch: Partial<Deal>): RepoResult {
+  private commit(user: User, id: string, type: DealEvent["type"], patch: Partial<Deal>, persist = true): RepoResult {
     const current = this.rawDeal(id)!;
     const at = this.now();
     const changed = (Object.keys(patch) as (keyof Deal)[]).filter((f) => current[f] !== patch[f]);
@@ -121,6 +203,7 @@ export class LocalRepository implements DealRepository {
     changed.forEach((field, i) =>
       this.events.push({ id: `${at}-${this.events.length}-${i}`, dealId: id, type, field, from: current[field] ?? null, to: patch[field] ?? null, at, by: user.id }),
     );
+    if (!persist) return { ok: true, deal: this.byId.get(id)! };
     this.save();
     this.rebuild();
     this.emit();
@@ -139,8 +222,36 @@ export class LocalRepository implements DealRepository {
       d.updatedAt = e.at;
       d.updatedBy = e.by;
     }
-    this.views = buildViews(this.deals, this.seed);
+    const seed = this.simToday ? { ...this.seed, config: { ...this.seed.config, today: this.simToday } } : this.seed;
+    this.views = buildViews(this.deals, seed);
     this.byId = new Map(this.views.map((v) => [v.id, v]));
+  }
+
+  private loadToday(): string | null {
+    try {
+      const v = this.storage?.getItem(TODAY_KEY);
+      return v && v > this.seed.config.today ? v : null;
+    } catch {
+      return null;
+    }
+  }
+
+  private loadLog(): RoutineLogEntry[] {
+    try {
+      const raw = this.storage?.getItem(ROUTINE_LOG_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  }
+
+  private saveLog() {
+    try {
+      this.storage?.setItem(ROUTINE_LOG_KEY, JSON.stringify(this.log));
+    } catch {
+      /* mantém em memória */
+    }
   }
 
   private load(): DealEvent[] {
