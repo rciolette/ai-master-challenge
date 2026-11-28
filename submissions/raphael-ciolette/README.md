@@ -158,7 +158,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 ### Nuvem e local, e a v1 que refiz
 Usei o Claude de duas formas. Parte do trabalho foi feita num projeto em nuvem do app do Claude, com um chat orquestrador e threads de agentes, explorando essa funcionalidade nova. O Claude Code no meu computador ficou para a revisão e a estrutura: construir e gerenciar o código e usar o computador nativamente. Por isso a branch tem commits da nuvem e das sessões locais.
 
-Na quinta-feira (26/11) fiz uma v1 bem mais complexa em sessões locais do Claude Code (limpeza e calibração, backend, frontend e documentação), que fechou com 284 testes, build e lint ok e nunca foi enviada. Houve várias interrupções e eu não me senti confortável com o que tinha construído, então refiz hoje. [RAPHAEL: seu raciocínio para retomar do zero, em 1 ou 2 frases]
+Na quinta-feira (26/11) fiz uma v1 bem mais complexa em 7 sessões locais do Claude Code (orquestrador e agentes de dados, backend, UI/UX, frontend e documentação), com score de 0 a 100, banco embutido e 284 testes passando. Ela nunca foi enviada: o score perdeu para a IA sozinha na mesma régua (AUC 0,622 contra 0,672) e o processo cresceu demais. Houve várias interrupções e eu não me senti confortável com o que tinha construído, então refiz hoje. [RAPHAEL: seu raciocínio para retomar do zero, em 1 ou 2 frases]
 
 Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md).
 

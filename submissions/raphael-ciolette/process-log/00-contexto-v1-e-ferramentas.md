@@ -13,27 +13,32 @@ Por isso a branch tem commits das duas origens: os da nuvem (documentação, dad
 
 ## 2. A v1 (quinta-feira, 26 a 27/11)
 
-Dois dias antes, fiz uma primeira versão bem mais complexa, em sessões locais do Claude Code:
-
-| Sessão | Foco |
-|---|---|
-| Lead Score: limpeza, cálculo e calibração | Tratamento dos dados, cálculo do score e calibração |
-| Lead Scorer backend app | Backend do app |
-| Challenge 003 Lead Scorer frontend | Frontend do app |
-| Documentação base submissão lead-scorer | Documentação da submissão |
+Dois dias antes, fiz uma primeira versão bem mais complexa, em 7 sessões locais do Claude Code (26 a 28/11): um orquestrador e agentes de Dados/Lead Score, Backend, UI/UX, Frontend e Documentação, com um Revisor+QA como subagente. Resumo completo em [`chat-exports/sessoes-locais/v1-resumo.md`](chat-exports/sessoes-locais/v1-resumo.md).
 
 A v1 fechou num commit local (`af52e9b`) com 284 testes, build e lint passando. Ela nunca foi enviada: esse commit não existe no repositório remoto (conferido em 28/11: nem `af52e9b` nem `0d63f36` estão no fork). Os experimentos ficaram anotados para uma "v2" e o histórico das sessões foi arquivado no meu computador, fora do repositório.
 
-[RAPHAEL: resumo do que a v1 tinha, em poucas linhas — o que o score fazia, o que o app mostrava]
+O que a v1 tinha:
+- **Score de 0 a 100** em 3 camadas: tempo no pipeline (50), produto e valor (30) e encaixe com o cliente ideal (20). Faixas A a D só nos abertos e etiquetas Follow-up, Reativar e Prospectar.
+- **App** em Next.js 16 com PGlite (Postgres embutido), API com escopo por perfil no servidor e um modo demo publicado na Vercel.
+- **Números:** AUC 0,622 fora da amostra, 284 testes da API e 109 do modo demo passando, 72 iterações e cerca de 33 erros da IA corrigidos.
+- **Achados que continuam valendo:** limpeza de `GTXPro` e `technolgy`, nenhum ganho acima de 138 dias, o campo "tem conta" vazando o resultado (AUC 0,754) e o perfil do cliente quase sem efeito no win rate.
 
 ## 3. Por que refiz hoje (28/11)
 
 Houve várias interrupções durante a v1 e eu não me senti confortável com o que tinha construído.
 
+Os fatos registrados nos históricos da v1:
+- O score perdeu para a IA sozinha com um prompt só, na mesma régua (AUC 0,622 contra 0,672).
+- O processo cresceu demais para um desafio de 4 a 6 horas: 72 iterações e o banco trocado 4 vezes.
+- A coordenação entre agentes gerou problemas próprios, como dois squashes ao mesmo tempo e um diário sobrescrito.
+- Em 28/11 decidi refazer do zero, enviar só uma versão e guardar a v1 como arquivo pessoal. A branch antiga saiu do fork, o projeto da Vercel foi apagado e as memórias da v1 saíram do projeto para não influenciar a nova versão.
+
 [RAPHAEL: seu raciocínio — o que na v1 não te convencia, o que você decidiu fazer diferente e por que retomar do zero em vez de corrigir]
 
 ## 4. O que a v2 (esta submissão) mudou em relação à v1
 
-[RAPHAEL: o que você levou da v1 e o que deixou de fora de propósito]
+Levei da v1 conhecimento, não código: a limpeza dos dados, o vazamento do campo de conta, o corte de 138 dias, a régua de comparação antes do score, as decisões fechadas antes do primeiro prompt, no máximo 3 agentes executores e o git só com o orquestrador.
+
+[RAPHAEL: o que você deixou de fora de propósito, se quiser acrescentar]
 
 A v2 começou mais simples de propósito: ler as regras e os dados primeiro, testar cada sinal antes de usar (`process-log/02`) e só depois construir o app. O caminho completo de hoje está na [linha do tempo](chat-exports/00-linha-do-tempo-orquestracao.md).
