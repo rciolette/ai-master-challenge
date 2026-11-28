@@ -48,6 +48,8 @@ export function ReportsView() {
           name,
           open: o.length,
           expected: sum(o, (d) => d.expectedValue),
+          expectedEng: sum(o.filter((d) => d.stage === "Engaging"), (d) => d.expectedValue),
+          expectedProsp: sum(o.filter((d) => d.stage === "Prospecting"), (d) => d.expectedValue),
           wonValue: sum(w, (d) => d.closeValue ?? 0),
           rate: c.length ? w.length / c.length : null,
           overdue: o.filter((d) => d.momento === "vencido").length,
@@ -61,6 +63,8 @@ export function ReportsView() {
       closed,
       openList: sum(open, (d) => d.listPrice),
       expected: sum(open, (d) => d.expectedValue),
+      expectedEng: sum(open.filter((d) => d.stage === "Engaging"), (d) => d.expectedValue),
+      expectedProsp: sum(open.filter((d) => d.stage === "Prospecting"), (d) => d.expectedValue),
       realized: sum(won, (d) => d.closeValue ?? 0),
       realized90: sum(last90, (d) => d.closeValue ?? 0),
       won90: last90.length,
@@ -130,8 +134,13 @@ export function ReportsView() {
       icon: "calendar",
       text: (
         <>
-          Esperado para os próximos 90 dias: <b>{fmtUSDk(r.expected)}</b>, contra <b>{fmtUSDk(r.realized90)}</b> realizados nos últimos 90.
-          {r.prospecting > 0 && <> Parte do esperado vem de {fmtInt(r.prospecting)} deals em prospecção, com chance estimada (premissa de 41%).</>}
+          Esperado em negociação para os próximos 90 dias: <b>{fmtUSDk(r.expectedEng)}</b>, contra <b>{fmtUSDk(r.realized90)}</b> realizados nos últimos 90.
+          {r.prospecting > 0 && (
+            <>
+              {" "}
+              À parte, {fmtInt(r.prospecting)} deals em prospecção somam <b>{fmtUSDk(r.expectedProsp)}</b> com a premissa de 41% (chance estimada, não medida).
+            </>
+          )}
         </>
       ),
     },
@@ -181,10 +190,10 @@ export function ReportsView() {
 
       <div className={p.kpis}>
         <Kpi label="Carteira aberta" value={fmtInt(r.open.length)} hint={`${fmtUSDk(r.openList)} em tabela`} />
-        <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(r.expected)} hint="chance × valor dos abertos" />
+        <Kpi label="Esperado em negociação (90 dias)" value={fmtUSDk(r.expectedEng)} hint={`${fmtInt(r.open.length - r.prospecting)} deals · chance medida no histórico`} />
+        <Kpi label="Esperado em prospecção (premissa 41%)" value={fmtUSDk(r.expectedProsp)} hint={`${fmtInt(r.prospecting)} deals · chance estimada, não medida`} />
         <Kpi label={`Realizado · ${period.label}`} value={fmtUSDk(r.realized)} hint={`${fmtInt(r.won.length)} vendas`} />
-        <Kpi label="Win rate no período" value={fmtPct(r.winRate)} hint={`${fmtInt(r.won.length)} ganhos / ${fmtInt(r.closed.length)} fechados`} />
-        <Kpi label="Ciclo dos ganhos" value={fmtDays(r.cycleWon)} hint={`perdas: ${fmtDays(r.cycleLost)}`} />
+        <Kpi label="Win rate no período" value={fmtPct(r.winRate)} hint={`${fmtInt(r.won.length)} ganhos / ${fmtInt(r.closed.length)} fechados · ciclo ${fmtDays(r.cycleWon)}`} />
         <Kpi label="Reativar ou encerrar" value={fmtPct(r.open.length ? r.overdue.length / r.open.length : null)} hint={`${fmtInt(r.overdue.length)} deals com +138 dias`} />
       </div>
 
@@ -217,9 +226,11 @@ export function ReportsView() {
         <Panel title="Esperado × realizado">
           <div className={s.split}>
             <div className={s.bigStat}>
-              <span>Esperado · próximos 90 dias</span>
-              <b>{fmtUSDk(r.expected)}</b>
-              <small>{fmtInt(r.open.length)} deals abertos</small>
+              <span>Esperado em negociação · próximos 90 dias</span>
+              <b>{fmtUSDk(r.expectedEng)}</b>
+              <small>
+                {fmtInt(r.open.length - r.prospecting)} deals · + {fmtUSDk(r.expectedProsp)} em prospecção (premissa 41%)
+              </small>
             </div>
             <div className={s.bigStat}>
               <span>Realizado · últimos 90 dias</span>
@@ -228,7 +239,7 @@ export function ReportsView() {
             </div>
           </div>
           <p className={p.note} style={{ marginTop: 10 }}>
-            O esperado soma chance × valor de cada deal aberto (regra da nota). Ver “Como o score funciona”.
+            O esperado soma chance × valor de cada deal aberto (regra da nota). A prospecção fica à parte porque usa a premissa de 41%: nenhum deal fechado tem histórico de prospecção. Ver “Como o score funciona”.
           </p>
         </Panel>
 
@@ -283,14 +294,15 @@ export function ReportsView() {
         </Panel>
 
         {user.role !== "seller" && (
-          <Panel title={`Por ${groupLabel.toLowerCase()}`} note="Carteira aberta e fechamentos do período. Win rate entre pessoas oscila por acaso: leia com a quantidade." wide>
+          <Panel title={`Por ${groupLabel.toLowerCase()}`} note="Carteira aberta e fechamentos do período. Win rate entre pessoas oscila por acaso: leia com a quantidade. *Prospecção usa a premissa de 41%." wide>
             <div className={s.tableWrap}>
               <table className={s.table}>
                 <thead>
                   <tr>
                     <th>{groupLabel}</th>
                     <th className={s.num}>Abertos</th>
-                    <th className={s.num}>Esperado 90d</th>
+                    <th className={s.num}>Esperado negociação</th>
+                    <th className={s.num}>Esperado prospecção*</th>
                     <th className={s.num}>Realizado</th>
                     <th className={s.num}>Win rate</th>
                     <th className={s.num}>Reativar/encerrar</th>
@@ -301,7 +313,8 @@ export function ReportsView() {
                     <tr key={g.name}>
                       <td>{g.name}</td>
                       <td className={s.num}>{fmtInt(g.open)}</td>
-                      <td className={s.num}>{fmtUSDk(g.expected)}</td>
+                      <td className={s.num}>{fmtUSDk(g.expectedEng)}</td>
+                      <td className={s.num}>{fmtUSDk(g.expectedProsp)}</td>
                       <td className={s.num}>{fmtUSDk(g.wonValue)}</td>
                       <td className={s.num}>{fmtPct(g.rate)}</td>
                       <td className={s.num}>{fmtInt(g.overdue)}</td>

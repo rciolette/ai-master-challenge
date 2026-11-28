@@ -84,11 +84,8 @@ export function HomeView() {
             value={fmtInt(sum.open)}
             hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`}
           />
-          <Kpi
-            label="Receita esperada (90 dias)"
-            value={fmtUSDk(sum.expected)}
-            hint={`tabela: ${fmtUSDk(sum.pipelineList)}`}
-          />
+          <Kpi label="Esperado em negociação (90 dias)" value={fmtUSDk(sum.expectedEng)} hint={`${fmtInt(sum.engaging)} deals · chance medida no histórico`} />
+          <Kpi label="Esperado em prospecção (premissa 41%)" value={fmtUSDk(sum.expectedProsp)} hint={`${fmtInt(sum.prospecting)} deals · chance estimada, não medida`} />
           <Kpi
             label="Fechar agora (A)"
             value={fmtInt(sum.byGrade.A)}

@@ -52,7 +52,7 @@ export function TeamView() {
   const insights = INSIGHTS.filter((i) => (isDirector ? i.scope === "diretoria" || i.scope === "time" : i.scope === "time" && (!i.manager || i.manager === user.name)));
 
   const sortVal = (r: Row): number => {
-    const v = sort === "A" ? r.sum.byGrade.A : r.sum[sort];
+    const v = sort === "A" ? r.sum.byGrade.A : sort === "expected" ? r.sum.expectedEng : r.sum[sort];
     return v === null ? -1 : (v as number);
   };
   const tableRows = [...sellers].sort((a, b) => sortVal(b) - sortVal(a));
@@ -76,10 +76,11 @@ export function TeamView() {
       />
 
       <div className={p.kpis}>
-        <Kpi label="Carteira aberta" value={fmtInt(total.open)} hint={`${fmtUSDk(total.expected)} esperados em 90 dias`} />
+        <Kpi label="Carteira aberta" value={fmtInt(total.open)} hint={`${fmtInt(total.engaging)} em negociação · ${fmtInt(total.prospecting)} em prospecção`} />
+        <Kpi label="Esperado em negociação (90 dias)" value={fmtUSDk(total.expectedEng)} hint="chance medida no histórico" />
+        <Kpi label="Esperado em prospecção (premissa 41%)" value={fmtUSDk(total.expectedProsp)} hint="chance estimada, não medida" />
         <Kpi label="Ganhos" value={fmtInt(total.won)} hint={`${fmtUSDk(total.wonValue)} fechados`} />
-        <Kpi label="Win rate" value={fmtPct(total.winRate)} hint={`${fmtInt(total.won)} ganhos / ${fmtInt(total.won + total.lost)} fechados`} />
-        <Kpi label="Ciclo médio (ganhos)" value={fmtDays(total.cycleAvg)} hint="do engajamento ao fechamento" />
+        <Kpi label="Win rate" value={fmtPct(total.winRate)} hint={`${fmtInt(total.won)} ganhos / ${fmtInt(total.won + total.lost)} fechados · ciclo ${fmtDays(total.cycleAvg)}`} />
         <Kpi label="Vencidos" value={fmtInt(total.vencidos)} hint={`${fmtPct(total.open ? total.vencidos / total.open : null)} da carteira aberta`} />
       </div>
       {isDirector && (
@@ -122,8 +123,8 @@ export function TeamView() {
         <Panel title={`Ciclo médio por ${groupLabel}`} note="Dias do engajamento ao ganho.">
           <Bars bars={sortBy(groups, (r) => -(r.sum.cycleAvg ?? 0)).map((r) => ({ label: r.name, value: r.sum.cycleAvg ?? 0, text: fmtDays(r.sum.cycleAvg) }))} />
         </Panel>
-        <Panel title={`Carteira aberta por ${groupLabel}`} note="Receita esperada em 90 dias (chance × preço).">
-          <Bars bars={sortBy(groups, (r) => r.sum.expected).map((r) => ({ label: r.name, value: r.sum.expected, text: fmtUSDk(r.sum.expected) }))} />
+        <Panel title={`Esperado em negociação por ${groupLabel}`} note="Receita esperada em 90 dias (chance × preço) só dos deals em negociação. Prospecção, com a premissa de 41%, aparece à parte no texto.">
+          <Bars bars={sortBy(groups, (r) => r.sum.expectedEng).map((r) => ({ label: r.name, value: r.sum.expectedEng, text: `${fmtUSDk(r.sum.expectedEng)} · prosp. ${fmtUSDk(r.sum.expectedProsp)}` }))} />
         </Panel>
         <Panel title={`Notas da carteira por ${groupLabel}`} note="Quantidade de deals abertos em cada nota." wide>
           <GradeStack rows={sortBy(groups, (r) => r.sum.open)} />
@@ -138,7 +139,7 @@ export function TeamView() {
                 <th>Vendedor</th>
                 {(
                   [
-                    ["open", "Abertos"], ["expected", "Esperado 90d"], ["A", "Nota A"], ["vencidos", "Vencidos"],
+                    ["open", "Abertos"], ["expected", "Esperado negociação"], ["A", "Nota A"], ["vencidos", "Vencidos"],
                     ["won", "Ganhos"], ["winRate", "Win rate"], ["cycleAvg", "Ciclo"], ["semConta", "Sem conta"],
                   ] as [SortKey, string][]
                 ).map(([k, l]) => (
@@ -157,7 +158,7 @@ export function TeamView() {
                     {r.sub && <small className={s.sub}> · {r.sub}</small>}
                   </td>
                   <Td>{fmtInt(r.sum.open)}</Td>
-                  <Td>{fmtUSD(r.sum.expected)}</Td>
+                  <Td>{fmtUSD(r.sum.expectedEng)}</Td>
                   <Td>{fmtInt(r.sum.byGrade.A)}</Td>
                   <Td>{fmtInt(r.sum.vencidos)}</Td>
                   <Td>{fmtInt(r.sum.won)}</Td>

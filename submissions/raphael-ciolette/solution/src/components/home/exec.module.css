@@ -28,3 +28,4 @@
 .queueHead { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 8px 0 12px; }
 .queueHead h2 { font-size: 15px; font-weight: 700; }
 .queueHead p { font-size: 13px; color: var(--ds-text-muted); }
+.footnote { font-size: 12px; color: var(--ds-text-muted); margin: -6px 0 12px; }

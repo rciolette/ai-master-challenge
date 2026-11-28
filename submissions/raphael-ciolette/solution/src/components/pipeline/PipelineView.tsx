@@ -81,6 +81,8 @@ export function PipelineView() {
       open: open.length,
       openList: open.reduce((a, d) => a + d.listPrice, 0),
       expected: open.reduce((a, d) => a + d.expectedValue, 0),
+      expectedEng: eng.reduce((a, d) => a + d.expectedValue, 0),
+      expectedProsp: prosp.reduce((a, d) => a + d.expectedValue, 0),
       prosp: prosp.length,
       prospList: prosp.reduce((a, d) => a + d.listPrice, 0),
       eng: eng.length,
@@ -116,10 +118,10 @@ export function PipelineView() {
       />
 
       <div className={p.kpis}>
-        <Kpi label="Em aberto" value={fmtInt(kpi.open)} hint={`${fmtUSDk(kpi.openList)} em tabela`} />
-        <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(kpi.expected)} hint="chance × valor dos abertos" />
-        <Kpi label="Prospecção" value={fmtInt(kpi.prosp)} hint={`${fmtUSDk(kpi.prospList)} em tabela · engajar`} />
-        <Kpi label="Em negociação" value={fmtInt(kpi.eng)} hint={`${fmtInt(kpi.window)} para decidir agora · ${fmtInt(kpi.overdue)} para reativar ou encerrar`} />
+        <Kpi label="Em aberto" value={fmtInt(kpi.open)} hint={`${fmtInt(kpi.eng)} em negociação · ${fmtInt(kpi.prosp)} em prospecção · ${fmtUSDk(kpi.openList)} em tabela`} />
+        <Kpi label="Esperado em negociação (90 dias)" value={fmtUSDk(kpi.expectedEng)} hint={`${fmtInt(kpi.window)} para decidir agora · ${fmtInt(kpi.overdue)} para reativar ou encerrar`} />
+        <Kpi label="Esperado em prospecção (premissa 41%)" value={fmtUSDk(kpi.expectedProsp)} hint={`${fmtInt(kpi.prosp)} deals · ${fmtUSDk(kpi.prospList)} em tabela`} />
+        <Kpi label="Em negociação" value={fmtInt(kpi.eng)} hint={`${fmtInt(kpi.window)} para decidir agora`} />
         <Kpi label={`Ganhos ${periodLabel}`} value={fmtInt(kpi.won)} hint={`${fmtUSDk(kpi.wonValue)} fechados`} />
         <Kpi label={`Perdidos ${periodLabel}`} value={fmtInt(kpi.lost)} hint={`win rate ${fmtPct(kpi.winRate)}`} />
       </div>

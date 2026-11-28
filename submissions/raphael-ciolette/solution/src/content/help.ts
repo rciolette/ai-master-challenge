@@ -14,7 +14,7 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
   inicio: {
     summary: "Sua fila de trabalho: os deals abertos na ordem em que vale a pena atender, começando pela nota A.",
     steps: [
-      "Os cartões do topo resumem a carteira: deals abertos, receita esperada em 90 dias, deals para fechar agora (nota A), deals para reativar ou encerrar e deals sem conta.",
+      "Os cartões do topo resumem a carteira: deals abertos, esperado em negociação e, à parte, esperado em prospecção (premissa de 41%), deals para fechar agora (nota A), deals para reativar ou encerrar e deals sem conta.",
       "A faixa colorida mostra quantos deals há em cada nota. Clique numa nota para ver só ela.",
       "Na lista, cada linha traz a nota, a palavra de ação (o que fazer agora) e o principal motivo.",
       "Clique num deal para abrir a ficha, a mesma do Pipeline: dados, motivos da nota, observações, “Mover para…”, “Editar” e “Abrir no Pipeline”.",
@@ -23,7 +23,7 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
   inicioExec: {
     summary: "Visão executiva: a diretoria vê a operação inteira e as regionais; o manager vê o time e cada vendedor.",
     steps: [
-      "Os cartões do topo somam oportunidades (abertas, ganhas e perdidas), faturamento de 2017, ticket médio, win rate, receita esperada em 90 dias e ciclo médio.",
+      "Os cartões do topo somam oportunidades (abertas, ganhas e perdidas), faturamento de 2017, ticket médio, win rate com o ciclo, esperado em negociação e, à parte, esperado em prospecção (premissa de 41%).",
       "Diretoria: cada regional tem um cartão com faturamento, vendas, ticket, win rate, ciclo, carteira, esperado, nota A e deals para reativar ou encerrar. Abaixo, a mesma leitura por manager.",
       "Manager: a tabela mostra cada vendedor do time com faturamento, vendas, ticket, win rate, ciclo e carteira.",
       "O win rate vem sempre com a quantidade de fechados entre parênteses: diferenças pequenas entre pessoas são ruído neste dataset, não ranking.",
@@ -56,7 +56,7 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
   relatorios: {
     summary: "Indicadores da carteira e dos fechamentos, com gráficos, leitura automática e exportação.",
     steps: [
-      "Os cartões do topo resumem carteira aberta, receita esperada, realizado no período, win rate, ciclo e a parte da carteira para reativar ou encerrar.",
+      "Os cartões do topo resumem carteira aberta, esperado em negociação, esperado em prospecção (premissa de 41%, à parte), realizado no período, win rate com o ciclo e a parte da carteira para reativar ou encerrar.",
       "“Indicadores” traz a leitura dos números em frases, com a ação sugerida.",
       "Os gráficos cobrem receita por mês, esperado × realizado, funil, win rate por produto, carteira por nota e por ação, objeções de perda e dificuldade dos ganhos.",
       "Manager vê a tabela por vendedor; diretoria, por escritório (ou por manager, ao escolher uma região).",

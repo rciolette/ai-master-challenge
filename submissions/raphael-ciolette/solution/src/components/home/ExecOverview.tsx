@@ -42,9 +42,9 @@ export function ExecOverview() {
         <Kpi label="Oportunidades" value={fmtInt(t.total)} hint={`${fmtInt(t.open)} abertas · ${fmtInt(t.won)} ganhas · ${fmtInt(t.lost)} perdidas`} />
         <Kpi label="Faturamento (2017)" value={fmtUSDk(t.revenue)} hint={`${fmtInt(t.won)} vendas`} />
         <Kpi label="Ticket médio" value={t.ticket === null ? "—" : fmtUSD(t.ticket)} hint={topProduct ? `mais vendido: ${topProduct.product}` : "—"} />
-        <Kpi label="Win rate" value={fmtPct(t.winRate)} hint={`${fmtInt(t.won)} ganhos / ${fmtInt(t.won + t.lost)} fechados`} />
-        <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(t.expected)} hint={`${fmtUSDk(t.openList)} em tabela na carteira`} />
-        <Kpi label="Ciclo médio (ganhos)" value={fmtDays(t.cycle)} hint={`${fmtInt(t.overdue)} abertos para reativar ou encerrar`} />
+        <Kpi label="Win rate" value={fmtPct(t.winRate)} hint={`${fmtInt(t.won)} ganhos / ${fmtInt(t.won + t.lost)} fechados · ciclo ${fmtDays(t.cycle)}`} />
+        <Kpi label="Esperado em negociação (90 dias)" value={fmtUSDk(t.expectedEng)} hint={`${fmtInt(t.open - t.prospecting)} deals · ${fmtInt(t.overdue)} para reativar ou encerrar`} />
+        <Kpi label="Esperado em prospecção (premissa 41%)" value={fmtUSDk(t.expectedProsp)} hint={`${fmtInt(t.prospecting)} deals · chance estimada, não medida`} />
       </div>
 
       {isDirector ? (
@@ -52,6 +52,7 @@ export function ExecOverview() {
           <h2 id="exec-regions" className={s.title}>
             Performance das regionais
           </h2>
+          <p className={s.footnote}>*Esperado em prospecção usa a premissa de 41% (chance de um deal novo em negociação), porque nenhum deal fechado tem histórico de prospecção.</p>
           <div className={s.regions}>
             {m.regions.map((r) => (
               <RegionCard key={r.name} r={r} share={t.revenue ? r.revenue / t.revenue : 0} />
@@ -63,13 +64,13 @@ export function ExecOverview() {
       <div className={p.grid}>
         <Panel
           title={isDirector ? "Por manager" : "Performance por vendedor"}
-          note="Faturamento, vendas e carteira de cada um. O win rate vem com a quantidade de fechados: diferenças pequenas entre pessoas são ruído neste dataset."
+          note="Faturamento, vendas e carteira de cada um. O win rate vem com a quantidade de fechados: diferenças pequenas entre pessoas são ruído neste dataset. *Prospecção usa a premissa de 41%."
           wide
         >
           <PeopleTable rows={isDirector ? m.managers : m.sellers} label={isDirector ? "Manager" : "Vendedor"} />
         </Panel>
 
-        <Panel title="Carteira por lead score" note="Deals abertos em cada nota: quanto pesam, quanto valem em média e quanto devem render em 90 dias." wide>
+        <Panel title="Carteira por lead score" note="Deals abertos em cada nota: quanto pesam, quanto valem em média e quanto devem render em 90 dias. *Inclui prospecção, com a premissa de 41% (toda a nota E e parte de C e D)." wide>
           <div className={s.tableWrap}>
             <table className={s.table}>
               <thead>
@@ -79,7 +80,7 @@ export function ExecOverview() {
                   <th className={s.num}>% da carteira</th>
                   <th className={s.num}>Valor médio</th>
                   <th className={s.num}>Chance média</th>
-                  <th className={s.num}>Esperado 90d</th>
+                  <th className={s.num}>Esperado 90d*</th>
                 </tr>
               </thead>
               <tbody>
@@ -178,8 +179,12 @@ function RegionCard({ r, share }: { r: GroupRow; share: number }) {
           <dd>{fmtInt(r.open)}</dd>
         </div>
         <div>
-          <dt>Esperado 90d</dt>
-          <dd>{fmtUSDk(r.expected)}</dd>
+          <dt>Esperado negociação</dt>
+          <dd>{fmtUSDk(r.expectedEng)}</dd>
+        </div>
+        <div>
+          <dt>Esperado prospecção*</dt>
+          <dd>{fmtUSDk(r.expectedProsp)}</dd>
         </div>
         <div>
           <dt>Nota A</dt>
@@ -208,7 +213,8 @@ function PeopleTable({ rows, label }: { rows: GroupRow[]; label: string }) {
             <th className={s.num}>Ciclo</th>
             <th className={s.num}>Abertos</th>
             <th className={s.num}>Nota A</th>
-            <th className={s.num}>Esperado 90d</th>
+            <th className={s.num}>Esperado negociação</th>
+            <th className={s.num}>Esperado prospecção*</th>
             <th className={s.num}>Reativar/encerrar</th>
           </tr>
         </thead>
@@ -225,7 +231,8 @@ function PeopleTable({ rows, label }: { rows: GroupRow[]; label: string }) {
               <td className={s.num}>{fmtDays(r.cycle)}</td>
               <td className={s.num}>{fmtInt(r.open)}</td>
               <td className={s.num}>{fmtInt(r.gradeA)}</td>
-              <td className={s.num}>{fmtUSDk(r.expected)}</td>
+              <td className={s.num}>{fmtUSDk(r.expectedEng)}</td>
+              <td className={s.num}>{fmtUSDk(r.expectedProsp)}</td>
               <td className={s.num}>{fmtInt(r.overdue)}</td>
             </tr>
           ))}

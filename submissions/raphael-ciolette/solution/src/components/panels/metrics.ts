@@ -11,6 +11,10 @@ export function daysBetween(a: string, b: string) {
 export interface Summary {
   open: number;
   expected: number;
+  /** receita esperada só dos deals em negociação (medida no histórico) */
+  expectedEng: number;
+  /** receita esperada da prospecção: usa a premissa de 41% (nenhum fechado tem histórico de prospecção) */
+  expectedProsp: number;
   pipelineList: number;
   byGrade: Record<Grade, number>;
   vencidos: number;
@@ -27,7 +31,7 @@ export interface Summary {
 
 export function summarize(deals: DealView[]): Summary {
   const byGrade = { A: 0, B: 0, C: 0, D: 0, E: 0 } as Record<Grade, number>;
-  let open = 0, expected = 0, pipelineList = 0, vencidos = 0, vencidosAlto = 0, semConta = 0;
+  let open = 0, expected = 0, expectedEng = 0, expectedProsp = 0, pipelineList = 0, vencidos = 0, vencidosAlto = 0, semConta = 0;
   let prospecting = 0, engaging = 0, won = 0, lost = 0, wonValue = 0, cycleSum = 0, cycleN = 0;
   for (const d of deals) {
     if (d.stage === "Won") {
@@ -41,6 +45,8 @@ export function summarize(deals: DealView[]): Summary {
     else {
       open++;
       expected += d.expectedValue;
+      if (d.stage === "Prospecting") expectedProsp += d.expectedValue;
+      else expectedEng += d.expectedValue;
       pipelineList += d.listPrice;
       if (d.grade) byGrade[d.grade]++;
       if (d.stage === "Prospecting") prospecting++;
@@ -53,7 +59,7 @@ export function summarize(deals: DealView[]): Summary {
     }
   }
   return {
-    open, expected, pipelineList, byGrade, vencidos, vencidosAlto, semConta, prospecting, engaging, won, lost, wonValue,
+    open, expected, expectedEng, expectedProsp, pipelineList, byGrade, vencidos, vencidosAlto, semConta, prospecting, engaging, won, lost, wonValue,
     winRate: won + lost ? won / (won + lost) : null,
     cycleAvg: cycleN ? cycleSum / cycleN : null,
   };
@@ -75,7 +81,8 @@ export const OFFICES: Office[] = ["Central", "East", "West"];
 const usd = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 const usdK = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "USD", notation: "compact", maximumFractionDigits: 1 });
 export const fmtUSD = (v: number) => usd.format(v);
-export const fmtUSDk = (v: number) => usdK.format(v);
+/** Compacto (US$ 1,2 mil, US$ 3,4 mi); abaixo de mil mostra o valor inteiro (US$ 43). */
+export const fmtUSDk = (v: number) => (Math.abs(v) < 1000 ? usd.format(v) : usdK.format(v));
 export const fmtInt = (v: number) => new Intl.NumberFormat("pt-BR").format(v);
 export const fmtPct = (v: number | null) => (v === null ? "—" : `${Math.round(v * 100)}%`);
 export const fmtDays = (v: number | null) => (v === null ? "—" : `${Math.round(v)} dias`);

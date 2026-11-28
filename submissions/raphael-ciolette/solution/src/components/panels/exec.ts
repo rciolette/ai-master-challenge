@@ -16,6 +16,11 @@ export interface ExecTotals {
   ticket: number | null;
   winRate: number | null;
   expected: number;
+  /** esperado só dos deals em negociação */
+  expectedEng: number;
+  /** esperado da prospecção (premissa de 41%), mostrado à parte */
+  expectedProsp: number;
+  prospecting: number;
   openList: number;
   cycle: number | null;
   overdue: number;
@@ -35,6 +40,9 @@ export function execTotals(deals: DealView[]): ExecTotals {
     ticket: won.length ? revenue / won.length : null,
     winRate: won.length + lost.length ? won.length / (won.length + lost.length) : null,
     expected: sum(open, (d) => d.expectedValue),
+    expectedEng: sum(open.filter((d) => d.stage === "Engaging"), (d) => d.expectedValue),
+    expectedProsp: sum(open.filter((d) => d.stage === "Prospecting"), (d) => d.expectedValue),
+    prospecting: open.filter((d) => d.stage === "Prospecting").length,
     openList: sum(open, (d) => d.listPrice),
     cycle: avg(won.map(cycle).filter((x): x is number => x !== null)),
     overdue: open.filter((d) => d.momento === "vencido").length,
