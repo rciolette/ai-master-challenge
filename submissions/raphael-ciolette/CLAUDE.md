@@ -16,6 +16,7 @@ Responder em **português**, de forma objetiva e curta.
 - Modelo: atributos (vendedor, produto, conta, setor) **não** entram no score (AUC ≈ 0,50). Sinal = idade do deal.
 - Classificação M1: matriz **Momento × Valor**. Notas A–E com cor; **E só para Prospecting de baixo valor (MG Special)**; deals > 138 dias = alerta (follow-up ou revisar oportunidade); `priority_rank` 1..2089.
 - App: kanban das 4 etapas; acessos vendedor (só os próprios deals), manager (só o seu time, com filtro por vendedor), diretoria (tudo, só leitura).
+- **Hierarquia de acesso vale em toda página e todo filtro** (regra do Raphael, 18:52): os dados de qualquer página vêm de `scopeDeals` (`src/lib/auth`) e os filtros só estreitam esse escopo, nunca ampliam. Diretoria filtra região, manager e vendedor; manager filtra só vendedores do time; vendedor não tem filtro de pessoa. Filtros zeram ao trocar de perfil. Página nova segue a mesma regra.
 
 ## Estado atual (2026-11-28, noite)
 - App no ar em https://ai-master-challenge-ten.vercel.app (push na branch = deploy). Páginas: acesso por perfil (sem senha), Início, Pipeline (kanban + ficha do deal + registrar ganho/perda), Vendas, Relatórios, Configurações (data simulada, rotina e alertas), Painel do time, Como funciona e `/preview`. `solution/src/lib/types.ts` é o contrato oficial.
