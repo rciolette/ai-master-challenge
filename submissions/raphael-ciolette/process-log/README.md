@@ -14,6 +14,9 @@ Evidências de como a IA foi usada, por etapa.
 | 08 — MVP do app e preparo da Vercel | [08-mvp-app.md](08-mvp-app.md) |
 | 09 — Revisão do MVP (agente Revisor) | [09-revisao-mvp.md](09-revisao-mvp.md) |
 | 10 — Deploy na Vercel | [10-deploy-vercel.md](10-deploy-vercel.md) |
+| 11 — Revisão final do app publicado (ponto a ponto) | [11-revisao-final.md](11-revisao-final.md) |
+| 12 — Identidade visual e tema | [12-identidade-visual.md](12-identidade-visual.md) |
+| Conversas com a IA (prints, linha do tempo e narrativa) | [chat-exports/](chat-exports/) |
 | Síntese — O que eu adicionei (decisões do Raphael) | [decisoes-do-raphael.md](decisoes-do-raphael.md) |
 
 Pastas: `screenshots/` (prints do app e das saídas de análise, por etapa), `outputs/` (saídas completas dos scripts), `chat-exports/` (exports das conversas com a IA).

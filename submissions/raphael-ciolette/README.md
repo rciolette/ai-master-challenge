@@ -73,6 +73,8 @@ Deploy na Vercel (preview):
 5. Perfil de contas, time e sinais novos (nenhum entrou no score) → [docs/07-perfil-clientes-e-time.md](docs/07-perfil-clientes-e-time.md)
 6. App: Início, Pipeline kanban, Painel do time e Como funciona, com acessos vendedor / manager / diretoria → [process-log/08](process-log/08-mvp-app.md)
 7. Revisão (QA) com Playwright e axe → [process-log/09](process-log/09-revisao-mvp.md)
+8. Revisão final ponto a ponto comigo no app publicado: acesso, Pipeline, palavras de ação, ficha de fechamento, Vendas, Relatórios e Configurações → [process-log/11](process-log/11-revisao-final.md)
+9. Identidade visual (Navy Executivo, IBM Plex Sans, temas claro/escuro/sistema), numa sessão paralela → [process-log/12](process-log/12-identidade-visual.md)
 
 ### Lógica de scoring
 A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py`) e no app (`solution/src/lib/scoring`), e é explicada na própria página "Como o score funciona".
@@ -82,7 +84,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 | No ciclo (até 105 dias) | A | B | C |
 | Janela fechando (106–138 dias) | B | C | D |
 | Prospecção (sem data de engajamento) | C | D | E |
-| Vencido (+138 dias) | C (ação "Reativar") | D | D |
+| Fora do ciclo (+138 dias) | C (ação "Reativar") | D | D |
 
 - **Momento** vem da idade em Engaging. Chance de ganhar em 90 dias medida em snapshots mensais do pipeline: 37–46% até 105 dias, 19% em 106–120, 6% em 121–138, **0%** depois de 138.
 - **Valor** = preço de tabela do produto (close_value/preço tem mediana 1,00).
@@ -90,30 +92,54 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - **Explicação no card:** idade e chance, valor, contexto do vendedor no produto (mostrado, sem peso) e alerta de conta faltando. São textos de regra fixa, não IA.
 - Atributos (vendedor, produto, conta, setor) **não** entram no score, porque não preveem nada; aparecem como contexto.
 
+**Palavra de ação no card.** Cada deal aberto mostra o que fazer agora, não um prazo:
+
+| Ação | Quando aparece | Iniciativa esperada |
+|---|---|---|
+| Fechar | no ciclo · valor alto | pedir o fechamento: proposta final e próximo passo com data |
+| Decidir agora | 106 a 138 dias em negociação | última janela: fechar nesta semana ou encerrar |
+| Avançar | no ciclo · valor médio | retomar o contato e levar a proposta à decisão |
+| Reativar | +138 dias · valor alto | nova abordagem com o decisor |
+| Engajar | prospecção · valor alto ou médio | agendar a conversa inicial |
+| Nutrir | no ciclo · valor baixo | contato periódico, sem esforço extra |
+| Engajar em lote | prospecção · valor baixo | sequência de e-mails ou campanha |
+| Encerrar | +138 dias · valor médio ou baixo | confirmar com o cliente e tirar do pipeline |
+
 ### Resultados / Findings
-- **App funcionando** (`solution/`): Início com KPIs e lista por nota, Pipeline kanban com arrastar, modais de ganho/perda, edição com histórico, filtros e nota recalculada na hora; Painel do time para manager e diretoria; página "Como o score funciona". "Ver como…" simula vendedor (só os próprios deals), manager (só o time) e diretoria (tudo, só leitura). Prints em `process-log/screenshots/08-mvp/` e `09-revisao/`.
+- **App funcionando** (`solution/`, no ar em https://ai-master-challenge-ten.vercel.app):
+  - **Acesso:** tela de entrada sem senha, com abas Diretoria / Managers / Vendedores, filtro de escritório e vendedores agrupados por manager. Vendedor vê só os próprios deals, manager só o time, diretoria tudo em leitura. Tema claro, escuro ou do sistema.
+  - **Início:** KPIs, alertas do perfil e fila de trabalho por nota, na ordem de atendimento.
+  - **Pipeline:** KPIs, filtros (nota, ação, produto, período, busca), kanban com arrastar e colunas minimizáveis. O card simples abre a ficha do deal (dados do deal, do cliente e do responsável, motivos da nota, observações, edição, histórico). Ganho registra produto comprado, valor, data, dificuldade e observação; perda registra a objeção.
+  - **Vendas:** deals ganhos com KPIs de valor, vendas por produto, receita por mês, principais clientes, tabela com cliente, vendedor e deal, e exportação CSV.
+  - **Relatórios:** KPIs, indicadores em frases, gráficos (receita, esperado × realizado, funil, win rate por produto, carteira por nota e por ação, objeções, dificuldade) e exportação CSV.
+  - **Configurações:** data simulada com calendário a partir de 31/12/2017, rotina diária que recalcula as ações e aplica regras de encerramento configuráveis (desligadas por padrão, com log e histórico), e alertas personalizados por perfil.
+  - **Painel do time** (manager e diretoria) e **Como o score funciona**. Cada página tem o botão "Como usar".
+  - Prints em `process-log/screenshots/08-mvp/`, `09-revisao/`, `11-revisao/` e `12-identidade/`.
 - **Backtest** (top 20% do pipeline em cada snapshot, prevendo ganhos em 90 dias): o modelo captura 61–64% da receita, contra 47–49% ordenando só por valor e 48–61% numa soma ponderada 60/40. Win rate do top 20%: 35–50% contra 23–32%.
 - **Pipeline em 31/12/2017:** 2.089 abertos; A 67 · B 112 · C 865 · D 925 · E 120. 1.291 deals estão vencidos (+138 dias).
 - **Win rate de vendedor, manager, escritório e setor é ruído** (teste de permutação). A única diferença real entre pessoas é o ciclo de venda (18 a 78 dias).
 - **Contas:** as 85 já compraram e têm deal aberto; 73 nunca compraram a série GTK (o produto mais caro), o maior espaço de cross-sell.
-- **Qualidade:** 20 testes automatizados (paridade, acessos, persistência), lint e build limpos, 0 violações WCAG A/AA no axe.
+- **Qualidade:** 39 testes automatizados (paridade TS × Python 2.089/2.089, acessos, persistência, etapas e filtros, ficha de fechamento, data simulada e rotina), lint e build limpos. Na revisão do MVP, 0 violações WCAG A/AA no axe.
 
 ### Recomendações
 1. **Toda segunda, trabalhar a nota A e depois a B**, na ordem do app. São 179 deals (A 67 + B 112), os vivos de maior valor.
-2. **Fazer um mutirão nos vencidos:** reativar os de valor alto (nota C, "Reativar") e encerrar o resto. Hoje eles inflam o pipeline sem chance de fechar.
+2. **Fazer um mutirão nos deals com +138 dias:** "Reativar" os de valor alto e "Encerrar" o resto. Hoje eles inflam o pipeline sem chance de fechar.
 3. **Completar a conta** nos 68% de deals sem conta: sem ela não há histórico nem cross-sell no card.
 4. **Separar Prospecting no forecast:** 70% da receita esperada está em Prospecting do escritório Central e depende de uma premissa (veja Limitações).
 5. **Campanha de cross-sell GTK** para as 73 contas que nunca compraram a série.
 6. **Registrar atividades no CRM** (ligações, e-mails, reuniões): é o sinal que falta para um modelo melhor que a idade.
+7. **Registrar a objeção e a dificuldade em todo fechamento:** o dataset não tem esses campos; com eles, os relatórios passam a mostrar por que o time perde e onde ganha com esforço.
 
 ### Limitações
 - **Premissa: Prospecting recebe 41% de chance**, a mesma de um deal novo em Engaging, porque nenhum deal fechado tem histórico de prospecção. Pode estar otimista, e pesa muito: 70% da receita esperada está em Prospecting do Central.
 - **Premissa: "hoje" é 31/12/2017** (fim do dataset), e o horizonte da chance é de 90 dias.
 - **Dataset sintético e sem atividades:** não há ligações, e-mails nem contatos, que seriam os sinais reais num CRM. Com isso, dentro do ciclo (até 105 dias) a chance é quase plana, e a ordem entre deals vivos vem do valor.
 - **Corte de 138 dias** vem do histórico deste dataset; num CRM real precisa ser recalibrado.
-- **Sem banco e sem login:** edições e movimentações ficam só no navegador de quem editou (localStorage). "Ver como…" simula perfis para a demo e não é segurança.
+- **Sem banco e sem login:** edições, movimentações, alertas, regras e data simulada ficam só no navegador de quem usou (localStorage). A tela de acesso simula perfis para a demo e não é segurança.
+- **Rotina diária simulada:** roda quando alguém avança o dia em Configurações, não sozinha. A data simulada só anda para frente a partir de 31/12/2017 e não traz deals novos. Uma rotina de verdade precisa de banco e de um agendador.
+- **Objeção e dificuldade** começam vazias: o dataset não tem esses campos. Os relatórios mostram só o que for registrado no app.
 - **Sinais testados e descartados** (recência, histórico de compras, sobrecarga do vendedor, sazonalidade) não melhoraram a ordem fora do tempo; aparecem só como contexto.
-- **Para escalar:** banco e API (ex.: Postgres), login com papéis reais, integração com o CRM para dados ao vivo e atividades, e recalibrar a curva de idade com os dados da empresa.
+- **Para escalar:** banco e API (ex.: Postgres), login com papéis reais, integração com o CRM para dados ao vivo e atividades, rotina diária num agendador do servidor e recalibrar a curva de idade com os dados da empresa.
 
 ---
 
@@ -131,6 +157,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 3. Simulei 3 modelos de classificação e escolhi a matriz M1 (`docs/03`).
 4. Separei o trabalho em threads com papéis (orquestrador, Dados & Score, Design system & Cards, UI, Revisor), cada uma na sua área do repo.
 5. Portei o score para TypeScript com teste de paridade contra o Python; construí o app; revisei com Playwright e axe (`process-log/04` a `09`).
+6. Fiz a revisão final no app publicado, ponto a ponto, com uma sessão do Claude Code (`process-log/11`), e a identidade visual em outra sessão em paralelo, com os arquivos de cada uma separados (`process-log/12`). Cada ponto virou um commit com prints.
 
 ### Onde a IA errou e como corrigi
 - Tratou o spread de 47–81% de win rate em vendedor × produto como sinal; o teste de permutação mostrou que era ruído.
@@ -138,6 +165,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - "Sobrecarga do vendedor" e "fim de trimestre" pareciam sinais; eram efeito do período e sazonalidade.
 - No porte para TypeScript, 5 deals divergiram por arredondamento (o Python arredonda half-even); corrigido.
 - No app, arrastar de Prospecção para Ganho abria o modal antes de bloquear; achado e corrigido na revisão.
+- Na revisão final: filtrar por nota esvaziava as colunas Ganho e Perdido, e o modal de ganho/perda abria atrás da ficha; corrigidos com testes. Num commit, o `git add -f` levou junto arquivos gerados; desfeito em seguida sem reescrever o histórico.
 
 ### O que eu adicionei que a IA sozinha não faria
 _Rascunho; síntese completa para revisão em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
@@ -152,8 +180,8 @@ _Rascunho; síntese completa para revisão em [process-log/decisoes-do-raphael.m
 ## Evidências
 
 - [x] Screenshots do app por etapa (`process-log/screenshots/`)
-- [ ] Screenshots das conversas com IA
-- [ ] Chat exports (`process-log/chat-exports/`)
+- [x] Screenshots das conversas com IA (`process-log/chat-exports/`)
+- [x] Chat exports e linha do tempo da orquestração (`process-log/chat-exports/`)
 - [x] Git history
 - [x] Narrativa escrita por etapa (`process-log/`, `docs/`)
 
