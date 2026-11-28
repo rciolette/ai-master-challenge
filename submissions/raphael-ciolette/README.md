@@ -104,7 +104,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 ### Resultados / Findings
 - **App funcionando** (`solution/`, no ar em https://ai-master-challenge-ten.vercel.app):
   - **Acesso:** tela de entrada sem senha, com abas Diretoria / Managers / Vendedores, filtro de escritório e vendedores agrupados por manager. Vendedor vê só os próprios deals, manager só o time, diretoria tudo em leitura. Tema claro, escuro ou do sistema.
-  - **Início:** para o vendedor, KPIs, alertas e a fila de trabalho por nota, na ordem de atendimento. Para diretoria e manager, visão executiva: oportunidades, faturamento, ticket, win rate, receita esperada e ciclo; performance das regionais (diretoria) ou de cada vendedor (manager); carteira por lead score; produtos mais vendidos; faturamento por mês; e a fila resumida.
+  - **Início:** para o vendedor, KPIs, alertas e a fila de trabalho por nota, na ordem de atendimento. Para diretoria e manager, visão executiva: oportunidades, faturamento, ticket, win rate com o ciclo, esperado em negociação e, à parte, esperado em prospecção (premissa 41%); performance das regionais (diretoria) ou de cada vendedor (manager); carteira por lead score; produtos mais vendidos; faturamento por mês; e a fila resumida.
   - **Pipeline:** KPIs, filtros (nota, ação, produto, período, busca), kanban com arrastar e colunas minimizáveis. O card simples abre a ficha do deal (dados do deal, do cliente e do responsável, motivos da nota, observações, edição, histórico). Ganho registra produto comprado, valor, data, dificuldade e observação; perda registra a objeção.
   - **Vendas:** deals ganhos com KPIs de valor, vendas por produto, receita por mês, principais clientes, tabela com cliente, vendedor e deal, e exportação CSV.
   - **Relatórios:** KPIs, indicadores em frases, gráficos (receita, esperado × realizado, funil, win rate por produto, carteira por nota e por ação, objeções, dificuldade) e exportação CSV.
@@ -115,7 +115,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - **Pipeline em 31/12/2017:** 2.089 abertos; A 67 · B 112 · C 865 · D 925 · E 120. 1.291 deals estão vencidos (+138 dias).
 - **Win rate de vendedor, manager, escritório e setor é ruído** (teste de permutação). A única diferença real entre pessoas é o ciclo de venda (18 a 78 dias).
 - **Contas:** as 85 já compraram e têm deal aberto; 73 nunca compraram a série GTK (o produto mais caro), o maior espaço de cross-sell.
-- **Qualidade:** 39 testes automatizados (paridade TS × Python 2.089/2.089, acessos, persistência, etapas e filtros, ficha de fechamento, data simulada e rotina), lint e build limpos. Na revisão do MVP, 0 violações WCAG A/AA no axe.
+- **Qualidade:** 55 testes automatizados (paridade TS × Python 2.089/2.089, acessos, persistência, etapas e filtros, ficha de fechamento, data simulada e rotina, métricas executivas, escopo de Vendas e Relatórios por perfil), lint e build limpos. Na revisão do MVP, 0 violações WCAG A/AA no axe.
 
 ### Recomendações
 1. **Toda segunda, trabalhar a nota A e depois a B**, na ordem do app. São 179 deals (A 67 + B 112), os vivos de maior valor.
