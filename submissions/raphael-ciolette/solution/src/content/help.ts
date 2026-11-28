@@ -1,7 +1,7 @@
 // Textos de ajuda do app: o que cada página e cada etapa faz. Mudou uma funcionalidade? Ajuste aqui.
 import type { Role } from "@/lib";
 
-export type HelpPage = "inicio" | "pipeline" | "vendas" | "relatorios" | "time" | "como" | "config";
+export type HelpPage = "inicio" | "inicioExec" | "pipeline" | "vendas" | "relatorios" | "time" | "como" | "config";
 
 export interface PageHelpText {
   /** uma linha, sempre visível */
@@ -18,6 +18,17 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
       "A faixa colorida mostra quantos deals há em cada nota. Clique numa nota para ver só ela.",
       "Na lista, cada linha traz a nota, a palavra de ação (o que fazer agora) e o principal motivo.",
       "Clique num deal para abrir a ficha, a mesma do Pipeline: dados, motivos da nota, observações, “Mover para…”, “Editar” e “Abrir no Pipeline”.",
+    ],
+  },
+  inicioExec: {
+    summary: "Visão executiva: a diretoria vê a operação inteira e as regionais; o manager vê o time e cada vendedor.",
+    steps: [
+      "Os cartões do topo somam oportunidades (abertas, ganhas e perdidas), faturamento de 2017, ticket médio, win rate, receita esperada em 90 dias e ciclo médio.",
+      "Diretoria: cada regional tem um cartão com faturamento, vendas, ticket, win rate, ciclo, carteira, esperado, nota A e deals para reativar ou encerrar. Abaixo, a mesma leitura por manager.",
+      "Manager: a tabela mostra cada vendedor do time com faturamento, vendas, ticket, win rate, ciclo e carteira.",
+      "O win rate vem sempre com a quantidade de fechados entre parênteses: diferenças pequenas entre pessoas são ruído neste dataset, não ranking.",
+      "“Carteira por lead score” mostra quantos deals há em cada nota, o valor médio, a chance média e a receita esperada; “Produtos mais vendidos” traz vendas, faturamento, ticket e win rate por produto.",
+      "No fim, a fila de prioridade (nota A aberta; abra as outras notas no cabeçalho de cada grupo). Clique num deal para abrir a ficha.",
     ],
   },
   pipeline: {

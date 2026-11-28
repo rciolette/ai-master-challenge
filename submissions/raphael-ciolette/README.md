@@ -104,7 +104,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 ### Resultados / Findings
 - **App funcionando** (`solution/`, no ar em https://ai-master-challenge-ten.vercel.app):
   - **Acesso:** tela de entrada sem senha, com abas Diretoria / Managers / Vendedores, filtro de escritório e vendedores agrupados por manager. Vendedor vê só os próprios deals, manager só o time, diretoria tudo em leitura. Tema claro, escuro ou do sistema.
-  - **Início:** KPIs, alertas do perfil e fila de trabalho por nota, na ordem de atendimento.
+  - **Início:** para o vendedor, KPIs, alertas e a fila de trabalho por nota, na ordem de atendimento. Para diretoria e manager, visão executiva: oportunidades, faturamento, ticket, win rate, receita esperada e ciclo; performance das regionais (diretoria) ou de cada vendedor (manager); carteira por lead score; produtos mais vendidos; faturamento por mês; e a fila resumida.
   - **Pipeline:** KPIs, filtros (nota, ação, produto, período, busca), kanban com arrastar e colunas minimizáveis. O card simples abre a ficha do deal (dados do deal, do cliente e do responsável, motivos da nota, observações, edição, histórico). Ganho registra produto comprado, valor, data, dificuldade e observação; perda registra a objeção.
   - **Vendas:** deals ganhos com KPIs de valor, vendas por produto, receita por mês, principais clientes, tabela com cliente, vendedor e deal, e exportação CSV.
   - **Relatórios:** KPIs, indicadores em frases, gráficos (receita, esperado × realizado, funil, win rate por produto, carteira por nota e por ação, objeções, dificuldade) e exportação CSV.

@@ -7,6 +7,7 @@ import { Bars, Kpi, PageHeader, Panel } from "@/components/panels/ui";
 import { PageHelp } from "@/components/app/PageHelp";
 import p from "@/components/panels/panels.module.css";
 import { INSIGHTS } from "@/content/insights";
+import { execByGroup, execByProduct } from "@/components/panels/exec";
 import { seed } from "@/lib";
 import s from "./team.module.css";
 
@@ -98,6 +99,22 @@ export function TeamView() {
       <div className={p.grid}>
         <Panel title="Funil" note="Todos os deals do escopo. Engajados = saíram de prospecção.">
           <Bars bars={funnel.map((f) => ({ label: f.label, value: f.value, text: `${fmtInt(f.value)} · ${fmtPct(f.value / Math.max(1, scoped.length))}` }))} />
+        </Panel>
+        <Panel title={`Faturamento por ${groupLabel}`} note="Vendas fechadas em 2017: faturamento e quantidade.">
+          <Bars
+            bars={execByGroup(scoped, (d) => (isDirector ? (office ? d.manager : d.office) : d.agent)).map((r) => ({
+              label: r.name,
+              value: r.revenue,
+              text: `${fmtUSDk(r.revenue)} · ${fmtInt(r.won)}`,
+            }))}
+          />
+        </Panel>
+        <Panel title="Produtos mais vendidos" note="Quantidade de vendas e faturamento em 2017, no escopo deste painel.">
+          <Bars
+            bars={[...execByProduct(scoped)]
+              .sort((a, b) => b.won - a.won)
+              .map((r) => ({ label: r.product, value: r.won, text: `${fmtInt(r.won)} · ${fmtUSDk(r.revenue)}` }))}
+          />
         </Panel>
         <Panel title={`Win rate por ${groupLabel}`} note="Ganhos ÷ (ganhos + perdidos).">
           <Bars max={1} bars={sortBy(groups, (r) => r.sum.winRate ?? 0).map((r) => ({ label: r.name, value: r.sum.winRate ?? 0, text: fmtPct(r.sum.winRate) }))} />
