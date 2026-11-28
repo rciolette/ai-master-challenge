@@ -146,12 +146,13 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 | Ferramenta | Para que usei |
 |---|---|
 | Claude (projeto com orquestrador + threads de agentes) | Leitura do desafio, análise dos dados, backtests, modelo M1, specs, camada de dados em TS, MVP, revisão e documentação, com cada agente numa área do repo |
-| Claude Code (sessões locais) | Revisão final ponto a ponto no app publicado e identidade visual, em duas sessões paralelas |
+| Claude Code (sessões locais, app desktop) | Revisão final ponto a ponto no app publicado e identidade visual, em duas sessões paralelas, com terminal, git e npm no meu computador. Também foi onde fiz a v1 descartada |
+| Claude in Chrome e navegador embutido do Claude Code | Testes no app local e no publicado, troca de perfil, console e prints em 390 px |
 | Skill UI/UX Pro Max (no Claude Code) | Tela de acesso, padrões de acessibilidade e as 3 direções de identidade visual |
 | Python (pandas, numpy) | `score.py`, testes de permutação, validação cruzada e backtests em snapshots mensais |
 | Next.js 15 + React + TypeScript | O app |
 | Vitest, ESLint | Testes (paridade TS × Python 2.089/2.089) e lint antes de cada commit |
-| Playwright + axe | Navegação automatizada, prints e auditoria de acessibilidade |
+| Playwright + axe, Chrome headless (CDP) | Navegação automatizada, prints nos dois temas e no celular, auditoria de acessibilidade e conferência de contraste WCAG |
 | GitHub + GitHub Desktop | Fork, branch única da submissão, limpeza de branches |
 | Vercel | Deploy automático a cada push na branch da submissão |
 
@@ -160,7 +161,7 @@ Usei o Claude de duas formas. Parte do trabalho foi feita num projeto em nuvem d
 
 Na quinta-feira (26/11) fiz uma v1 bem mais complexa em 7 sessões locais do Claude Code (orquestrador e agentes de dados, backend, UI/UX, frontend e documentação), com score de 0 a 100, banco embutido e 284 testes passando. Ela nunca foi enviada: o score perdeu para a IA sozinha na mesma régua (AUC 0,622 contra 0,672) e o processo cresceu demais. Houve várias interrupções e eu não me senti confortável com o que tinha construído, então refiz hoje. [RAPHAEL: seu raciocínio para retomar do zero, em 1 ou 2 frases]
 
-Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md).
+Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md) e no [resumo da v1](process-log/chat-exports/sessoes-locais/v1-resumo.md).
 
 ### Workflow
 1. Li as regras do challenge e os 4 CSVs antes de abrir qualquer ferramenta (`docs/01`).

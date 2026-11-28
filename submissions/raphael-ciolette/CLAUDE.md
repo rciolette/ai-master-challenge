@@ -24,7 +24,7 @@ Responder em **português**, de forma objetiva e curta.
 - Identidade visual: Navy Executivo, IBM Plex Sans, temas claro/escuro/sistema (`docs/identidade-visual.md`).
 - Início executivo para diretoria e manager (regionais ou vendedores, carteira por lead score, produtos, faturamento); vendedor mantém a fila de trabalho.
 - Esperado sempre em dois números: "Esperado em negociação" e "Esperado em prospecção (premissa 41%)", em todas as páginas.
-- Process log com as etapas 01 a 12 e `chat-exports/` (resumos das sessões locais em `chat-exports/sessoes-locais/`). Testes: 55 (`npm test`), com paridade 2.089/2.089 e escopo de Vendas e Relatórios por perfil.
+- Process log com as etapas 00 a 13 e `chat-exports/` (resumos das sessões locais em `chat-exports/sessoes-locais/`). Testes: 55 (`npm test`), com paridade 2.089/2.089 e escopo de Vendas e Relatórios por perfil.
 - Decisão (Raphael, 18:47): Prospecting mantém **41% como premissa** e é mostrado separado do esperado em negociação.
 
 ## A v1 (primeira tentativa, descartada)
