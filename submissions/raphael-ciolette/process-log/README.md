@@ -1,0 +1,12 @@
+# Process log
+
+Evidências de como a IA foi usada, por etapa.
+
+| Etapa | Arquivo |
+|---|---|
+| 01 — Análise de regras e dados | [../docs/01-analise-regras-e-dados.md](../docs/01-analise-regras-e-dados.md) |
+| 02 — Modelo de scoring | [02-modelo-scoring.md](02-modelo-scoring.md) |
+| 03 — Simulação de 3 modelos | [../docs/03-simulacao-3-modelos.md](../docs/03-simulacao-3-modelos.md) |
+| 04 — Setup do repositório e da branch | [04-setup-repo.md](04-setup-repo.md) |
+
+Pastas: `screenshots/` (prints das conversas), `chat-exports/` (exports).

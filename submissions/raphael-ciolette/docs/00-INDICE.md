@@ -1,0 +1,30 @@
+# Challenge 003 · Lead Scorer — Índice da documentação
+
+> Projeto pessoal do Raphael (não é ROI Ventures). Atualizado em 2026-11-28.
+
+## Linha do tempo
+| Etapa | Documento | Resumo |
+|---|---|---|
+| 1. Análise | [01-analise-regras-e-dados.md](01-analise-regras-e-dados.md) | Regras do desafio e qualidade dos dados |
+| 2. Modelo | [02-modelo-scoring.md](02-modelo-scoring.md) | Atributos não preveem (AUC ~0,50); idade do deal prevê (AUC 0,63–0,73); v0 → v3 |
+| 3. Simulação | [03-simulacao-3-modelos.md](03-simulacao-3-modelos.md) | M1 Matriz Momento × Valor escolhido (A 34% → D 1%) |
+| 4. Tags | [app-spec/04-tags-dos-cards.md](app-spec/04-tags-dos-cards.md) | Nome, nota, prazo, ação, higiene; paleta corrigida para contraste |
+| 5. Kanban e acessos | [app-spec/05-kanban-e-acessos.md](app-spec/05-kanban-e-acessos.md) | 4 colunas, movimentação, filtros, 3 perfis |
+| 6. Arquitetura | [app-spec/06-arquitetura-de-dados.md](app-spec/06-arquitetura-de-dados.md) | Tipos, seed + log de eventos, pastas |
+| 7. Multiagentes | [app-spec/07-plano-multiagentes.md](app-spec/07-plano-multiagentes.md) | Orquestrador + 5 agentes, ondas, pendências |
+
+## Process log (evidências)
+- [process-log/02-modelo-scoring.md](process-log/02-modelo-scoring.md): iterações 1–10 do modelo, erros da IA corrigidos.
+- [process-log/03-tags-e-arquitetura.md](process-log/03-tags-e-arquitetura.md): iteração 11 (tags, kanban, acessos, arquitetura).
+- Print: [app-spec/prints/preview-cards.png](app-spec/prints/preview-cards.png)
+
+## Código e dados
+| Arquivo | Para quê |
+|---|---|
+| `data/*.csv` | Dados originais do desafio |
+| `scoring/score.py` | Limpa, cruza e gera `leads.json` (M1) e `leads_accounts.json` |
+| `scoring/backtest_*.py`, `simulacao_3_modelos.py` | Backtests e comparação de modelos |
+| `scoring/tags.py` | Regras das tags + testes + contraste → `tags_preview.csv` |
+
+## Decisões fechadas
+Só abertos recebem nota · M1 Momento × Valor · E só para Prospecting de baixo valor · vencido (>138d) sinalizado · sem IA generativa no app · Next.js local → Vercel · "hoje" = 2017-12-31.
