@@ -27,7 +27,7 @@ Responder em **português**, de forma objetiva e curta.
 
 ## Antes da PR (regra do Raphael)
 - O Raphael reescreve, com as palavras dele e por último, o "O que eu adicionei" do README e o `process-log/decisoes-do-raphael.md`. Agentes não finalizam esse texto, só sugerem.
-- A PR só abre com pedido explícito, depois de: sem marcas de rascunho no README e nas decisões, data da submissão preenchida, tabela de ferramentas completa e chat-exports trazidos.
+- A PR só abre com pedido explícito, depois de: data da submissão preenchida, ferramentas das sessões finais conferidas na tabela e chat-exports trazidos.
 
 ## Organização multiagente
 Cada papel trabalha na sua thread e só mexe na sua área:

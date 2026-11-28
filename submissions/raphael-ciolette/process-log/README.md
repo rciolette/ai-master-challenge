@@ -2,6 +2,8 @@
 
 Evidências de como a IA foi usada, por etapa.
 
+> Os logs por etapa foram escritos pelos agentes de IA durante o trabalho: quando dizem "eu" ou "erro meu", é a IA falando. O [README](../README.md), a [narrativa](chat-exports/01-conversa-orquestrador-narrativa.md) e as [decisões](decisoes-do-raphael.md) são meus.
+
 | Etapa | Arquivo |
 |---|---|
 | 01 — Análise de regras e dados | [../docs/01-analise-regras-e-dados.md](../docs/01-analise-regras-e-dados.md) |

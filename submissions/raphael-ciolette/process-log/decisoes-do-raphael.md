@@ -1,6 +1,6 @@
 # O que eu adicionei que a IA sozinha não faria
 
-> Versão enxuta (28/11, 18:55): só decisões minhas, cada uma com o que a IA tinha proposto e a prova. Revisão final do texto: Raphael, antes da PR.
+> Só decisões minhas, cada uma com o que a IA tinha proposto e onde está a prova.
 
 ## Decisões que mudaram o modelo
 

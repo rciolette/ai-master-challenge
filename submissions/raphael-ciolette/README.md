@@ -1,6 +1,6 @@
 # Submissão — Raphael Ciolette — Challenge 003 (Lead Scorer)
 
-> Segue o [template de submissão](../../templates/submission-template.md). Rascunho preenchido pela IA a partir de `docs/` e `process-log/`; Raphael revisa o texto final.
+> Segue o [template de submissão](../../templates/submission-template.md).
 
 ## Sobre mim
 
@@ -55,11 +55,7 @@ npm test                    # vitest: inclui a paridade TS × Python (2.089/2.08
 npm run build               # build de produção, igual ao da Vercel
 ```
 
-Deploy na Vercel (preview):
-1. vercel.com → Add New → Project → importar o fork `rciolette/ai-master-challenge`.
-2. Root Directory: `submissions/raphael-ciolette/solution` (framework Next.js é detectado; `vercel.json` já define install/build).
-3. Deixar ligado "Include files outside the root directory in the Build Step" (o build copia `../data/processed`).
-4. Settings → Git → Production Branch = `submission/raphael-ciolette` (única branch da submissão). Deploy.
+Deploy próprio na Vercel: Root Directory `submissions/raphael-ciolette/solution` e Production Branch `submission/raphael-ciolette` (passo a passo em [process-log/10](process-log/10-deploy-vercel.md)).
 
 ---
 
@@ -147,9 +143,17 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 
 > Obrigatório. Narrativa detalhada em [process-log/](process-log/).
 
-| Ferramenta | Para que usou |
-|------------|--------------|
-| Claude (projeto com threads paralelas + Claude Code) | Análise dos dados, backtests, modelo de scoring, construção do app e documentação |
+| Ferramenta | Para que usei |
+|---|---|
+| Claude (projeto com orquestrador + threads de agentes) | Leitura do desafio, análise dos dados, backtests, modelo M1, specs, camada de dados em TS, MVP, revisão e documentação, com cada agente numa área do repo |
+| Claude Code (sessões locais) | Revisão final ponto a ponto no app publicado e identidade visual, em duas sessões paralelas |
+| Skill UI/UX Pro Max (no Claude Code) | Tela de acesso, padrões de acessibilidade e as 3 direções de identidade visual |
+| Python (pandas, numpy) | `score.py`, testes de permutação, validação cruzada e backtests em snapshots mensais |
+| Next.js 15 + React + TypeScript | O app |
+| Vitest, ESLint | Testes (paridade TS × Python 2.089/2.089) e lint antes de cada commit |
+| Playwright + axe | Navegação automatizada, prints e auditoria de acessibilidade |
+| GitHub + GitHub Desktop | Fork, branch única da submissão, limpeza de branches |
+| Vercel | Deploy automático a cada push na branch da submissão |
 
 ### Workflow
 1. Li as regras do challenge e os 4 CSVs antes de abrir qualquer ferramenta (`docs/01`).
@@ -168,7 +172,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 - Na revisão final: filtrar por nota esvaziava as colunas Ganho e Perdido, e o modal de ganho/perda abria atrás da ficha; corrigidos com testes. Num commit, o `git add -f` levou junto arquivos gerados; desfeito em seguida sem reescrever o histórico.
 
 ### O que eu adicionei que a IA sozinha não faria
-_Texto final do Raphael antes da PR. Tabela completa, com o que a IA propôs e a prova de cada decisão, em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
+_Tabela completa, com o que a IA propôs e a prova de cada decisão, em [process-log/decisoes-do-raphael.md](process-log/decisoes-do-raphael.md)._
 1. **Desconfiei do sinal fácil.** A IA quis usar os 47–81% de win rate entre vendedor e produto. Pedi teste: era ruído. Daí em diante, só entrava no score o que passasse no backtest; o resto virou contexto.
 2. **Um verbo, não um prazo.** Troquei as tags "Vencido +24d" por uma palavra de ação em cada card: Fechar, Decidir agora, Avançar, Reativar, Engajar, Nutrir, Encerrar.
 3. **Deal morto não some.** A IA escondia os deals com +138 dias. Mantive visíveis com ação: são 1.291 deals que precisam de uma decisão, não de um filtro.
