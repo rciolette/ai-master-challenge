@@ -1,7 +1,7 @@
 // Textos de ajuda do app: o que cada página e cada etapa faz. Mudou uma funcionalidade? Ajuste aqui.
 import type { Role } from "@/lib";
 
-export type HelpPage = "inicio" | "pipeline" | "time" | "como";
+export type HelpPage = "inicio" | "pipeline" | "vendas" | "relatorios" | "time" | "como";
 
 export interface PageHelpText {
   /** uma linha, sempre visível */
@@ -30,6 +30,26 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
       "Na ficha, “Mover para…” muda a etapa sem arrastar (teclado e celular) e “Editar” troca conta, produto e observações. Só o manager reabre um deal fechado.",
       "Use « no topo de uma coluna para minimizá-la e deixar o quadro mais limpo; clique na barra para abrir de novo.",
       "Os filtros ficam abaixo dos KPIs e mudam os números. Nota e ação valem para os abertos; “Fechados” define o período de Ganho e Perdido; a busca acha conta, produto, vendedor ou id.",
+    ],
+  },
+  vendas: {
+    summary: "As vendas fechadas no período: quanto, de quais produtos, para quais clientes e por quem.",
+    steps: [
+      "Os cartões do topo mostram vendas, receita fechada (e quanto ficou acima ou abaixo do preço de tabela), ticket médio, ciclo e o produto mais vendido.",
+      "Os filtros ficam abaixo dos KPIs: período, produto e busca. Manager filtra por vendedor; diretoria também por região e manager.",
+      "Os gráficos mostram vendas por produto, receita por mês e principais clientes (e vendedores, para manager e diretoria).",
+      "Clique numa venda da tabela para ver a ficha completa: deal, cliente, responsável, dificuldade e observação do fechamento.",
+      "“Exportar CSV” baixa as vendas filtradas para abrir no Excel.",
+    ],
+  },
+  relatorios: {
+    summary: "Indicadores da carteira e dos fechamentos, com gráficos, leitura automática e exportação.",
+    steps: [
+      "Os cartões do topo resumem carteira aberta, receita esperada, realizado no período, win rate, ciclo e a parte da carteira para reativar ou encerrar.",
+      "“Indicadores” traz a leitura dos números em frases, com a ação sugerida.",
+      "Os gráficos cobrem receita por mês, esperado × realizado, funil, win rate por produto, carteira por nota e por ação, objeções de perda e dificuldade dos ganhos.",
+      "Manager vê a tabela por vendedor; diretoria, por escritório (ou por manager, ao escolher uma região).",
+      "“Exportar dados” baixa os deals abertos e os fechados do período, com nota, ação, valores e responsáveis.",
     ],
   },
   time: {
@@ -72,6 +92,8 @@ export const ROLE_HELP: Record<Role, string> = {
 export const PAGES_HELP: { page: string; text: string; teamOnly?: boolean }[] = [
   { page: "Início", text: "fila de trabalho em ordem de prioridade" },
   { page: "Pipeline", text: "quadro por etapa: arrastar, ganho, perda e edição" },
+  { page: "Vendas", text: "vendas fechadas, produtos, clientes e exportação" },
+  { page: "Relatórios", text: "KPIs, gráficos, indicadores e exportação" },
   { page: "Painel do time", text: "comparativo do time ou dos escritórios", teamOnly: true },
   { page: "Como o score funciona", text: "a regra da nota, explicada" },
 ];

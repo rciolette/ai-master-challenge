@@ -12,6 +12,8 @@ import s from "./shell.module.css";
 const NAV: { href: string; label: string; icon: IconName; teamOnly?: boolean }[] = [
   { href: "/", label: "Início", icon: "home" },
   { href: "/pipeline", label: "Pipeline", icon: "kanban" },
+  { href: "/vendas", label: "Vendas", icon: "sales" },
+  { href: "/relatorios", label: "Relatórios", icon: "chart" },
   { href: "/time", label: "Painel do time", icon: "users", teamOnly: true },
   { href: "/como-funciona", label: "Como o score funciona", icon: "help" },
 ];
