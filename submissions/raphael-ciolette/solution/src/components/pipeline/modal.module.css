@@ -13,6 +13,8 @@
 .close { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--ds-border); border-radius: 8px; background: var(--ds-surface); color: var(--ds-text-2); cursor: pointer; flex-shrink: 0; }
 .close:hover { color: var(--ds-text); border-color: var(--ds-focus); }
 .close:focus-visible, .primary:focus-visible, .ghost:focus-visible { outline: 2px solid var(--ds-focus); outline-offset: 2px; }
+.todo { padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ds-border); background: linear-gradient(135deg, rgb(99 102 241 / 0.08), transparent 70%); font-size: 14px; line-height: 1.45; color: var(--ds-text-2); }
+.todo b { color: var(--ds-text); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; padding: 10px 12px; border-radius: 10px; background: var(--ds-surface-muted); }
 .move { display: grid; gap: 4px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.3px; color: var(--ds-text-muted); flex: 1; min-width: 180px; }

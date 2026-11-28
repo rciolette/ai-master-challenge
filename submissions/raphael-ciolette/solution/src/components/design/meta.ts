@@ -23,15 +23,19 @@ export const TIME_META: Record<TimeTag, { icon: string; label: string; bg: strin
   perdido: { icon: "✕", label: "Perdido", bg: "#E5E7EB", fg: "#374151" },
 };
 
-export const ACTION_META: Record<ActionTag, { label: string; rule: string }> = {
-  fechar: { label: "Fechar", rule: "No ciclo · valor alto" },
-  follow_up: { label: "Follow-up", rule: "No ciclo · valor médio" },
-  cadencia: { label: "Manter cadência", rule: "No ciclo · valor baixo" },
-  decidir: { label: "Decidir nesta semana", rule: "Janela fechando (106–138 dias)" },
-  reativar: { label: "Reativar", rule: "Vencido · valor alto" },
-  revisar: { label: "Revisar ou encerrar", rule: "Vencido · valor médio/baixo" },
-  engajar: { label: "Engajar", rule: "Prospecção · valor alto/médio" },
-  engajar_lote: { label: "Engajar em lote", rule: "Prospecção · valor baixo" },
+/** Palavra de ação do card: o que o vendedor faz com o deal agora.
+ *  `rule` = quando a ação aparece (regra M1); `initiative` = a iniciativa esperada;
+ *  `tone` = grupo de cor (urgente, avançar, manter, encerrar). */
+export type ActionTone = "urgente" | "avancar" | "manter" | "encerrar";
+export const ACTION_META: Record<ActionTag, { label: string; rule: string; initiative: string; tone: ActionTone }> = {
+  fechar: { label: "Fechar", rule: "No ciclo · valor alto", initiative: "Pedir o fechamento: proposta final e próximo passo com data.", tone: "urgente" },
+  decidir: { label: "Decidir agora", rule: "106 a 138 dias em negociação", initiative: "Última janela: fechar nesta semana ou encerrar o deal.", tone: "urgente" },
+  follow_up: { label: "Avançar", rule: "No ciclo · valor médio", initiative: "Retomar o contato e avançar a proposta para a decisão.", tone: "avancar" },
+  reativar: { label: "Reativar", rule: "Mais de 138 dias · valor alto", initiative: "Nova abordagem com o decisor: vale pelo valor, mesmo fora do ciclo.", tone: "avancar" },
+  engajar: { label: "Engajar", rule: "Prospecção · valor alto ou médio", initiative: "Primeiro contato: agendar a conversa inicial.", tone: "avancar" },
+  cadencia: { label: "Nutrir", rule: "No ciclo · valor baixo", initiative: "Manter contato periódico, sem esforço extra.", tone: "manter" },
+  engajar_lote: { label: "Engajar em lote", rule: "Prospecção · valor baixo", initiative: "Abordagem em massa: sequência de e-mails ou campanha.", tone: "manter" },
+  revisar: { label: "Encerrar", rule: "Mais de 138 dias · valor médio ou baixo", initiative: "Sem chance pelo histórico: confirmar com o cliente e tirar do pipeline.", tone: "encerrar" },
 };
 
 export const VALUE_META: Record<ValueTier, { symbol: string; label: string }> = {

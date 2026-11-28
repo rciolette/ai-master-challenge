@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import type { DealView } from "@/lib";
-import { ActionTag, AgentChip, GradeBadge, HygieneTag, TimeTag, ValueTag } from "@/components/tags";
+import { ActionTag, AgentChip, GradeBadge, HygieneTag, ValueTag } from "@/components/tags";
 import s from "./home.module.css";
 
 export function DealRow({ deal, showAgent }: { deal: DealView; showAgent: boolean }) {
@@ -19,7 +19,6 @@ export function DealRow({ deal, showAgent }: { deal: DealView; showAgent: boolea
           <ValueTag product={deal.product} value={deal.listPrice} tier={deal.valueTier} />
         </span>
         <span className={s.rowTags}>
-          <TimeTag tag={deal.timeTag} text={deal.timeText} />
           {deal.actionTag && <ActionTag action={deal.actionTag} />}
           {deal.hygiene.semConta && <HygieneTag />}
         </span>

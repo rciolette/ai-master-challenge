@@ -2,7 +2,7 @@
 // Card simplificado do kanban: o card inteiro é o botão (abre a miniatura com tudo). Sem botões internos.
 import type { DealView } from "@/lib";
 import { GRADE_META } from "@/components/design/meta";
-import { AgentChip, GradeBadge, TimeTag, formatUSD } from "@/components/tags";
+import { ActionTag, AgentChip, GradeBadge, TimeTag, formatUSD } from "@/components/tags";
 import s from "./card.module.css";
 
 export function PipelineCard({ deal, showOffice, onOpen }: { deal: DealView; showOffice: boolean; onOpen: () => void }) {
@@ -26,7 +26,7 @@ export function PipelineCard({ deal, showOffice, onOpen }: { deal: DealView; sho
         <b className={s.value}>{formatUSD(value)}</b>
       </span>
       <span className={s.foot}>
-        <TimeTag tag={deal.timeTag} text={deal.timeText} />
+        {closed || !deal.actionTag ? <TimeTag tag={deal.timeTag} text={deal.timeText} /> : <ActionTag action={deal.actionTag} />}
         {!closed && <AgentChip name={deal.agent} office={showOffice ? deal.office : undefined} />}
         {closed && showOffice && <span className={s.agent}>{deal.agent}</span>}
       </span>

@@ -38,7 +38,7 @@ export function HomeView() {
   return (
     <>
       <PageHeader
-        help={<PageHelp page="inicio" grades />}
+        help={<PageHelp page="inicio" actions grades />}
         title={`Olá, ${firstName}`}
         subtitle={
           user.role === "seller"
@@ -57,7 +57,7 @@ export function HomeView() {
         <Kpi label="Deals abertos" value={fmtInt(sum.open)} hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`} />
         <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(sum.expected)} hint={`tabela: ${fmtUSDk(sum.pipelineList)}`} />
         <Kpi label="Fechar agora (A)" value={fmtInt(sum.byGrade.A)} hint="no ciclo e valor alto" />
-        <Kpi label="Vencidos (+138 dias)" value={fmtInt(sum.vencidos)} hint={`${fmtInt(sum.vencidosAlto)} de valor alto para reativar`} />
+        <Kpi label="Reativar ou encerrar" value={fmtInt(sum.vencidos)} hint={`${fmtInt(sum.vencidosAlto)} para reativar · ${fmtInt(sum.vencidos - sum.vencidosAlto)} para encerrar`} />
         <Kpi label="Sem conta" value={fmtInt(sum.semConta)} hint="completar o cadastro" />
       </div>
 

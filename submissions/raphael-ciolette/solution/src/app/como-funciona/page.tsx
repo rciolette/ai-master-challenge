@@ -129,11 +129,11 @@ export default function ComoFunciona() {
             E é só prospecção de baixo valor (MG Special). Vencidos de valor alto ficam em C com a ação “Reativar”, para não sumirem.
           </p>
         </Panel>
-        <Panel title="Ação sugerida no card">
+        <Panel title="Palavra de ação no card" note="Cada deal aberto mostra uma ação: a iniciativa esperada do vendedor naquele momento.">
           <ul className={s.list}>
             {Object.values(ACTION_META).map((a) => (
               <li key={a.label}>
-                <b>{a.label}</b>: {a.rule}
+                <b>{a.label}</b>: {a.initiative} <span className={p.note}>Quando: {a.rule}.</span>
               </li>
             ))}
           </ul>

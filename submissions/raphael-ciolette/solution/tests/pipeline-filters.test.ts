@@ -53,11 +53,11 @@ describe("filtros na rotina", () => {
     expect(r.some((d) => d.stage === "Won")).toBe(true);
   });
 
-  it("vendedora: prazo vencido traz só vencidos entre os abertos", () => {
-    const r = filterDeals(anna, { ...EMPTY_FILTERS, time: "vencido" });
+  it("vendedora: ação Encerrar traz só esses entre os abertos", () => {
+    const r = filterDeals(anna, { ...EMPTY_FILTERS, action: "revisar" });
     const open = r.filter((d) => d.stage === "Prospecting" || d.stage === "Engaging");
     expect(open.length).toBeGreaterThan(0);
-    expect(open.every((d) => d.timeTag === "vencido")).toBe(true);
+    expect(open.every((d) => d.actionTag === "revisar")).toBe(true);
   });
 
   it("manager: filtro por vendedor fica dentro do time", () => {

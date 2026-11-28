@@ -2,7 +2,9 @@
 // Botão "Como usar" no canto superior direito de cada página. Abre um painel com o resumo, o passo a passo e as legendas.
 import { useEffect, useId, useRef, useState } from "react";
 import { GRADE_HELP, PAGE_HELP, type HelpPage } from "@/content/help";
-import { GRADE_META } from "@/components/design/meta";
+import { ACTION_META, GRADE_META } from "@/components/design/meta";
+import { ActionTag } from "@/components/tags";
+import type { ActionTag as ActionKey } from "@/lib";
 import { Icon } from "./icons";
 import s from "./help.module.css";
 
@@ -13,7 +15,7 @@ const STAGE_LEGEND = [
   { label: "Perdido", text: "pede o motivo" },
 ];
 
-export function PageHelp({ page, grades = false, stages = false }: { page: HelpPage; grades?: boolean; stages?: boolean }) {
+export function PageHelp({ page, grades = false, stages = false, actions = false }: { page: HelpPage; grades?: boolean; stages?: boolean; actions?: boolean }) {
   const h = PAGE_HELP[page];
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
@@ -52,6 +54,19 @@ export function PageHelp({ page, grades = false, stages = false }: { page: HelpP
                 {STAGE_LEGEND.map((st) => (
                   <li key={st.label}>
                     <b>{st.label}</b> {st.text}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {actions && (
+            <>
+              <h3 className={s.title}>Palavras de ação</h3>
+              <ul className={s.legend}>
+                {(Object.keys(ACTION_META) as ActionKey[]).map((a) => (
+                  <li key={a}>
+                    <ActionTag action={a} />
+                    <span>{ACTION_META[a].initiative}</span>
                   </li>
                 ))}
               </ul>

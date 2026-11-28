@@ -8,15 +8,16 @@ export interface Filters {
   agent: string;
   grade: string;
   product: string;
-  time: string;
+  /** palavra de ação (ActionTag) */
+  action: string;
   q: string;
   closedDays: number; // 0 = todos
 }
-export const EMPTY_FILTERS: Filters = { office: "", manager: "", agent: "", grade: "", product: "", time: "", q: "", closedDays: 90 };
+export const EMPTY_FILTERS: Filters = { office: "", manager: "", agent: "", grade: "", product: "", action: "", q: "", closedDays: 90 };
 
 export const isClosedStage = (d: Pick<DealView, "stage">) => d.stage === "Won" || d.stage === "Lost";
 
-/** Aplica os filtros. Nota e prazo só existem nos abertos: não escondem as colunas Ganho e Perdido. */
+/** Aplica os filtros. Nota e ação só existem nos abertos: não escondem as colunas Ganho e Perdido. */
 export function filterDeals(deals: DealView[], f: Filters): DealView[] {
   const q = f.q.trim().toLowerCase();
   return deals.filter(
@@ -26,7 +27,7 @@ export function filterDeals(deals: DealView[], f: Filters): DealView[] {
       (!f.agent || d.agent === f.agent) &&
       (isClosedStage(d) || !f.grade || d.grade === f.grade) &&
       (!f.product || d.product === f.product) &&
-      (isClosedStage(d) || !f.time || d.timeTag === f.time) &&
+      (isClosedStage(d) || !f.action || d.actionTag === f.action) &&
       (!q || [d.id, d.account ?? "", d.cardName, d.product, d.agent].some((t) => t.toLowerCase().includes(q))),
   );
 }

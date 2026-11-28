@@ -108,10 +108,15 @@ export function DealModal({
 
         <div className={s.tags}>
           <ValueTag product={deal.product} value={deal.listPrice} tier={deal.valueTier} />
-          <TimeTag tag={deal.timeTag} text={deal.timeText} />
-          {deal.actionTag && <ActionTag action={deal.actionTag} />}
+          {deal.actionTag ? <ActionTag action={deal.actionTag} /> : <TimeTag tag={deal.timeTag} text={deal.timeText} />}
           {deal.hygiene.semConta && <HygieneTag />}
         </div>
+
+        {deal.actionTag && (
+          <div className={s.todo}>
+            <b>O que fazer: {ACTION_META[deal.actionTag].label}.</b> {ACTION_META[deal.actionTag].initiative}
+          </div>
+        )}
 
         {(targets.length > 0 || editable) && !editing && (
           <div className={s.actions}>
@@ -201,7 +206,7 @@ export function DealModal({
             <h3>
               Por que nota {deal.grade} · {GRADE_META[deal.grade].label}
             </h3>
-            {deal.actionTag && <p className={s.rule}>Regra: {ACTION_META[deal.actionTag].rule}.</p>}
+            {deal.actionTag && <p className={s.rule}>A ação aparece quando: {ACTION_META[deal.actionTag].rule}.</p>}
             <ul>
               {deal.reasons.map((r) => (
                 <li key={r}>{r}</li>

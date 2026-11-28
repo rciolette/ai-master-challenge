@@ -1,13 +1,13 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { GRADE_META, TIME_META } from "@/components/design/meta";
+import { ACTION_META, GRADE_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
 import { GRADE_LIST, OFFICES, fmtInt, fmtPct, fmtUSD, fmtUSDk } from "@/components/panels/metrics";
 import { Kpi, PageHeader } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
 import { Icon } from "@/components/app/icons";
-import { TODAY, canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type DealView, type Stage, type TimeTag } from "@/lib";
+import { TODAY, canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type ActionTag, type DealView, type Stage } from "@/lib";
 import { DealModal } from "./DealModal";
 import { PipelineCard } from "./PipelineCard";
 import { EMPTY_FILTERS, filterDeals, toColumns, type Filters } from "./filters";
@@ -20,7 +20,7 @@ const STAGES: { id: Stage; label: string }[] = [
   { id: "Won", label: "Ganho" },
   { id: "Lost", label: "Perdido" },
 ];
-const TIME_OPEN: TimeTag[] = ["em_dia", "atencao", "janela", "vencido", "prospeccao"];
+const ACTIONS = Object.keys(ACTION_META) as ActionTag[];
 const PAGE = 40;
 const COLLAPSE_KEY = "lead-scorer:pipeline-collapsed:v1";
 
@@ -140,7 +140,7 @@ export function PipelineView() {
   return (
     <>
       <PageHeader
-        help={<PageHelp page="pipeline" stages grades />}
+        help={<PageHelp page="pipeline" stages actions grades />}
         title="Pipeline"
         subtitle={
           user.role === "director"
@@ -153,7 +153,7 @@ export function PipelineView() {
         <Kpi label="Em aberto" value={fmtInt(kpi.open)} hint={`${fmtUSDk(kpi.openList)} em tabela`} />
         <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(kpi.expected)} hint="chance × valor dos abertos" />
         <Kpi label="Prospecção" value={fmtInt(kpi.prosp)} hint={`${fmtUSDk(kpi.prospList)} em tabela · engajar`} />
-        <Kpi label="Em negociação" value={fmtInt(kpi.eng)} hint={`${fmtInt(kpi.overdue)} vencidos · ${fmtInt(kpi.window)} com janela fechando`} />
+        <Kpi label="Em negociação" value={fmtInt(kpi.eng)} hint={`${fmtInt(kpi.window)} para decidir agora · ${fmtInt(kpi.overdue)} para reativar ou encerrar`} />
         <Kpi label={`Ganhos ${periodLabel}`} value={fmtInt(kpi.won)} hint={`${fmtUSDk(kpi.wonValue)} fechados`} />
         <Kpi label={`Perdidos ${periodLabel}`} value={fmtInt(kpi.lost)} hint={`win rate ${fmtPct(kpi.winRate)}`} />
       </div>
@@ -165,7 +165,7 @@ export function PipelineView() {
         {teamFilters && user.role === "director" && <Sel label="Manager" value={f.manager} onChange={set("manager")} options={managers} />}
         {teamFilters && <Sel label="Vendedor" value={f.agent} onChange={set("agent")} options={agents} />}
         <Sel label="Nota" value={f.grade} onChange={set("grade")} options={GRADE_LIST.map((g) => [g, `${g} · ${GRADE_META[g].label}`])} />
-        <Sel label="Prazo" value={f.time} onChange={set("time")} options={TIME_OPEN.map((t) => [t, TIME_META[t].label])} />
+        <Sel label="Ação" value={f.action} onChange={set("action")} options={ACTIONS.map((a) => [a, ACTION_META[a].label])} />
         <Sel label="Produto" value={f.product} onChange={set("product")} options={seed.products.map((p) => p.product)} />
         <label className={s.field}>
           <span>Fechados</span>
@@ -241,7 +241,7 @@ export function PipelineView() {
                   {fmtInt(list.length)} · {fmtUSD(total)}
                   {st.id === "Won" ? " fechados" : st.id === "Lost" ? " perdidos" : " esperados"}
                 </span>
-                {vencidos > 0 && <span className={s.alert}>⚠ {fmtInt(vencidos)} vencidos</span>}
+                {vencidos > 0 && <span className={s.alert}>{fmtInt(vencidos)} para reativar ou encerrar</span>}
               </header>
               <div className={s.cards}>
                 {list.length === 0 && (

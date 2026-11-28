@@ -27,12 +27,12 @@ export function TimeTag({ tag, text }: { tag: TimeKey; text: string }) {
   );
 }
 
-/** Verbo único, contorno neutro. */
+/** Palavra de ação: o que fazer com o deal. Cor pelo grupo (urgente, avançar, manter, encerrar). */
 export function ActionTag({ action }: { action: ActionKey }) {
   const m = ACTION_META[action];
   return (
-    <span className={s.action} title={m.rule}>
-      <span aria-hidden>→</span>
+    <span className={`${s.action} ${s[`tone_${m.tone}`]}`} title={`${m.initiative} (${m.rule})`}>
+      <span aria-hidden className={s.actionDot} />
       {m.label}
     </span>
   );

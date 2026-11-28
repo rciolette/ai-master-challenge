@@ -14,9 +14,9 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
   inicio: {
     summary: "Sua fila de trabalho: os deals abertos na ordem em que vale a pena atender, começando pela nota A.",
     steps: [
-      "Os cartões do topo resumem a carteira: deals abertos, receita esperada em 90 dias, deals para fechar agora (nota A), vencidos e deals sem conta.",
+      "Os cartões do topo resumem a carteira: deals abertos, receita esperada em 90 dias, deals para fechar agora (nota A), deals para reativar ou encerrar e deals sem conta.",
       "A faixa colorida mostra quantos deals há em cada nota. Clique numa nota para ver só ela.",
-      "Na lista, cada linha traz a nota, o prazo, a ação sugerida e o principal motivo. Clique na linha para ver todos os motivos.",
+      "Na lista, cada linha traz a nota, a palavra de ação (o que fazer agora) e o principal motivo. Clique na linha para ver todos os motivos.",
       "Para mover um deal de etapa, registrar ganho ou perda ou editar dados, use o Pipeline.",
     ],
   },
@@ -29,7 +29,7 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
       "Clique no cartão para abrir a ficha completa: dados do deal, do cliente e do responsável, motivos da nota e histórico.",
       "Na ficha, “Mover para…” muda a etapa sem arrastar (teclado e celular) e “Editar” troca conta, produto e observações. Só o manager reabre um deal fechado.",
       "Use « no topo de uma coluna para minimizá-la e deixar o quadro mais limpo; clique na barra para abrir de novo.",
-      "Os filtros ficam abaixo dos KPIs e mudam os números. Nota e prazo valem para os abertos; “Fechados” define o período de Ganho e Perdido; a busca acha conta, produto, vendedor ou id.",
+      "Os filtros ficam abaixo dos KPIs e mudam os números. Nota e ação valem para os abertos; “Fechados” define o período de Ganho e Perdido; a busca acha conta, produto, vendedor ou id.",
     ],
   },
   time: {

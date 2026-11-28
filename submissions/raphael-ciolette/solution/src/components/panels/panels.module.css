@@ -3,7 +3,7 @@
 .headActions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-left: auto; }
 .pageHead h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
 .pageHead p { color: var(--ds-text-muted); font-size: 14px; margin-top: 4px; max-width: 80ch; line-height: 1.5; }
-.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 16px; margin-bottom: 24px; }
 /* cada KPI ganha um tom (ciclo de 6) para o olho separar os números */
 .kpis > :nth-child(6n + 1) { --kpi-a: #6366f1; --kpi-b: #8b5cf6; }
 .kpis > :nth-child(6n + 2) { --kpi-a: #0ea5e9; --kpi-b: #22d3ee; }

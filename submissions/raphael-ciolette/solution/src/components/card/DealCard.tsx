@@ -59,8 +59,7 @@ export function DealCard({ deal, showOffice = false, expanded, defaultExpanded =
           <ValueTag product={deal.product} value={deal.listPrice} tier={deal.valueTier} />
         </span>
         <span className={s.tags}>
-          <TimeTag tag={deal.timeTag} text={deal.timeText} />
-          {deal.actionTag && <ActionTag action={deal.actionTag} />}
+          {deal.actionTag ? <ActionTag action={deal.actionTag} /> : <TimeTag tag={deal.timeTag} text={deal.timeText} />}
         </span>
         <span className={s.foot}>
           <AgentChip name={deal.agent} office={showOffice ? deal.office : undefined} />
