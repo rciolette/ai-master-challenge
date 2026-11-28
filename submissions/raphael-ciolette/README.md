@@ -143,6 +143,8 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 
 > Obrigatório. Narrativa detalhada em [process-log/](process-log/).
 
+### Ferramentas usadas
+
 | Ferramenta | Para que usei |
 |---|---|
 | Claude (projeto com orquestrador + threads de agentes) | Leitura do desafio, análise dos dados, backtests, modelo M1, specs, camada de dados em TS, MVP, revisão e documentação, com cada agente numa área do repo |
