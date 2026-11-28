@@ -13,6 +13,6 @@
 
 **Veredito antes do ajuste:** AJUSTAR ANTES (faltavam os exemplos por deal). **Depois do ajuste:** ENVIAR.
 
-**Sugestão em aberto (não aplicada):** em Limitações, o README chama o dataset de "sintético". Uma PR foi reprovada por usar dados gerados pelo candidato; vale deixar claro que é o próprio dataset do desafio. Fica a critério do Raphael.
+**Ajuste aprovado pelo Raphael ("Sim, ajustar"):** em Limitações, "Dataset sintético e sem atividades" virou "O dataset do desafio é fictício e não tem atividades (usei os CSVs originais, sem gerar dados)". Motivo: uma PR foi reprovada por usar dados gerados pelo candidato, e "sintético" podia ser lido assim.
 
 Textos em primeira pessoa (README "Nuvem e local", "O que eu adicionei" e `00-contexto`) não foram alterados.

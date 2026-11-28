@@ -140,7 +140,7 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 ### Limitações
 - **Premissa: Prospecting recebe 41% de chance**, a mesma de um deal novo em Engaging, porque nenhum deal fechado tem histórico de prospecção. Pode estar otimista, e pesa muito: 70% da receita esperada está em Prospecting do Central.
 - **Premissa: "hoje" é 31/12/2017** (fim do dataset), e o horizonte da chance é de 90 dias.
-- **Dataset sintético e sem atividades:** não há ligações, e-mails nem contatos, que seriam os sinais reais num CRM. Com isso, dentro do ciclo (até 105 dias) a chance é quase plana, e a ordem entre deals vivos vem do valor.
+- **O dataset do desafio é fictício e não tem atividades** (usei os CSVs originais, sem gerar dados): não há ligações, e-mails nem contatos, que seriam os sinais reais num CRM. Com isso, dentro do ciclo (até 105 dias) a chance é quase plana, e a ordem entre deals vivos vem do valor.
 - **Corte de 138 dias** vem do histórico deste dataset; num CRM real precisa ser recalibrado.
 - **Sem banco e sem login:** edições, movimentações, alertas, regras e data simulada ficam só no navegador de quem usou (localStorage). A tela de acesso simula perfis para a demo e não é segurança.
 - **Rotina diária simulada:** roda quando alguém avança o dia em Configurações, não sozinha. A data simulada só anda para frente a partir de 31/12/2017 e não traz deals novos. Uma rotina de verdade precisa de banco e de um agendador.
