@@ -6,68 +6,24 @@ import { useApp } from "@/components/app/AppProvider";
 import { Icon } from "@/components/app/icons";
 import { OFFICES } from "@/components/panels/metrics";
 import { seed, showsTeamFilters, type DealView, type User } from "@/lib";
+import { EMPTY_SCOPE, PERIODS, applyScopeFilters, periodOf, personOptions, type ScopeFilters } from "./scope";
 import s from "./reports.module.css";
 
-export interface Period {
-  id: string;
-  label: string;
-  from: string;
-  to: string;
-}
-
-/** Períodos com fechamento no dataset (mar–dez/2017). */
-export const PERIODS: Period[] = [
-  { id: "2017", label: "2017 (mar–dez)", from: "2017-01-01", to: "2017-12-31" },
-  { id: "q4", label: "4º trimestre", from: "2017-10-01", to: "2017-12-31" },
-  { id: "q3", label: "3º trimestre", from: "2017-07-01", to: "2017-09-30" },
-  { id: "q2", label: "2º trimestre", from: "2017-04-01", to: "2017-06-30" },
-  { id: "q1", label: "1º trimestre (mar)", from: "2017-01-01", to: "2017-03-31" },
-  { id: "dez", label: "Dezembro", from: "2017-12-01", to: "2017-12-31" },
-];
-
-export interface ScopeFilters {
-  period: string;
-  office: string;
-  manager: string;
-  agent: string;
-  product: string;
-  q: string;
-}
-const EMPTY: ScopeFilters = { period: "2017", office: "", manager: "", agent: "", product: "", q: "" };
-
-export const periodOf = (id: string) => PERIODS.find((p) => p.id === id) ?? PERIODS[0];
-export const inPeriod = (date: string | null, p: Period) => !!date && date >= p.from && date <= p.to;
-
+export { PERIODS, inPeriod, periodOf, type Period, type ScopeFilters } from "./scope";
 /** Filtros pela hierarquia: diretoria escolhe região/manager/vendedor; manager escolhe vendedor; vendedor só o próprio. */
 export function useScopeFilters() {
   const { user, deals } = useApp();
-  const [f, setF] = useState<ScopeFilters>(EMPTY);
+  const [f, setF] = useState<ScopeFilters>(EMPTY_SCOPE);
   const userId = user?.id;
-  useEffect(() => setF(EMPTY), [userId]);
+  useEffect(() => setF(EMPTY_SCOPE), [userId]);
 
-  const team = useMemo(() => {
-    const visible = new Set(deals.map((d) => d.agent));
-    return seed.team.filter((t) => visible.has(t.agent) || (user?.role === "manager" && t.manager === user.name));
-  }, [deals, user]);
-  const managers = [...new Set(team.filter((t) => !f.office || t.office === f.office).map((t) => t.manager))].sort();
-  const agents = team.filter((t) => (!f.office || t.office === f.office) && (!f.manager || t.manager === f.manager)).map((t) => t.agent).sort();
-
-  const scoped = useMemo(() => {
-    const q = f.q.trim().toLowerCase();
-    return deals.filter(
-      (d) =>
-        (!f.office || d.office === f.office) &&
-        (!f.manager || d.manager === f.manager) &&
-        (!f.agent || d.agent === f.agent) &&
-        (!f.product || d.product === f.product) &&
-        (!q || [d.id, d.account ?? "", d.cardName, d.agent].some((t) => t.toLowerCase().includes(q))),
-    );
-  }, [deals, f]);
+  const { managers, agents } = useMemo(() => (user ? personOptions(user, deals, seed.team, f) : { managers: [], agents: [] }), [user, deals, f]);
+  const scoped = useMemo(() => applyScopeFilters(deals, f), [deals, f]);
 
   const set = (k: keyof ScopeFilters, v: string) =>
     setF((prev) => ({ ...prev, [k]: v, ...(k === "office" ? { manager: "", agent: "" } : k === "manager" ? { agent: "" } : {}) }));
 
-  return { user, f, set, reset: () => setF({ ...EMPTY, period: f.period }), scoped, period: periodOf(f.period), managers, agents };
+  return { user, f, set, reset: () => setF({ ...EMPTY_SCOPE, period: f.period }), scoped, period: periodOf(f.period), managers, agents };
 }
 
 export function ScopeFilterBar({

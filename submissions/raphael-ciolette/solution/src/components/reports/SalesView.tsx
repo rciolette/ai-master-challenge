@@ -8,7 +8,8 @@ import p from "@/components/panels/panels.module.css";
 import { fmtDays, fmtInt, fmtPct, fmtUSD, fmtUSDk, groupBy } from "@/components/panels/metrics";
 import { DealModal } from "@/components/pipeline/DealModal";
 import { DIFFICULTIES, seed, type DealView } from "@/lib";
-import { ExportButton, ScopeFilterBar, cycleDays, downloadCsv, fmtDateBR, inPeriod, monthLabel, useScopeFilters } from "./shared";
+import { ExportButton, ScopeFilterBar, cycleDays, downloadCsv, fmtDateBR, monthLabel, useScopeFilters } from "./shared";
+import { salesOf } from "./scope";
 import s from "./reports.module.css";
 
 const PAGE = 50;
@@ -26,10 +27,7 @@ export function SalesView() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  const sales = useMemo(
-    () => scoped.filter((d) => d.stage === "Won" && inPeriod(d.closeDate, period)).sort((a, b) => (b.closeDate ?? "").localeCompare(a.closeDate ?? "")),
-    [scoped, period],
-  );
+  const sales = useMemo(() => salesOf(scoped, period), [scoped, period]);
 
   const k = useMemo(() => {
     const revenue = sales.reduce((a, d) => a + (d.closeValue ?? 0), 0);

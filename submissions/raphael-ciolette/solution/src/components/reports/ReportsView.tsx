@@ -10,6 +10,7 @@ import p from "@/components/panels/panels.module.css";
 import { GRADE_LIST, daysBetween, fmtDays, fmtInt, fmtPct, fmtUSDk, groupBy, isOpenDeal } from "@/components/panels/metrics";
 import { DIFFICULTIES, type ActionTag, type DealView } from "@/lib";
 import { useApp } from "@/components/app/AppProvider";
+import { reportBaseOf } from "./scope";
 import { ExportButton, ScopeFilterBar, cycleDays, downloadCsv, inPeriod, monthLabel, useScopeFilters } from "./shared";
 import s from "./reports.module.css";
 
@@ -149,7 +150,7 @@ export function ReportsView() {
   const exportCsv = () =>
     downloadCsv(`relatorio-${period.id}.csv`, [
       ["Deal", "Etapa", "Nota", "Ação", "Prioridade", "Conta", "Setor", "Produto", "Preço de tabela (US$)", "Valor esperado 90d (US$)", "Valor fechado (US$)", "Engajamento", "Fechamento", "Idade (dias)", "Vendedor", "Manager", "Escritório", "Objeção", "Dificuldade"],
-      ...[...r.open, ...r.closed].map((d) => [
+      ...reportBaseOf(scoped, period).map((d) => [
         d.id,
         STAGE_PT[d.stage],
         d.grade ?? "",

@@ -1,0 +1,16 @@
+ RUN  v3.2.4 /Users/macbookair/GitHub/PESSOAL/ai-master-challenge/submissions/raphael-ciolette/solution
+ ✓ tests/reports-scope.test.ts > escopo por perfil em Vendas e Relatórios > vendedor: vendas e relatório só com os próprios deals (todos os 35) 7ms
+ ✓ tests/reports-scope.test.ts > escopo por perfil em Vendas e Relatórios > manager: só o time (os 6), e a soma dos 6 é a operação inteira 3ms
+ ✓ tests/reports-scope.test.ts > escopo por perfil em Vendas e Relatórios > diretoria: tudo (8.800 deals, 4.238 vendas em 2017) 2ms
+ ✓ tests/reports-scope.test.ts > filtros só estreitam o escopo > Anna Snelling: qualquer filtro devolve um subconjunto do próprio escopo 3ms
+ ✓ tests/reports-scope.test.ts > filtros só estreitam o escopo > Dustin Brinkmann: qualquer filtro devolve um subconjunto do próprio escopo 10ms
+ ✓ tests/reports-scope.test.ts > filtros só estreitam o escopo > Diretoria: qualquer filtro devolve um subconjunto do próprio escopo 48ms
+ ✓ tests/reports-scope.test.ts > filtros só estreitam o escopo > manager filtrando vendedor de outro time não vê nada 1ms
+ ✓ tests/reports-scope.test.ts > filtros só estreitam o escopo > sem filtro, o resultado é o escopo inteiro 1ms
+ ✓ tests/reports-scope.test.ts > opções dos filtros de pessoa seguem a hierarquia > vendedor não tem filtro de pessoa 1ms
+ ✓ tests/reports-scope.test.ts > opções dos filtros de pessoa seguem a hierarquia > manager só lista vendedores do time e nenhum manager 0ms
+ ✓ tests/reports-scope.test.ts > opções dos filtros de pessoa seguem a hierarquia > diretoria lista os 6 managers; com região, só os daquela região 1ms
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  19:53:43
+   Duration  798ms (transform 87ms, setup 0ms, collect 255ms, tests 77ms, environment 0ms, prepare 73ms)
