@@ -16,8 +16,8 @@ export const PAGE_HELP: Record<HelpPage, PageHelpText> = {
     steps: [
       "Os cartões do topo resumem a carteira: deals abertos, receita esperada em 90 dias, deals para fechar agora (nota A), deals para reativar ou encerrar e deals sem conta.",
       "A faixa colorida mostra quantos deals há em cada nota. Clique numa nota para ver só ela.",
-      "Na lista, cada linha traz a nota, a palavra de ação (o que fazer agora) e o principal motivo. Clique na linha para ver todos os motivos.",
-      "Para mover um deal de etapa, registrar ganho ou perda ou editar dados, use o Pipeline.",
+      "Na lista, cada linha traz a nota, a palavra de ação (o que fazer agora) e o principal motivo.",
+      "Clique num deal para abrir a ficha, a mesma do Pipeline: dados, motivos da nota, observações, “Mover para…”, “Editar” e “Abrir no Pipeline”.",
     ],
   },
   pipeline: {

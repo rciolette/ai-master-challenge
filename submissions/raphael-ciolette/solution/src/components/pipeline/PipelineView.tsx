@@ -7,32 +7,25 @@ import { Kpi, PageHeader } from "@/components/panels/ui";
 import p from "@/components/panels/panels.module.css";
 import { PageHelp } from "@/components/app/PageHelp";
 import { Icon } from "@/components/app/icons";
-import { canEdit, canReopen, seed, type MoveInput, showsTeamFilters, type ActionTag, type DealView, type Stage } from "@/lib";
+import { canEdit, canReopen, seed, showsTeamFilters, type ActionTag, type Stage } from "@/lib";
 import { DealModal } from "./DealModal";
 import { PipelineCard } from "./PipelineCard";
 import { EMPTY_FILTERS, filterDeals, toColumns, type Filters } from "./filters";
-import { MoveDialog, type PendingMove } from "./MoveDialog";
+import { STAGES, allowedTargets, useDealMoves } from "./moves";
 import s from "./pipeline.module.css";
 
-const STAGES: { id: Stage; label: string }[] = [
-  { id: "Prospecting", label: "Prospecção" },
-  { id: "Engaging", label: "Em negociação" },
-  { id: "Won", label: "Ganho" },
-  { id: "Lost", label: "Perdido" },
-];
 const ACTIONS = Object.keys(ACTION_META) as ActionTag[];
 const PAGE = 40;
 const COLLAPSE_KEY = "lead-scorer:pipeline-collapsed:v1";
 
 export function PipelineView() {
-  const { user, deals, repo, today } = useApp();
+  const { user, deals, today } = useApp();
   const [f, setF] = useState<Filters>(EMPTY_FILTERS);
   const [limit, setLimit] = useState<Record<string, number>>({});
   const [dragId, setDragId] = useState<string | null>(null);
   const [over, setOver] = useState<Stage | null>(null);
-  const [pending, setPending] = useState<PendingMove | null>(null);
   const [editing, setEditing] = useState<string | null>(null);
-  const [toast, setToast] = useState<{ ok: boolean; text: string } | null>(null);
+  const { requestMove, targetsFor, flash, dialogs } = useDealMoves();
   // colunas minimizadas (lembradas neste navegador)
   const [collapsed, setCollapsed] = useState<Stage[]>([]);
   useEffect(() => {
@@ -60,15 +53,13 @@ export function PipelineView() {
     setF(EMPTY_FILTERS);
     setLimit({});
     setEditing(null);
-    setPending(null);
   }, [userId]);
 
-  // Toast some 3,5 s depois da última mensagem (um timer antigo não apaga a nova).
+  // /pipeline?deal=ID (vindo da ficha no Início) abre a ficha desse deal
   useEffect(() => {
-    if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 3500);
-    return () => window.clearTimeout(t);
-  }, [toast]);
+    const id = new URLSearchParams(window.location.search).get("deal");
+    if (id) setEditing(id);
+  }, []);
 
   const team = useMemo(() => {
     const visible = new Set(deals.map((d) => d.agent));
@@ -108,31 +99,6 @@ export function PipelineView() {
   const set = (k: keyof Filters) => (e: React.ChangeEvent<HTMLSelectElement | HTMLInputElement>) =>
     setF({ ...f, [k]: k === "closedDays" ? Number(e.target.value) : e.target.value, ...(k === "office" ? { manager: "", agent: "" } : k === "manager" ? { agent: "" } : {}) });
   const activeFilters = (Object.keys(EMPTY_FILTERS) as (keyof Filters)[]).filter((k) => k !== "closedDays" && f[k]).length;
-
-  const flash = (ok: boolean, text: string) => {
-    setToast({ ok, text });
-  };
-
-  const requestMove = (deal: DealView, to: Stage) => {
-    if (deal.stage === to) return;
-    if (!allowedTargets(deal, canReopen(user, deal)).some((x) => x.id === to)) {
-      // mesma mensagem da regra de negócio (planMove), sem abrir o modal à toa
-      const r = repo.move(user, deal.id, to);
-      return flash(false, r.ok ? "Movimento não permitido." : r.error);
-    }
-    if (to === "Won" || to === "Lost") {
-      setPending({ deal, to });
-      return;
-    }
-    doMove(deal, to);
-  };
-  const doMove = (deal: DealView, to: Stage, input?: MoveInput) => {
-    const r = repo.move(user, deal.id, to, input);
-    if (!r.ok) return flash(false, r.error);
-    const g = r.deal.grade ? ` Nova nota: ${r.deal.grade}.` : "";
-    flash(true, `${deal.cardName} movido para ${STAGES.find((x) => x.id === to)!.label}.${g}`);
-    setPending(null);
-  };
 
   const dragDeal = dragId ? deals.find((d) => d.id === dragId) : undefined;
   const editDeal = editing ? deals.find((d) => d.id === editing) : undefined;
@@ -284,20 +250,15 @@ export function PipelineView() {
       {editDeal && (
         <DealModal
           deal={editDeal}
-          targets={canEdit(user, editDeal) ? allowedTargets(editDeal, canReopen(user, editDeal)) : []}
+          targets={targetsFor(editDeal)}
           onMove={(to) => requestMove(editDeal, to)}
           onClose={() => setEditing(null)}
           onSaved={(t) => flash(true, t)}
           onError={(t) => flash(false, t)}
         />
       )}
-      {/* depois da miniatura: o modal de ganho/perda abre por cima dela */}
-      {pending && <MoveDialog pending={pending} onCancel={() => setPending(null)} onConfirm={(input) => doMove(pending.deal, pending.to, input)} />}
-      {toast && (
-        <div role="status" className={`${s.toast} ${toast.ok ? "" : s.toastErr}`}>
-          {toast.text}
-        </div>
-      )}
+      {/* depois da ficha: a ficha de fechamento abre por cima dela */}
+      {dialogs}
     </>
   );
 }
@@ -319,14 +280,4 @@ function Sel({ label, value, onChange, options }: { label: string; value: string
       </select>
     </label>
   );
-}
-
-/** Etapas para onde o deal pode ir (mesma regra de lib/data/rules): usada no select, no arrastar e no modal. */
-function allowedTargets(deal: DealView, canReopenDeal: boolean) {
-  const closed = deal.stage === "Won" || deal.stage === "Lost";
-  return closed
-    ? canReopenDeal
-      ? STAGES.filter((x) => x.id === "Engaging" || (x.id === "Prospecting" && !deal.engageDate))
-      : []
-    : STAGES.filter((x) => x.id !== deal.stage && !(deal.stage === "Engaging" && x.id === "Prospecting") && !(deal.stage === "Prospecting" && x.id === "Won"));
 }

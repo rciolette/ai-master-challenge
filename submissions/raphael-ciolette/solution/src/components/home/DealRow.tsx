@@ -1,14 +1,13 @@
 "use client";
-import { useState } from "react";
+// Linha da fila no Início. A linha inteira abre a ficha do deal (a mesma do Pipeline).
 import type { DealView } from "@/lib";
 import { ActionTag, AgentChip, GradeBadge, HygieneTag, ValueTag } from "@/components/tags";
 import s from "./home.module.css";
 
-export function DealRow({ deal, showAgent }: { deal: DealView; showAgent: boolean }) {
-  const [open, setOpen] = useState(false);
+export function DealRow({ deal, showAgent, onOpen }: { deal: DealView; showAgent: boolean; onOpen: () => void }) {
   return (
     <li className={s.row}>
-      <button type="button" className={s.rowHead} onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button type="button" className={s.rowHead} onClick={onOpen} aria-label={`${deal.cardName}, deal ${deal.id}. Abrir ficha`}>
         <span className={s.rank}>{deal.rank}º</span>
         {deal.grade && <GradeBadge grade={deal.grade} size="sm" />}
         <span className={s.rowName}>
@@ -29,13 +28,6 @@ export function DealRow({ deal, showAgent }: { deal: DealView; showAgent: boolea
         )}
         <span className={s.rowWhy}>{deal.reasons[0]}</span>
       </button>
-      {open && deal.reasons.length > 1 && (
-        <ul className={s.why}>
-          {deal.reasons.map((r) => (
-            <li key={r}>{r}</li>
-          ))}
-        </ul>
-      )}
     </li>
   );
 }

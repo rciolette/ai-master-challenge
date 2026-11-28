@@ -1,6 +1,7 @@
 "use client";
 // Miniatura centralizada do deal: dados completos, motivos da nota, observações, edição e histórico.
 // Quem pode editar o quê continua vindo de src/lib (canEdit / canEditField / canReopen).
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useApp } from "@/components/app/AppProvider";
 import { Icon } from "@/components/app/icons";
@@ -31,8 +32,11 @@ export function DealModal({
   onClose,
   onSaved,
   onError,
+  pipelineLink = false,
 }: {
   deal: DealView;
+  /** mostra "Abrir no Pipeline" (fichas abertas fora do Pipeline, ex.: Início) */
+  pipelineLink?: boolean;
   /** etapas permitidas para este deal e este perfil (vazio = não move) */
   targets: MoveTarget[];
   onMove: (to: Stage) => void;
@@ -118,7 +122,7 @@ export function DealModal({
           </div>
         )}
 
-        {(targets.length > 0 || editable) && !editing && (
+        {(targets.length > 0 || editable || pipelineLink) && !editing && (
           <div className={s.actions}>
             {targets.length > 0 && (
               <label className={s.move}>
@@ -138,6 +142,12 @@ export function DealModal({
                 <Icon name="edit" size={16} />
                 Editar
               </button>
+            )}
+            {pipelineLink && (
+              <Link href={`/pipeline?deal=${deal.id}`} className={s.ghost}>
+                <Icon name="kanban" size={16} />
+                Abrir no Pipeline
+              </Link>
             )}
           </div>
         )}

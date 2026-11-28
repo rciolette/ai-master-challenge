@@ -1,5 +1,4 @@
 "use client";
-import Link from "next/link";
 import { useMemo, useState } from "react";
 import { GRADE_META } from "@/components/design/meta";
 import { useApp } from "@/components/app/AppProvider";
@@ -10,6 +9,8 @@ import { AlertsPanel } from "@/components/settings/AlertsPanel";
 import p from "@/components/panels/panels.module.css";
 import { INSIGHTS } from "@/content/insights";
 import type { Grade } from "@/lib";
+import { DealModal } from "@/components/pipeline/DealModal";
+import { useDealMoves } from "@/components/pipeline/moves";
 import { DealRow } from "./DealRow";
 import s from "./home.module.css";
 
@@ -20,10 +21,13 @@ export function HomeView() {
   const [only, setOnly] = useState<Grade | null>(null);
   const [collapsed, setCollapsed] = useState<Set<Grade>>(new Set(["D", "E"]));
   const [limit, setLimit] = useState<Record<string, number>>({});
+  const [openId, setOpenId] = useState<string | null>(null);
+  const { requestMove, targetsFor, flash, dialogs } = useDealMoves();
 
   const open = useMemo(() => deals.filter(isOpenDeal).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)), [deals]);
   const sum = useMemo(() => summarize(deals), [deals]);
   if (!user) return null;
+  const openDeal = openId ? deals.find((d) => d.id === openId) : undefined;
   const showAgent = user.role !== "seller";
   const insights = INSIGHTS.filter((i) => i.scope === "inicio");
   const firstName = user.role === "director" ? "Diretoria" : user.name.split(" ")[0];
@@ -48,11 +52,7 @@ export function HomeView() {
               ? "Deals abertos do seu time, na ordem de prioridade."
               : "Todos os deals abertos dos 3 escritórios (somente leitura)."
         }
-      >
-        <Link href="/pipeline" className={s.cta}>
-          Abrir pipeline →
-        </Link>
-      </PageHeader>
+      />
 
       <div className={p.kpis}>
         <Kpi label="Deals abertos" value={fmtInt(sum.open)} hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`} />
@@ -91,7 +91,7 @@ export function HomeView() {
                 </button>
               </>
             ) : (
-              "Clique numa nota para ver só ela. Clique na linha para ver todos os motivos."
+              "Clique numa nota para ver só ela. Clique num deal para abrir a ficha: dados, motivos da nota, mover e editar."
             )}
           </p>
 
@@ -117,7 +117,7 @@ export function HomeView() {
                   <>
                     <ul className={s.rows}>
                       {list.slice(0, n).map((d) => (
-                        <DealRow key={d.id} deal={d} showAgent={showAgent} />
+                        <DealRow key={d.id} deal={d} showAgent={showAgent} onOpen={() => setOpenId(d.id)} />
                       ))}
                     </ul>
                     {list.length > n && (
@@ -143,6 +143,18 @@ export function HomeView() {
           ))}
         </section>
       )}
+      {openDeal && (
+        <DealModal
+          deal={openDeal}
+          targets={targetsFor(openDeal)}
+          onMove={(to) => requestMove(openDeal, to)}
+          onClose={() => setOpenId(null)}
+          onSaved={(t) => flash(true, t)}
+          onError={(t) => flash(false, t)}
+          pipelineLink
+        />
+      )}
+      {dialogs}
     </>
   );
 }

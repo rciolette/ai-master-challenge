@@ -50,6 +50,12 @@ const PATHS = {
   arrow: <path d="M5 12h14M12 5l7 7-7 7" />,
   menu: <path d="M4 6h16M4 12h16M4 18h16" />,
   reset: <path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5" />,
+  sidebar: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="2" />
+      <path d="M9 3v18" />
+    </>
+  ),
   collapse: <path d="m11 17-5-5 5-5M18 17l-5-5 5-5" />,
   close: <path d="M18 6 6 18M6 6l12 12" />,
   edit: <path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" />,
