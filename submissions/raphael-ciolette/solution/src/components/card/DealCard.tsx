@@ -13,6 +13,8 @@ export interface DealCardProps {
   expanded?: boolean;
   defaultExpanded?: boolean;
   onToggle?: (expanded: boolean) => void;
+  /** Botões extras no rodapé do card aberto (ex.: Editar, Mover). */
+  actions?: React.ReactNode;
 }
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -23,7 +25,7 @@ const STAGE_PT: Record<CardDeal["stage"], string> = {
   Lost: "Perdido",
 };
 
-export function DealCard({ deal, showOffice = false, expanded, defaultExpanded = false, onToggle }: DealCardProps) {
+export function DealCard({ deal, showOffice = false, expanded, defaultExpanded = false, onToggle, actions }: DealCardProps) {
   const [inner, setInner] = useState(defaultExpanded);
   const open = expanded ?? inner;
   const bodyId = useId();
@@ -110,6 +112,7 @@ export function DealCard({ deal, showOffice = false, expanded, defaultExpanded =
               </ul>
             </div>
           )}
+          {actions && <div className={s.actions}>{actions}</div>}
         </div>
       )}
     </article>

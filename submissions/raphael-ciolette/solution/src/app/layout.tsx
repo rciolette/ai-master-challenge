@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import "@/components/design/tokens.css";
 import "./globals.css";
+import { AppShell } from "@/components/app/AppShell";
 
 export const metadata: Metadata = {
   title: "Lead Scorer",
@@ -9,7 +11,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

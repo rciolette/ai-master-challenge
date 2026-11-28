@@ -1,0 +1,144 @@
+"use client";
+import Link from "next/link";
+import { useMemo, useState } from "react";
+import { GRADE_META } from "@/components/design/meta";
+import { useApp } from "@/components/app/AppProvider";
+import { GRADE_LIST, fmtInt, fmtUSD, fmtUSDk, isOpenDeal, summarize } from "@/components/panels/metrics";
+import { Kpi, PageHeader } from "@/components/panels/ui";
+import p from "@/components/panels/panels.module.css";
+import { INSIGHTS } from "@/content/insights";
+import type { Grade } from "@/lib";
+import { DealRow } from "./DealRow";
+import s from "./home.module.css";
+
+const PAGE = 25;
+
+export function HomeView() {
+  const { user, deals } = useApp();
+  const [only, setOnly] = useState<Grade | null>(null);
+  const [collapsed, setCollapsed] = useState<Set<Grade>>(new Set(["D", "E"]));
+  const [limit, setLimit] = useState<Record<string, number>>({});
+
+  const open = useMemo(() => deals.filter(isOpenDeal).sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0)), [deals]);
+  const sum = useMemo(() => summarize(deals), [deals]);
+  if (!user) return null;
+  const showAgent = user.role !== "seller";
+  const insights = INSIGHTS.filter((i) => i.scope === "inicio");
+  const firstName = user.role === "director" ? "Diretoria" : user.name.split(" ")[0];
+
+  const toggle = (g: Grade) =>
+    setCollapsed((c) => {
+      const n = new Set(c);
+      if (n.has(g)) n.delete(g);
+      else n.add(g);
+      return n;
+    });
+
+  return (
+    <>
+      <PageHeader
+        title={`Olá, ${firstName}`}
+        subtitle={
+          user.role === "seller"
+            ? "Seus deals abertos, na ordem em que vale a pena trabalhar. Comece pela nota A."
+            : user.role === "manager"
+              ? "Deals abertos do seu time, na ordem de prioridade."
+              : "Todos os deals abertos dos 3 escritórios (somente leitura)."
+        }
+      >
+        <Link href="/pipeline" className={s.cta}>
+          Abrir pipeline →
+        </Link>
+      </PageHeader>
+
+      <div className={p.kpis}>
+        <Kpi label="Deals abertos" value={fmtInt(sum.open)} hint={`${fmtInt(sum.engaging)} em negociação · ${fmtInt(sum.prospecting)} em prospecção`} />
+        <Kpi label="Receita esperada (90 dias)" value={fmtUSDk(sum.expected)} hint={`tabela: ${fmtUSDk(sum.pipelineList)}`} />
+        <Kpi label="Fechar agora (A)" value={fmtInt(sum.byGrade.A)} hint="no ciclo e valor alto" />
+        <Kpi label="Vencidos (+138 dias)" value={fmtInt(sum.vencidos)} hint={`${fmtInt(sum.vencidosAlto)} de valor alto para reativar`} />
+        <Kpi label="Sem conta" value={fmtInt(sum.semConta)} hint="completar o cadastro" />
+      </div>
+
+      {open.length === 0 ? (
+        <p className={p.empty}>Sem deals abertos atribuídos a este perfil.</p>
+      ) : (
+        <>
+          <div className={s.strip} role="group" aria-label="Filtrar por nota">
+            {GRADE_LIST.map((g) => (
+              <button
+                key={g}
+                type="button"
+                className={`${s.stripItem} ${only === g ? s.stripOn : ""} ${only && only !== g ? s.stripOff : ""}`}
+                style={{ "--c": GRADE_META[g].cssVar, flexGrow: Math.max(sum.byGrade[g], 1) } as React.CSSProperties}
+                onClick={() => setOnly(only === g ? null : g)}
+                aria-pressed={only === g}
+                title={`Nota ${g}: ${GRADE_META[g].label}`}
+              >
+                <b>{g}</b> {fmtInt(sum.byGrade[g])}
+              </button>
+            ))}
+          </div>
+          <p className={s.stripHint}>
+            {only ? (
+              <>
+                Mostrando só a nota {only}.{" "}
+                <button type="button" className={s.link} onClick={() => setOnly(null)}>
+                  Mostrar todas
+                </button>
+              </>
+            ) : (
+              "Clique numa nota para ver só ela. Clique na linha para ver todos os motivos."
+            )}
+          </p>
+
+          {GRADE_LIST.filter((g) => !only || only === g).map((g) => {
+            const list = open.filter((d) => d.grade === g);
+            if (list.length === 0) return null;
+            const isCol = collapsed.has(g) && only !== g;
+            const n = limit[g] ?? PAGE;
+            const ev = list.reduce((a, d) => a + d.expectedValue, 0);
+            return (
+              <section key={g} className={s.group}>
+                <button type="button" className={s.groupHead} onClick={() => toggle(g)} aria-expanded={!isCol} style={{ "--c": GRADE_META[g].cssVar } as React.CSSProperties}>
+                  <span className={s.groupBadge}>{g}</span>
+                  <b>{GRADE_META[g].label}</b>
+                  <span className={s.groupMeta}>
+                    {fmtInt(list.length)} deals · {fmtUSD(ev)} esperados
+                  </span>
+                  <span aria-hidden className={s.chev}>
+                    {isCol ? "▸" : "▾"}
+                  </span>
+                </button>
+                {!isCol && (
+                  <>
+                    <ul className={s.rows}>
+                      {list.slice(0, n).map((d) => (
+                        <DealRow key={d.id} deal={d} showAgent={showAgent} />
+                      ))}
+                    </ul>
+                    {list.length > n && (
+                      <button type="button" className={s.more} onClick={() => setLimit({ ...limit, [g]: n + 50 })}>
+                        Mostrar mais {Math.min(50, list.length - n)} de {fmtInt(list.length - n)} restantes
+                      </button>
+                    )}
+                  </>
+                )}
+              </section>
+            );
+          })}
+        </>
+      )}
+
+      {insights.length > 0 && (
+        <section className={p.panel}>
+          <h2>Insights</h2>
+          {insights.map((i) => (
+            <p key={i.id} className={p.insight}>
+              <b>{i.title}</b> {i.body}
+            </p>
+          ))}
+        </section>
+      )}
+    </>
+  );
+}

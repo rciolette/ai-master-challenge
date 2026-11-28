@@ -47,3 +47,4 @@
 /* o cabeçalho é um <button>: só <span> dentro, com display explícito */
 .top, .tags, .foot { display: flex; }
 .titles, .name, .sub, .value { display: block; }
+.actions { display: flex; gap: 6px; flex-wrap: wrap; }

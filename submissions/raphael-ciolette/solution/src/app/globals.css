@@ -1,5 +1,4 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { max-width: 100vw; overflow-x: hidden; }
-body { background: #fff; color: #111; }
-@media (prefers-color-scheme: dark) { body { background: #0b0b0b; color: #eee; } }
-/* TODO: tokens de cor das notas A–E (aguardando thread de tags) */
+body { background: var(--ds-bg); color: var(--ds-text); font-family: var(--ds-font); }
+button, select, input, textarea { font: inherit; }

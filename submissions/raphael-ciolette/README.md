@@ -48,7 +48,11 @@ npm install
 npm run dev                 # copia os JSON para src/data e abre http://localhost:3000
 ```
 
-Deploy: Vercel (a configurar depois que o app estiver pronto localmente).
+Deploy na Vercel (preview):
+1. vercel.com → Add New → Project → importar o fork `rciolette/ai-master-challenge`.
+2. Root Directory: `submissions/raphael-ciolette/solution` (framework Next.js é detectado; `vercel.json` já define install/build).
+3. Deixar ligado "Include files outside the root directory in the Build Step" (o build copia `../data/processed`).
+4. Settings → Git → Production Branch = `submission/raphael-ciolette` (única branch da submissão). Deploy.
 
 ---
 
