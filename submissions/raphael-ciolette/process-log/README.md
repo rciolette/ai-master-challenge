@@ -6,6 +6,7 @@ Evidências de como a IA foi usada, por etapa.
 
 | Etapa | Arquivo |
 |---|---|
+| 00 — Contexto: a v1 de quinta-feira e nuvem × local | [00-contexto-v1-e-ferramentas.md](00-contexto-v1-e-ferramentas.md) |
 | 01 — Análise de regras e dados | [../docs/01-analise-regras-e-dados.md](../docs/01-analise-regras-e-dados.md) |
 | 02 — Modelo de scoring | [02-modelo-scoring.md](02-modelo-scoring.md) |
 | 03 — Simulação de 3 modelos | [../docs/03-simulacao-3-modelos.md](../docs/03-simulacao-3-modelos.md) |

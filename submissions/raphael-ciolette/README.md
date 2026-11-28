@@ -155,6 +155,13 @@ A regra M1 (matriz **Momento × Valor**) roda igual no Python (`scoring/score.py
 | GitHub + GitHub Desktop | Fork, branch única da submissão, limpeza de branches |
 | Vercel | Deploy automático a cada push na branch da submissão |
 
+### Nuvem e local, e a v1 que refiz
+Usei o Claude de duas formas. Parte do trabalho foi feita num projeto em nuvem do app do Claude, com um chat orquestrador e threads de agentes, explorando essa funcionalidade nova. O Claude Code no meu computador ficou para a revisão e a estrutura: construir e gerenciar o código e usar o computador nativamente. Por isso a branch tem commits da nuvem e das sessões locais.
+
+Na quinta-feira (26/11) fiz uma v1 bem mais complexa em sessões locais do Claude Code (limpeza e calibração, backend, frontend e documentação), que fechou com 284 testes, build e lint ok e nunca foi enviada. Houve várias interrupções e eu não me senti confortável com o que tinha construído, então refiz hoje. [RAPHAEL: seu raciocínio para retomar do zero, em 1 ou 2 frases]
+
+Detalhes em [`process-log/00-contexto-v1-e-ferramentas.md`](process-log/00-contexto-v1-e-ferramentas.md).
+
 ### Workflow
 1. Li as regras do challenge e os 4 CSVs antes de abrir qualquer ferramenta (`docs/01`).
 2. Pedi à IA hipóteses de score e backtests; derrubei a hipótese de vendedor × produto com teste de permutação (`process-log/02`).
